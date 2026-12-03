@@ -9,15 +9,15 @@
   const rollHours = (vip) => { const list = STAYS.map(([h, w]) => [h, h >= 8 ? w * (1 + vip * 1.5) : w]), tot = list.reduce((a, x) => a + x[1], 0); let x = Math.random() * tot; for (const [h, w] of list) { x -= w; if (x <= 0) return h; } return 1; };
   const HOUR = 3.6e6;
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const OWNERS = {
+  const OWNERS = CatI18n.p({
     tr: ["Ayşe teyze", "Mehmet abi", "Zeynep", "Can", "Elif", "Burak", "Selin", "Emre", "Deniz", "Hatice teyze", "Kerem", "Ece"],
     en: ["Mrs. Rose", "Tom", "Lily", "Sam", "Nora", "Ben", "Ivy", "Jack", "Mia", "Mr. Park", "Leo", "Ava"],
-  };
-  const WHY = {
+  });
+  const WHY = CatI18n.p({
     tr: ["alışverişe çıkıyor", "doktora gidiyor", "evini boyatıyor", "düğüne gidiyor", "işe gidiyor", "şehir dışına çıkıyor"],
     en: ["is going shopping", "has a doctor's appointment", "is having the flat painted", "is off to a wedding", "is going to work", "is out of town"],
-  };
-  const STR = {
+  });
+  const STR = CatI18n.p({
     tr: {
       ask: (o, why, n, pay, h) => `🧳 ${o} ${why}. Kedisi ${n} ${h >= 24 ? "bir gün" : String(h).replace(".", ",") + " saat"} sende kalabilir mi? Yaklaşık ${pay}🪙`,
       yes: "Kabul et", no: "Hayır", full: "Evin dolu, misafire yer yok",
@@ -36,7 +36,7 @@
       early: (o, n) => `😿 ${o} came early: ${n} was too unhappy. No pay.`,
       tag: (o, m) => `🧳 Guest · owner ${o} · ${m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`} left`,
     },
-  };
+  });
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
   function create(o) {

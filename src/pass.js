@@ -28,7 +28,7 @@
     if (i % 5 === 3) return { pack: 1 };
     return { coins: 15 + i * 3 };
   }
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       title: "Pati Yolu", month: (m, d) => `${m} yolu · ${d} gün kaldı`, pts: (a, b) => `🐾 ${a} / ${b}`, step: (n) => `${n}. adım`,
       hint: "Yaptığın her şey 🐾 pati puanı kazandırır: sevmek, beslemek, oynamak, bahçe, dilekler… Her 150 🐾 bir adım, her adımda bir ödül! Ay bitince yol yeniden başlar.",
@@ -51,7 +51,7 @@
       dreamPop: (w) => `🫧 Dream bubble: ${w}`, legend: "🐾 Paw Legend", months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
       big: { royal: "Royal robe", halo: "Halo", moonclaw: "Moon Claw suit" },
     },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const monthKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}`; };

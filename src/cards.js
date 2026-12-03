@@ -21,7 +21,7 @@
     { id: "m_rainbow", r: 2, coat: "calico", pose: "sit", sky: "rainbow", bg: ["#bfe6ff", "#e8f6ff"] },
     { id: "m_aurora", r: 2, coat: "white", pose: "sit", sky: "aurora", bg: ["#0e1a3a", "#1a3a4a"] },
   ];
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       title: "Kedi Kartları", rar: { common: "Sıradan", rare: "Nadir", epic: "Destansı", legend: "Efsanevi" }, dust: (n) => `✨ ${n} parıltı`,
       free: "🎁 Haftalık ücretsiz paket", freeIn: (d) => `🎁 Yeni ücretsiz paket: ${d} gün sonra`, packs: (n) => `📦 ${n} açılmamış paket`, open: "Paketi aç!", buy: `🪙 ${PACK} · paket al`,
@@ -38,7 +38,7 @@
       row: (r, w) => `🎉 All your ${r} cards are done! ${w}`, done: (a, b) => `${a} / ${b} cards`, tap: "Tap the cards",
       m: { m_miss: "Miss Cat", m_moon: "Moon Cat", m_roar: "The Roar", m_dream: "Sweet Dreams", m_snow: "Snow Catcher", m_zoom: "Zoomies", m_garden: "Gardener", m_cuddle: "Snuggle Time", m_fullmoon: "Full Moon Night", m_ufo: "UFO Visit", m_meteor: "Meteor Shower", m_rainbow: "Rainbow", m_aurora: "Northern Lights" },
     },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const weekKey = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toDateString(); };
@@ -54,7 +54,7 @@
     const CARDS = [...DC.COAT_KEYS.map((k, i) => ({ id: "c_" + k, coat: k, r: DC.COATS[k].wild ? 2 : i < 9 ? 0 : 1, pose: "sit" })), ...MOMENTS, ...WORLD, ...SEASONAL];
     const byId = Object.fromEntries(CARDS.map((c) => [c.id, c]));
     const C = () => { const x = (L.extra.cards = L.extra.cards || { own: {}, dust: 0, packs: 1, week: "", rows: [] }); if (x.week !== weekKey()) { if (x.week) x.packs++; x.week = weekKey(); } return x; };
-    const nameOf = (c) => (c.id.startsWith("c_") ? L.COAT_NAMES[c.coat][L.lang] : c.id.startsWith("w_") ? `${L.lang === "tr" ? "Dünya turu" : "World tour"}: ${window.CatWorldArt.BIOMES[c.biome][L.lang]}` : c.id.startsWith("k_") ? (DC.WARDROBE.outfit[c.id.slice(2)][L.lang]).replace(/^./, (x) => x.toLocaleUpperCase(L.lang)) : t().m[c.id]);
+    const nameOf = (c) => (c.id.startsWith("c_") ? L.COAT_NAMES[c.coat][L.lang] : c.id.startsWith("w_") ? `${L.lang === "tr" ? "Dünya turu" : CatI18n.t("World tour")}: ${window.CatWorldArt.BIOMES[c.biome][L.lang]}` : c.id.startsWith("k_") ? (DC.WARDROBE.outfit[c.id.slice(2)][L.lang]).replace(/^./, (x) => x.toLocaleUpperCase(L.lang)) : t().m[c.id]);
     const owned = () => Object.keys(C().own).filter((k) => C().own[k] > 0).length;
 
     function drawCard(cv, c, have) {

@@ -1,6 +1,6 @@
 // 🛒 The market: food and furniture for coins, your things (with how worn they are), and how to earn.
 (() => {
-  const STR = window.CatMarketSTR = {
+  const STR = window.CatMarketSTR = CatI18n.p({
     tr: {
       bowlN: "Mama kabı", bowlD: "Önce ortaya çıkar, sonra dolaptan mamayı koy. İşin bitince envantere geri koyabilirsin.", fillBowl: (n) => `Mamayı koy (${n} öğün)`, noMeal: "Dolapta mama yok",
       forever: "✨ Bir kere al, sonsuza kadar", inGarden: "Bahçede kullanılır 🌱", potNote: "Saksılar Eşyalar bölümünde: masaüstüne koy, sağ tıkla ve ek 🪴", potN: "Saksı", potD: "Bahçene yeni bir saksı (🌱 Bahçe & Etkinlik). En çok 6.", potHave: (n) => `${n} saksın var`,
@@ -131,7 +131,7 @@
       today: (pc, g) => { const L = window.CatLife, E = L.econToday(); void E; return `Today: ${pc}🪙 from the computer · ${g}🪙 from the laser hunt · no daily limits`; },
       pantry: "Cupboard", empty: "Out of food! You can buy some here 🥣",
     },
-  };
+  });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function create(o) {
@@ -184,7 +184,7 @@
             const f = g.fam ? (g.ids.includes(famSel[g.fam]) ? famSel[g.fam] : g.ids[0]) : g.ids[0], d = DC.FURN[f], n = H.items.filter((i) => g.ids.includes(i.k)).length;
             const [nm, ds] = g.fam && FM ? FM.FAMN[g.fam][L.lang] : L.t("furn")[f];
             const sw = g.ids.length > 1 ? `<div class="mk-swatch">${g.ids.map((id) => `<button type="button" data-swatch="${g.fam}|${id}" class="${id === f ? "on" : ""}" style="background:${DC.FURN[id].colHex}" title="${esc((FM.COL[DC.FURN[id].col] || {})[L.lang] || "")}"></button>`).join("")}</div>` : "";
-            return card(`<canvas width="96" height="72" data-f="${f}"></canvas>`, nm, ds, n ? s.owned(n) : "", (L.furnLevel && L.prog.lvl < L.furnLevel(d.price) ? `<button type="button" class="mk-buy" disabled>🔒 ${L.lang === "tr" ? "Sv." : "Lv."} ${L.furnLevel(d.price)}</button>` : `<button type="button" class="mk-buy" data-furn="${f}"${L.wallet.coins < d.price ? " disabled" : ""}>${s.buy(d.price)}</button>`), g.event ? "🎉" : "").replace("</small><div class=\"mk-foot\">", `</small>${sw}<div class="mk-foot">`); }).join("")}</div>`;
+            return card(`<canvas width="96" height="72" data-f="${f}"></canvas>`, nm, ds, n ? s.owned(n) : "", (L.furnLevel && L.prog.lvl < L.furnLevel(d.price) ? `<button type="button" class="mk-buy" disabled>🔒 ${L.lang === "tr" ? "Sv." : CatI18n.t("Lv.")} ${L.furnLevel(d.price)}</button>` : `<button type="button" class="mk-buy" data-furn="${f}"${L.wallet.coins < d.price ? " disabled" : ""}>${s.buy(d.price)}</button>`), g.event ? "🎉" : "").replace("</small><div class=\"mk-foot\">", `</small>${sw}<div class="mk-foot">`); }).join("")}</div>`;
       } else if (tab === "mine") {
         // icons in a grid: food, toys and things; tap one to see what you can do with it
         const foods = Object.keys(L.FOOD).filter((f) => (L.pantry[f] || 0) > 0), toys = L.toys.filter((k) => s.toys[k]), items = H.items;
@@ -202,13 +202,13 @@
         const tot = L.WHEEL.reduce((a, r) => a + r[1], 0);
         body = `${result ? `<div class="mk-result">${esc(result)}</div>` : ""}
           <div class="mk-chest${ready ? " ready" : ""}"><span class="mk-chest-e">🎁</span><div><b>${esc(s.chest)}</b><small>${esc(s.chestHint)}</small></div>
-            ${ready ? `<button type="button" class="mk-buy" data-chest="1">${esc(s.openChest)}</button>` : `<small class="mk-wait">${esc(s.tomorrow(L.lang === "tr" ? left : left.replace("sa", "h ").replace("dk", "m")))}</small>`}</div>
+            ${ready ? `<button type="button" class="mk-buy" data-chest="1">${esc(s.openChest)}</button>` : `<small class="mk-wait">${esc(s.tomorrow(L.lang === "tr" ? left : left.replace("sa", CatI18n.t("h") + " ").replace("dk", CatI18n.t("m"))))}</small>`}</div>
           <div class="mk-wheelbox"><b>🎡 ${esc(s.wheel)}</b>
             <div class="mk-wheel"><canvas width="440" height="440" style="transform:rotate(${wheelAngle}deg)"></canvas><span class="mk-pointer">▼</span></div>
             <button type="button" class="mk-buy big" data-spin="1"${spinning || L.wallet.coins < L.WHEEL_COST ? " disabled" : ""}>${esc(s.spin(L.WHEEL_COST))}</button>
             <details class="mk-odds"><summary>${esc(s.odds)}</summary><small>${esc(s.oddsNote)}</small><ul>${L.WHEEL.map((r) => `<li><span>${segLabel(r, s)}</span><b>${(r[1] / tot * 100).toFixed(1).replace(".0", "")}%</b></li>`).join("")}</ul></details></div>`;
       } else {
-        body = `<div class="mk-ways">${s.ways.map(([e, h, d]) => `<div class="mk-way"><span>${e}</span><div><b>${esc(h)}</b><small>${esc(d)}</small></div></div>`).join("")}</div><p class="mk-today">${esc(s.today(E.pc, E.game))}</p>${L.guests ? `<p class="mk-today">🧳 ${L.lang === "tr" ? "Bakıcı ünün" : "Sitter rating"}: ${"★".repeat(Math.max(0, Math.round(L.guests.rep / 2)))}${"☆".repeat(5 - Math.max(0, Math.round(L.guests.rep / 2)))} · ${L.lang === "tr" ? "bakılan" : "looked after"}: ${L.guests.done}</p>` : ""}`;
+        body = `<div class="mk-ways">${s.ways.map(([e, h, d]) => `<div class="mk-way"><span>${e}</span><div><b>${esc(h)}</b><small>${esc(d)}</small></div></div>`).join("")}</div><p class="mk-today">${esc(s.today(E.pc, E.game))}</p>${L.guests ? `<p class="mk-today">🧳 ${L.lang === "tr" ? "Bakıcı ünün" : CatI18n.t("Sitter rating")}: ${"★".repeat(Math.max(0, Math.round(L.guests.rep / 2)))}${"☆".repeat(5 - Math.max(0, Math.round(L.guests.rep / 2)))} · ${L.lang === "tr" ? "bakılan" : CatI18n.t("looked after")}: ${L.guests.done}</p>` : ""}`;
       }
       const _body = root.querySelector(".mk-body"), _sc = _body && root.dataset.tab === String(tab) ? _body.scrollTop : 0; root.dataset.tab = String(tab);
       root.innerHTML = `
@@ -221,7 +221,7 @@
       const wc = root.querySelector(".mk-wheel canvas"); if (wc) drawWheel(wc, s);
       if (tab === "cats") drawCats();
       // a price you can't pay yet says how much is missing (on hover and under the button)
-      root.querySelectorAll(".mk-buy:disabled").forEach((bt) => { const m = /🪙\s*(\d+)/.exec(bt.textContent); if (!m) return; const need = +m[1] - L.wallet.coins; if (need > 0) { bt.title = L.lang === "tr" ? `${need}🪙 daha lazım` : `${need}🪙 more needed`; bt.dataset.need = `-${need}🪙`; } });
+      root.querySelectorAll(".mk-buy:disabled").forEach((bt) => { const m = /🪙\s*(\d+)/.exec(bt.textContent); if (!m) return; const need = +m[1] - L.wallet.coins; if (need > 0) { bt.title = L.lang === "tr" ? `${need}🪙 daha lazım` : CatI18n.tx`${need}🪙 more needed`; bt.dataset.need = `-${need}🪙`; } });
     }
     // 🐱 the cats, like a little photo profile each: a round picture, a bio, and a grid of "posts"
     // nine different poses for the profile grid, each with its own little extra (a hat, a toy) so no two look alike

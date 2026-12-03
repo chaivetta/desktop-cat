@@ -14,4 +14,5 @@ contextBridge.exposeInMainWorld("deskcat", {
   // Steam achievements (does nothing unless the game was started from Steam)
   achievement: (id) => ipcRenderer.send("steam:ach", id),
   steam: () => ipcRenderer.sendSync("steam:on"),
+  steamLang: () => ipcRenderer.sendSync("steam:lang"),
 });

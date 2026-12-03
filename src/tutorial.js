@@ -3,7 +3,7 @@
 // replay it from ⚙️ Settings. A small gift at the end.
 (() => {
   const L = window.CatLife;
-  const STR = {
+  const STR = CatI18n.p({
     tr: { next: "İleri ›", skip: "Geç", done: "Başlayalım! 🐾", wait: "(bunu yapınca devam ederiz)", gift: "🎁 Tanıtım hediyesi: ",
       steps: {
         hi: "Merhaba! 🐾 Sana oyunu kısaca göstereyim, bir dakika sürer.",
@@ -28,7 +28,7 @@
         rewards: "<b>🏆 Rewards</b>: Paw Path tasks, the card collection and progress. A red dot means a reward is waiting.",
         pot: "<b>Right-click</b> the pots: plant, water, harvest 🌱 And look at the sky at night, sometimes a UFO flies by 🛸",
         end: "That's it! Look after your cats and they'll love you to bits 💛" } },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
   // which way to point, and when a step is done by itself
   const STEPS = [

@@ -26,8 +26,8 @@
       const b = o.badge ? o.badge() : {};
       const tr = L.lang === "tr", g = groupOf(cur) || GROUPS[0], lastIn = (gr) => (gr[4].includes(last) ? last : gr === g ? cur : X().gl && X().gl[gr[0]]) || gr[4][0];
       const dot = (gr) => gr[4].reduce((a, n) => a + (+b[n] || 0), 0);
-      nav.innerHTML = `<div class="hub-row">${GROUPS.filter((gr) => gr[4].some((n) => P[n])).map((gr) => `<button type="button" data-hub="${gr === g ? cur : lastIn(gr)}" data-grp="${gr[0]}" title="${tr ? gr[2] : gr[3]}" class="${gr === g ? "on" : ""}"${dot(gr) ? ` data-dot="${dot(gr)}"` : ""}><span>${gr[1]}</span></button>`).join("")}</div>`
-        + `<div class="hub-sub">${g[4].filter((n) => P[n]).map((n) => { const t = TABS.find((x) => x[0] === n); return `<button type="button" data-hub="${n}" class="${cur === n ? "on" : ""}"${b[n] ? ` data-dot="${b[n]}"` : ""}>${t[1]} ${tr ? t[2] : t[3]}</button>`; }).join("")}</div>`;
+      nav.innerHTML = `<div class="hub-row">${GROUPS.filter((gr) => gr[4].some((n) => P[n])).map((gr) => `<button type="button" data-hub="${gr === g ? cur : lastIn(gr)}" data-grp="${gr[0]}" title="${tr ? gr[2] : CatI18n.t(gr[3])}" class="${gr === g ? "on" : ""}"${dot(gr) ? ` data-dot="${dot(gr)}"` : ""}><span>${gr[1]}</span></button>`).join("")}</div>`
+        + `<div class="hub-sub">${g[4].filter((n) => P[n]).map((n) => { const t = TABS.find((x) => x[0] === n); return `<button type="button" data-hub="${n}" class="${cur === n ? "on" : ""}"${b[n] ? ` data-dot="${b[n]}"` : ""}>${t[1]} ${tr ? t[2] : CatI18n.t(t[3])}</button>`; }).join("")}</div>`;
     }
     function open(n) {
       if (!ready()) return; n = n || last;

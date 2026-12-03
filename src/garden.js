@@ -14,7 +14,7 @@
     rose: { e: "🌹", h: 18, seed: 130, xp: 40, give: { coins: 65, star: 0.08 }, col: ["#3f8a3a", "#e2414e"] },
     pumpkin: { e: "🎃", h: 24, seed: 150, xp: 50, give: { food: ["pumpkin", 3] }, col: ["#4f9a4a", "#f28a2e"] },
   };
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       crops: { catnip: "Kedi otu", mint: "Nane", strawberry: "Çilek", sunflower: "Ayçiçeği", carrot: "Havuç", blueberry: "Yaban mersini", lavender: "Lavanta", rose: "Gül", pumpkin: "Bal kabağı" },
       give: { catnip: "1 kedi nanesi", mint: "12🪙", strawberry: "1 özel yemek", sunflower: "40🪙 (+ nadiren ⭐)", carrot: "7🪙", blueberry: "16🪙", lavender: "20🪙 + bütün kedilere 💗", rose: "65🪙 (+ bazen ⭐)", pumpkin: "3 balkabağı püresi 🎃" },
@@ -33,7 +33,7 @@
       time: (m) => `${m >= 60 ? Math.floor(m / 60) + " h " : ""}${m % 60} min`, harvested: (e, w) => `${e} Harvest: ${w}`,
       seedsH: "🌱 Seeds (buy once, plant forever)", seedD: (h, g) => `grows in ${h} h · ${g}`,
     },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   L.CROPS = CROPS; L.gardenStr = t;

@@ -11,6 +11,9 @@
     "dist:steam": "electron-builder --dir"
   },
   "devDependencies": {
+    "@twemoji/svg": "^15.0.0",
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.5",
     "electron": "^33.2.0",
     "electron-builder": "^25.1.8"
   },

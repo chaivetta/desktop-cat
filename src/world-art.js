@@ -165,123 +165,123 @@
   const g = (hex) => hex;
   const ANIMALS = {
     // ---- the cat family and dogs
-    wolf: { tr: "Kurt", en: "Wolf", d: quad({ len: 14, h: 5, leg: 5, col: "#8a8e9c", belly: "#c8ccd6", head: [4, 4], snout: 3, ear: "pt", tail: "bushy" }) },
-    fox: { tr: "Tilki", en: "Fox", d: quad({ len: 12, h: 4, leg: 4, col: "#e07a36", belly: "#f4ece0", head: [4, 3], snout: 3, ear: "pt", tail: "bushy", tip: "#f4ece0", sock: "#3a2a22" }) },
-    fennec: { tr: "Çöl tilkisi", en: "Fennec fox", d: quad({ len: 10, h: 4, leg: 4, col: "#ecc890", belly: "#fbf0dc", head: [4, 3], snout: 2, ear: "big", earc: "#e0b070", tail: "bushy", tip: "#5a3a26" }) },
-    lynx: { tr: "Vaşak", en: "Lynx", d: quad({ len: 13, h: 5, leg: 5, col: "#c8a070", spots: "#8a6040", head: [4, 4], snout: 1, ear: "pt", earc: "#2a2024", tail: "short" }) },
-    lion: { tr: "Aslan", en: "Lion", d: quad({ len: 16, h: 6, leg: 5, col: "#d8a85c", head: [5, 5], snout: 2, ear: "rd", tail: "tuft", tuftc: "#7a4a22", lmane: "#9a5a26" }) },
-    cheetah: { tr: "Çita", en: "Cheetah", d: quad({ len: 16, h: 4, leg: 6, col: "#e8c070", spots: "#3a2a22", head: [4, 3], snout: 1, ear: "rd", tail: "long", ring: "#3a2a22" }) },
-    leopard: { tr: "Leopar", en: "Leopard", d: quad({ len: 15, h: 5, leg: 5, col: "#e0b060", spots: "#5a3a22", big: true, head: [4, 4], snout: 1, ear: "rd", tail: "long" }) },
-    jaguar: { tr: "Jaguar", en: "Jaguar", d: quad({ len: 15, h: 6, leg: 5, col: "#d8a050", spots: "#3a2a22", big: true, head: [5, 4], snout: 1, ear: "rd", tail: "long" }) },
-    snowleo: { tr: "Kar leoparı", en: "Snow leopard", d: quad({ len: 15, h: 5, leg: 5, col: "#e4e4e8", spots: "#6a6a74", big: true, head: [4, 4], snout: 1, ear: "rd", tail: "long", ring: "#6a6a74" }) },
-    tiger: { tr: "Kaplan", en: "Tiger", d: quad({ len: 16, h: 6, leg: 5, col: "#f08a30", stripes: "#2a2024", belly: "#f8eedc", head: [5, 4], snout: 1, ear: "rd", tail: "long", ring: "#2a2024" }) },
-    marten: { tr: "Sansar", en: "Marten", d: quad({ len: 12, h: 3, leg: 3, col: "#7a4a2a", belly: "#f0d090", head: [3, 3], snout: 2, ear: "rd", tail: "bushy" }) },
+    wolf: CatI18n.p({ tr: "Kurt", en: "Wolf", d: quad({ len: 14, h: 5, leg: 5, col: "#8a8e9c", belly: "#c8ccd6", head: [4, 4], snout: 3, ear: "pt", tail: "bushy" }) }),
+    fox: CatI18n.p({ tr: "Tilki", en: "Fox", d: quad({ len: 12, h: 4, leg: 4, col: "#e07a36", belly: "#f4ece0", head: [4, 3], snout: 3, ear: "pt", tail: "bushy", tip: "#f4ece0", sock: "#3a2a22" }) }),
+    fennec: CatI18n.p({ tr: "Çöl tilkisi", en: "Fennec fox", d: quad({ len: 10, h: 4, leg: 4, col: "#ecc890", belly: "#fbf0dc", head: [4, 3], snout: 2, ear: "big", earc: "#e0b070", tail: "bushy", tip: "#5a3a26" }) }),
+    lynx: CatI18n.p({ tr: "Vaşak", en: "Lynx", d: quad({ len: 13, h: 5, leg: 5, col: "#c8a070", spots: "#8a6040", head: [4, 4], snout: 1, ear: "pt", earc: "#2a2024", tail: "short" }) }),
+    lion: CatI18n.p({ tr: "Aslan", en: "Lion", d: quad({ len: 16, h: 6, leg: 5, col: "#d8a85c", head: [5, 5], snout: 2, ear: "rd", tail: "tuft", tuftc: "#7a4a22", lmane: "#9a5a26" }) }),
+    cheetah: CatI18n.p({ tr: "Çita", en: "Cheetah", d: quad({ len: 16, h: 4, leg: 6, col: "#e8c070", spots: "#3a2a22", head: [4, 3], snout: 1, ear: "rd", tail: "long", ring: "#3a2a22" }) }),
+    leopard: CatI18n.p({ tr: "Leopar", en: "Leopard", d: quad({ len: 15, h: 5, leg: 5, col: "#e0b060", spots: "#5a3a22", big: true, head: [4, 4], snout: 1, ear: "rd", tail: "long" }) }),
+    jaguar: CatI18n.p({ tr: "Jaguar", en: "Jaguar", d: quad({ len: 15, h: 6, leg: 5, col: "#d8a050", spots: "#3a2a22", big: true, head: [5, 4], snout: 1, ear: "rd", tail: "long" }) }),
+    snowleo: CatI18n.p({ tr: "Kar leoparı", en: "Snow leopard", d: quad({ len: 15, h: 5, leg: 5, col: "#e4e4e8", spots: "#6a6a74", big: true, head: [4, 4], snout: 1, ear: "rd", tail: "long", ring: "#6a6a74" }) }),
+    tiger: CatI18n.p({ tr: "Kaplan", en: "Tiger", d: quad({ len: 16, h: 6, leg: 5, col: "#f08a30", stripes: "#2a2024", belly: "#f8eedc", head: [5, 4], snout: 1, ear: "rd", tail: "long", ring: "#2a2024" }) }),
+    marten: CatI18n.p({ tr: "Sansar", en: "Marten", d: quad({ len: 12, h: 3, leg: 3, col: "#7a4a2a", belly: "#f0d090", head: [3, 3], snout: 2, ear: "rd", tail: "bushy" }) }),
     // ---- bears and their friends
-    bear: { tr: "Boz ayı", en: "Brown bear", d: quad({ len: 16, h: 8, leg: 4, col: "#7a5236", head: [5, 5], snout: 2, snc: "#a8805a", ear: "rd", tail: "short" }) },
-    polarbear: { tr: "Kutup ayısı", en: "Polar bear", d: quad({ len: 17, h: 8, leg: 4, col: "#f4f4ee", dk: "#d0d4dc", head: [5, 4], snout: 3, ear: "rd", tail: "short" }) },
-    panda: { tr: "Panda", en: "Panda", d: panda() },
-    raccoon: { tr: "Rakun", en: "Raccoon", d: quad({ len: 11, h: 4, leg: 3, col: "#8a8a96", head: [4, 3], snout: 2, ear: "pt", tail: "long", ring: "#2a2024", mask: "#2a2024" }) },
-    beaver: { tr: "Kunduz", en: "Beaver", d: quad({ len: 12, h: 5, leg: 2, col: "#8a5a32", head: [4, 4], snout: 1, ear: "rd", tail: "flat" }) },
-    capybara: { tr: "Kapibara", en: "Capybara", d: quad({ len: 13, h: 6, leg: 3, col: "#a87a4e", head: [5, 4], snout: 1, ear: "rd", tail: "none" }) },
-    tapir: { tr: "Tapir", en: "Tapir", d: quad({ len: 15, h: 6, leg: 4, col: "#3a3a44", patch: "#e8e8e8", head: [4, 4], snout: 3, snup: -1, ear: "rd", tail: "short" }) },
-    boar: { tr: "Yaban domuzu", en: "Wild boar", d: quad({ len: 13, h: 6, leg: 3, col: "#5a4a3a", head: [4, 4], snout: 2, ear: "pt", tail: "thin", tusk: true }) },
+    bear: CatI18n.p({ tr: "Boz ayı", en: "Brown bear", d: quad({ len: 16, h: 8, leg: 4, col: "#7a5236", head: [5, 5], snout: 2, snc: "#a8805a", ear: "rd", tail: "short" }) }),
+    polarbear: CatI18n.p({ tr: "Kutup ayısı", en: "Polar bear", d: quad({ len: 17, h: 8, leg: 4, col: "#f4f4ee", dk: "#d0d4dc", head: [5, 4], snout: 3, ear: "rd", tail: "short" }) }),
+    panda: CatI18n.p({ tr: "Panda", en: "Panda", d: panda() }),
+    raccoon: CatI18n.p({ tr: "Rakun", en: "Raccoon", d: quad({ len: 11, h: 4, leg: 3, col: "#8a8a96", head: [4, 3], snout: 2, ear: "pt", tail: "long", ring: "#2a2024", mask: "#2a2024" }) }),
+    beaver: CatI18n.p({ tr: "Kunduz", en: "Beaver", d: quad({ len: 12, h: 5, leg: 2, col: "#8a5a32", head: [4, 4], snout: 1, ear: "rd", tail: "flat" }) }),
+    capybara: CatI18n.p({ tr: "Kapibara", en: "Capybara", d: quad({ len: 13, h: 6, leg: 3, col: "#a87a4e", head: [5, 4], snout: 1, ear: "rd", tail: "none" }) }),
+    tapir: CatI18n.p({ tr: "Tapir", en: "Tapir", d: quad({ len: 15, h: 6, leg: 4, col: "#3a3a44", patch: "#e8e8e8", head: [4, 4], snout: 3, snup: -1, ear: "rd", tail: "short" }) }),
+    boar: CatI18n.p({ tr: "Yaban domuzu", en: "Wild boar", d: quad({ len: 13, h: 6, leg: 3, col: "#5a4a3a", head: [4, 4], snout: 2, ear: "pt", tail: "thin", tusk: true }) }),
     // ---- hooves
-    horse: { tr: "At", en: "Horse", d: quad({ len: 16, h: 6, leg: 7, col: "#8a5230", neck: 5, mane: "#3a2418", head: [5, 3], snout: 2, ear: "pt", tail: "horse", hoof: "#2a2024" }) },
-    cow: { tr: "İnek", en: "Cow", d: quad({ len: 16, h: 7, leg: 5, col: "#f4f4ee", spots: "#2a2024", big: true, head: [4, 4], snout: 2, snc: "#f0b0b0", ear: "rd", horn: "cow", tail: "tuft" }) },
-    bull: { tr: "Boğa", en: "Bull", d: quad({ len: 16, h: 8, leg: 5, col: "#3a2a22", head: [5, 4], snout: 2, ear: "rd", horn: "cow", hornc: "#f4ece0", tail: "tuft" }) },
-    bison: { tr: "Bizon", en: "Bison", d: quad({ len: 17, h: 8, leg: 4, col: "#5a3a22", hump: 3, head: [5, 5], snout: 1, ear: "rd", horn: "cow", hornc: "#2a2024", beard: "#3a2418", tail: "tuft" }) },
-    aurochs: { tr: "Yaban öküzü", en: "Aurochs", d: quad({ len: 17, h: 8, leg: 5, col: "#2a2020", saddle: "#c8a070", head: [5, 4], snout: 2, ear: "rd", horn: "curve", tail: "tuft" }) },
-    buffalo: { tr: "Manda", en: "Water buffalo", d: quad({ len: 17, h: 7, leg: 4, col: "#4a4a54", head: [5, 4], snout: 2, ear: "rd", horn: "curve", hornc: "#8a8a8a", tail: "tuft" }) },
-    kouprey: { tr: "Kouprey", en: "Kouprey", d: quad({ len: 16, h: 7, leg: 5, col: "#5a5a5a", sock: "#e8e8e8", head: [5, 4], snout: 2, ear: "rd", horn: "up", tail: "tuft" }) },
-    yak: { tr: "Yak", en: "Yak", d: quad({ len: 16, h: 8, leg: 3, col: "#3a2a22", hair: "#2a1e18", hump: 2, head: [5, 4], snout: 1, ear: "rd", horn: "curve", hornc: "#e8e0d0", tail: "bushy" }) },
-    takin: { tr: "Takin", en: "Takin", d: quad({ len: 15, h: 8, leg: 4, col: "#d8b060", head: [6, 5], snout: 2, snc: "#3a2a22", ear: "rd", horn: "curve", hornc: "#3a2a22", tail: "short" }) },
-    camel: { tr: "Deve", en: "Camel", d: quad({ len: 16, h: 6, leg: 8, col: "#d8aa6a", hump: 4, neck: 6, head: [4, 3], snout: 2, ear: "rd", tail: "tuft" }) },
-    llama: { tr: "Lama", en: "Llama", d: quad({ len: 12, h: 6, leg: 7, col: "#f0e6d4", hair: "#e0d4c0", neck: 8, head: [4, 3], snout: 2, ear: "long", tail: "short" }) },
-    giraffe: { tr: "Zürafa", en: "Giraffe", d: quad({ len: 14, h: 6, leg: 11, col: "#f0c060", spots: "#a8682a", big: true, neck: 14, mane: "#a8682a", head: [4, 3], snout: 2, ear: "rd", horn: "ossi", tail: "tuft" }) },
-    okapi: { tr: "Okapi", en: "Okapi", d: quad({ len: 15, h: 6, leg: 7, col: "#5a2a22", sock: "#f4ece0", neck: 5, head: [4, 3], snout: 2, ear: "big", horn: "ossi", tail: "tuft" }) },
-    zebra: { tr: "Zebra", en: "Zebra", d: quad({ len: 15, h: 6, leg: 7, col: "#f8f8f4", stripes: "#1c1c22", neck: 5, mane: "#1c1c22", head: [5, 3], snout: 2, ear: "pt", tail: "horse", hoof: "#1c1c22" }) },
-    deer: { tr: "Geyik", en: "Deer", d: quad({ len: 13, h: 5, leg: 7, col: "#b07a46", belly: "#f4e6d0", neck: 4, head: [4, 3], snout: 2, ear: "pt", horn: "antler", hornc: "#d8c8a8", tail: "short" }) },
-    reindeer: { tr: "Ren geyiği", en: "Reindeer", d: quad({ len: 14, h: 6, leg: 6, col: "#8a6a4a", belly: "#f4ece0", neck: 4, head: [4, 3], snout: 2, ear: "pt", horn: "antler", hornc: "#e8dcc0", tail: "short" }) },
-    moose: { tr: "Mus geyiği", en: "Moose", d: quad({ len: 17, h: 7, leg: 8, col: "#4a3426", hump: 2, neck: 3, head: [5, 4], snout: 3, ear: "pt", horn: "palm", hornc: "#d8c8a8", beard: "#3a2418", tail: "short" }) },
-    gazelle: { tr: "Ceylan", en: "Gazelle", d: quad({ len: 12, h: 4, leg: 7, col: "#d8a060", belly: "#fbf0dc", stripes: null, neck: 3, head: [3, 3], snout: 2, ear: "pt", horn: "up", hornc: "#3a2a22", tail: "short" }) },
-    springbok: { tr: "Springbok", en: "Springbok", d: quad({ len: 12, h: 4, leg: 7, col: "#c88a4a", belly: "#fbf6ea", neck: 3, head: [3, 3], snout: 2, ear: "pt", horn: "spiral", hornc: "#2a2024", tail: "short" }) },
-    antelope: { tr: "Antilop", en: "Antelope", d: quad({ len: 14, h: 5, leg: 7, col: "#a86a3a", belly: "#f4e6d0", neck: 3, head: [4, 3], snout: 2, ear: "pt", horn: "spiral", hornc: "#2a2024", tail: "short" }) },
-    oryx: { tr: "Oryx", en: "Oryx", d: quad({ len: 14, h: 5, leg: 7, col: "#f0ece4", sock: "#e8e0d4", saddle: "#c8a070", neck: 3, head: [4, 3], snout: 2, ear: "pt", horn: "long", hornc: "#2a2024", mask: "#2a2024", tail: "tuft" }) },
-    ibex: { tr: "Dağ keçisi", en: "Ibex", d: quad({ len: 13, h: 5, leg: 6, col: "#a8865a", neck: 2, head: [4, 3], snout: 2, ear: "pt", horn: "curve", hornc: "#5a4a3a", beard: "#5a4a3a", tail: "short" }) },
-    markhor: { tr: "Markhor", en: "Markhor", d: quad({ len: 13, h: 5, leg: 6, col: "#c8b090", hair: "#e8dcc8", neck: 2, head: [4, 3], snout: 2, ear: "pt", horn: "spiral", hornc: "#6a5a4a", beard: "#e8dcc8", tail: "short" }) },
-    mouflon: { tr: "Muflon", en: "Mouflon", d: quad({ len: 13, h: 5, leg: 6, col: "#8a4a2a", saddle: "#f0e0c8", neck: 2, head: [4, 3], snout: 2, ear: "pt", horn: "curve", hornc: "#c8b890", tail: "short" }) },
-    goat: { tr: "Keçi", en: "Goat", d: quad({ len: 12, h: 5, leg: 5, col: "#f0ece4", neck: 2, head: [4, 3], snout: 2, ear: "long", horn: "up", beard: "#e0d8c8", tail: "short" }) },
-    sheep: { tr: "Koyun", en: "Sheep", d: quad({ len: 12, h: 6, leg: 4, col: "#f4f0e6", headc: "#2a2024", head: [3, 3], snout: 1, ear: "rd", tail: "short" }) },
-    elephant: { tr: "Fil", en: "Elephant", d: quad({ len: 20, h: 10, leg: 7, col: "#9a9aa6", head: [6, 6], ear: "flap", trunk: true, tusk: true, tail: "thin" }) },
-    rhino: { tr: "Gergedan", en: "Rhino", d: quad({ len: 19, h: 8, leg: 4, col: "#8a8e96", head: [5, 4], snout: 3, ear: "pt", nosehorn: true, hornc: "#c8c0b0", tail: "thin" }) },
-    hippo: { tr: "Su aygırı", en: "Hippo", d: quad({ len: 19, h: 8, leg: 3, col: "#8a7684", belly: "#d8a8b0", head: [6, 5], snout: 2, ear: "rd", tail: "short" }) },
-    pygmyhippo: { tr: "Cüce su aygırı", en: "Pygmy hippo", d: quad({ len: 13, h: 6, leg: 3, col: "#6a5a66", belly: "#c898a0", head: [5, 4], snout: 1, ear: "rd", tail: "short" }) },
-    kangaroo: { tr: "Kanguru", en: "Kangaroo", d: kangaroo({}) },
-    koala: { tr: "Koala", en: "Koala", d: koala() },
-    sloth: { tr: "Tembel hayvan", en: "Sloth", d: sloth() },
-    platypus: { tr: "Ornitorenk", en: "Platypus", d: platy() },
+    horse: CatI18n.p({ tr: "At", en: "Horse", d: quad({ len: 16, h: 6, leg: 7, col: "#8a5230", neck: 5, mane: "#3a2418", head: [5, 3], snout: 2, ear: "pt", tail: "horse", hoof: "#2a2024" }) }),
+    cow: CatI18n.p({ tr: "İnek", en: "Cow", d: quad({ len: 16, h: 7, leg: 5, col: "#f4f4ee", spots: "#2a2024", big: true, head: [4, 4], snout: 2, snc: "#f0b0b0", ear: "rd", horn: "cow", tail: "tuft" }) }),
+    bull: CatI18n.p({ tr: "Boğa", en: "Bull", d: quad({ len: 16, h: 8, leg: 5, col: "#3a2a22", head: [5, 4], snout: 2, ear: "rd", horn: "cow", hornc: "#f4ece0", tail: "tuft" }) }),
+    bison: CatI18n.p({ tr: "Bizon", en: "Bison", d: quad({ len: 17, h: 8, leg: 4, col: "#5a3a22", hump: 3, head: [5, 5], snout: 1, ear: "rd", horn: "cow", hornc: "#2a2024", beard: "#3a2418", tail: "tuft" }) }),
+    aurochs: CatI18n.p({ tr: "Yaban öküzü", en: "Aurochs", d: quad({ len: 17, h: 8, leg: 5, col: "#2a2020", saddle: "#c8a070", head: [5, 4], snout: 2, ear: "rd", horn: "curve", tail: "tuft" }) }),
+    buffalo: CatI18n.p({ tr: "Manda", en: "Water buffalo", d: quad({ len: 17, h: 7, leg: 4, col: "#4a4a54", head: [5, 4], snout: 2, ear: "rd", horn: "curve", hornc: "#8a8a8a", tail: "tuft" }) }),
+    kouprey: CatI18n.p({ tr: "Kouprey", en: "Kouprey", d: quad({ len: 16, h: 7, leg: 5, col: "#5a5a5a", sock: "#e8e8e8", head: [5, 4], snout: 2, ear: "rd", horn: "up", tail: "tuft" }) }),
+    yak: CatI18n.p({ tr: "Yak", en: "Yak", d: quad({ len: 16, h: 8, leg: 3, col: "#3a2a22", hair: "#2a1e18", hump: 2, head: [5, 4], snout: 1, ear: "rd", horn: "curve", hornc: "#e8e0d0", tail: "bushy" }) }),
+    takin: CatI18n.p({ tr: "Takin", en: "Takin", d: quad({ len: 15, h: 8, leg: 4, col: "#d8b060", head: [6, 5], snout: 2, snc: "#3a2a22", ear: "rd", horn: "curve", hornc: "#3a2a22", tail: "short" }) }),
+    camel: CatI18n.p({ tr: "Deve", en: "Camel", d: quad({ len: 16, h: 6, leg: 8, col: "#d8aa6a", hump: 4, neck: 6, head: [4, 3], snout: 2, ear: "rd", tail: "tuft" }) }),
+    llama: CatI18n.p({ tr: "Lama", en: "Llama", d: quad({ len: 12, h: 6, leg: 7, col: "#f0e6d4", hair: "#e0d4c0", neck: 8, head: [4, 3], snout: 2, ear: "long", tail: "short" }) }),
+    giraffe: CatI18n.p({ tr: "Zürafa", en: "Giraffe", d: quad({ len: 14, h: 6, leg: 11, col: "#f0c060", spots: "#a8682a", big: true, neck: 14, mane: "#a8682a", head: [4, 3], snout: 2, ear: "rd", horn: "ossi", tail: "tuft" }) }),
+    okapi: CatI18n.p({ tr: "Okapi", en: "Okapi", d: quad({ len: 15, h: 6, leg: 7, col: "#5a2a22", sock: "#f4ece0", neck: 5, head: [4, 3], snout: 2, ear: "big", horn: "ossi", tail: "tuft" }) }),
+    zebra: CatI18n.p({ tr: "Zebra", en: "Zebra", d: quad({ len: 15, h: 6, leg: 7, col: "#f8f8f4", stripes: "#1c1c22", neck: 5, mane: "#1c1c22", head: [5, 3], snout: 2, ear: "pt", tail: "horse", hoof: "#1c1c22" }) }),
+    deer: CatI18n.p({ tr: "Geyik", en: "Deer", d: quad({ len: 13, h: 5, leg: 7, col: "#b07a46", belly: "#f4e6d0", neck: 4, head: [4, 3], snout: 2, ear: "pt", horn: "antler", hornc: "#d8c8a8", tail: "short" }) }),
+    reindeer: CatI18n.p({ tr: "Ren geyiği", en: "Reindeer", d: quad({ len: 14, h: 6, leg: 6, col: "#8a6a4a", belly: "#f4ece0", neck: 4, head: [4, 3], snout: 2, ear: "pt", horn: "antler", hornc: "#e8dcc0", tail: "short" }) }),
+    moose: CatI18n.p({ tr: "Mus geyiği", en: "Moose", d: quad({ len: 17, h: 7, leg: 8, col: "#4a3426", hump: 2, neck: 3, head: [5, 4], snout: 3, ear: "pt", horn: "palm", hornc: "#d8c8a8", beard: "#3a2418", tail: "short" }) }),
+    gazelle: CatI18n.p({ tr: "Ceylan", en: "Gazelle", d: quad({ len: 12, h: 4, leg: 7, col: "#d8a060", belly: "#fbf0dc", stripes: null, neck: 3, head: [3, 3], snout: 2, ear: "pt", horn: "up", hornc: "#3a2a22", tail: "short" }) }),
+    springbok: CatI18n.p({ tr: "Springbok", en: "Springbok", d: quad({ len: 12, h: 4, leg: 7, col: "#c88a4a", belly: "#fbf6ea", neck: 3, head: [3, 3], snout: 2, ear: "pt", horn: "spiral", hornc: "#2a2024", tail: "short" }) }),
+    antelope: CatI18n.p({ tr: "Antilop", en: "Antelope", d: quad({ len: 14, h: 5, leg: 7, col: "#a86a3a", belly: "#f4e6d0", neck: 3, head: [4, 3], snout: 2, ear: "pt", horn: "spiral", hornc: "#2a2024", tail: "short" }) }),
+    oryx: CatI18n.p({ tr: "Oryx", en: "Oryx", d: quad({ len: 14, h: 5, leg: 7, col: "#f0ece4", sock: "#e8e0d4", saddle: "#c8a070", neck: 3, head: [4, 3], snout: 2, ear: "pt", horn: "long", hornc: "#2a2024", mask: "#2a2024", tail: "tuft" }) }),
+    ibex: CatI18n.p({ tr: "Dağ keçisi", en: "Ibex", d: quad({ len: 13, h: 5, leg: 6, col: "#a8865a", neck: 2, head: [4, 3], snout: 2, ear: "pt", horn: "curve", hornc: "#5a4a3a", beard: "#5a4a3a", tail: "short" }) }),
+    markhor: CatI18n.p({ tr: "Markhor", en: "Markhor", d: quad({ len: 13, h: 5, leg: 6, col: "#c8b090", hair: "#e8dcc8", neck: 2, head: [4, 3], snout: 2, ear: "pt", horn: "spiral", hornc: "#6a5a4a", beard: "#e8dcc8", tail: "short" }) }),
+    mouflon: CatI18n.p({ tr: "Muflon", en: "Mouflon", d: quad({ len: 13, h: 5, leg: 6, col: "#8a4a2a", saddle: "#f0e0c8", neck: 2, head: [4, 3], snout: 2, ear: "pt", horn: "curve", hornc: "#c8b890", tail: "short" }) }),
+    goat: CatI18n.p({ tr: "Keçi", en: "Goat", d: quad({ len: 12, h: 5, leg: 5, col: "#f0ece4", neck: 2, head: [4, 3], snout: 2, ear: "long", horn: "up", beard: "#e0d8c8", tail: "short" }) }),
+    sheep: CatI18n.p({ tr: "Koyun", en: "Sheep", d: quad({ len: 12, h: 6, leg: 4, col: "#f4f0e6", headc: "#2a2024", head: [3, 3], snout: 1, ear: "rd", tail: "short" }) }),
+    elephant: CatI18n.p({ tr: "Fil", en: "Elephant", d: quad({ len: 20, h: 10, leg: 7, col: "#9a9aa6", head: [6, 6], ear: "flap", trunk: true, tusk: true, tail: "thin" }) }),
+    rhino: CatI18n.p({ tr: "Gergedan", en: "Rhino", d: quad({ len: 19, h: 8, leg: 4, col: "#8a8e96", head: [5, 4], snout: 3, ear: "pt", nosehorn: true, hornc: "#c8c0b0", tail: "thin" }) }),
+    hippo: CatI18n.p({ tr: "Su aygırı", en: "Hippo", d: quad({ len: 19, h: 8, leg: 3, col: "#8a7684", belly: "#d8a8b0", head: [6, 5], snout: 2, ear: "rd", tail: "short" }) }),
+    pygmyhippo: CatI18n.p({ tr: "Cüce su aygırı", en: "Pygmy hippo", d: quad({ len: 13, h: 6, leg: 3, col: "#6a5a66", belly: "#c898a0", head: [5, 4], snout: 1, ear: "rd", tail: "short" }) }),
+    kangaroo: CatI18n.p({ tr: "Kanguru", en: "Kangaroo", d: kangaroo({}) }),
+    koala: CatI18n.p({ tr: "Koala", en: "Koala", d: koala() }),
+    sloth: CatI18n.p({ tr: "Tembel hayvan", en: "Sloth", d: sloth() }),
+    platypus: CatI18n.p({ tr: "Ornitorenk", en: "Platypus", d: platy() }),
     // ---- primates
-    macaque: { tr: "Japon makağı", en: "Snow monkey", d: prim({ col: "#b0a090", face: "#ff8a8a", tail: "none" }) },
-    chimp: { tr: "Şempanze", en: "Chimpanzee", d: prim({ col: "#2a2024", face: "#c8a080", longArms: true, tail: "none" }) },
-    gorilla: { tr: "Goril", en: "Gorilla", d: prim({ col: "#2a2830", face: "#4a4048", s: 1.4, longArms: true, tail: "none", belly: "#4a4650" }) },
-    orangutan: { tr: "Orangutan", en: "Orangutan", d: prim({ col: "#c0602a", face: "#a87060", s: 1.2, longArms: true, tail: "none" }) },
-    proboscis: { tr: "Hortumlu maymun", en: "Proboscis monkey", d: prim({ col: "#d0905a", face: "#f0c0a0", nose: "#e8906a", tail: "long" }) },
-    tarsier: { tr: "Tarsier", en: "Tarsier", d: prim({ col: "#b08a6a", face: "#c8a080", s: 0.8, big: true, tail: "long" }) },
-    lemur: { tr: "Lemur", en: "Lemur", d: prim({ col: "#9a9aa6", face: "#f4f0ea", tail: "ring" }) },
-    monkey: { tr: "Maymun", en: "Monkey", d: prim({ col: "#8a5a32", face: "#e8c0a0", tail: "long" }) },
+    macaque: CatI18n.p({ tr: "Japon makağı", en: "Snow monkey", d: prim({ col: "#b0a090", face: "#ff8a8a", tail: "none" }) }),
+    chimp: CatI18n.p({ tr: "Şempanze", en: "Chimpanzee", d: prim({ col: "#2a2024", face: "#c8a080", longArms: true, tail: "none" }) }),
+    gorilla: CatI18n.p({ tr: "Goril", en: "Gorilla", d: prim({ col: "#2a2830", face: "#4a4048", s: 1.4, longArms: true, tail: "none", belly: "#4a4650" }) }),
+    orangutan: CatI18n.p({ tr: "Orangutan", en: "Orangutan", d: prim({ col: "#c0602a", face: "#a87060", s: 1.2, longArms: true, tail: "none" }) }),
+    proboscis: CatI18n.p({ tr: "Hortumlu maymun", en: "Proboscis monkey", d: prim({ col: "#d0905a", face: "#f0c0a0", nose: "#e8906a", tail: "long" }) }),
+    tarsier: CatI18n.p({ tr: "Tarsier", en: "Tarsier", d: prim({ col: "#b08a6a", face: "#c8a080", s: 0.8, big: true, tail: "long" }) }),
+    lemur: CatI18n.p({ tr: "Lemur", en: "Lemur", d: prim({ col: "#9a9aa6", face: "#f4f0ea", tail: "ring" }) }),
+    monkey: CatI18n.p({ tr: "Maymun", en: "Monkey", d: prim({ col: "#8a5a32", face: "#e8c0a0", tail: "long" }) }),
     // ---- reptiles and friends
-    crocodile: { tr: "Timsah", en: "Crocodile", d: rept({ len: 18, col: "#4f7a3a", ridge: "#3a5a2a", snout: 6, teeth: true, tail: 10 }) },
-    komodo: { tr: "Komodo ejderi", en: "Komodo dragon", d: rept({ len: 16, col: "#7a7262", snout: 4, tail: 9 }) },
-    iguana: { tr: "İguana", en: "Iguana", d: rept({ len: 11, col: "#5fae54", crestc: "#3f8a3a", snout: 2, tail: 9 }) },
-    turtle: { tr: "Deniz kaplumbağası", en: "Sea turtle", d: rept({ len: 12, col: "#8ab070", shell: 3, shellc: "#6a8a3a" }) },
-    tortoise: { tr: "Dev kaplumbağa", en: "Giant tortoise", d: rept({ len: 16, col: "#8a8070", shell: 6, shellc: "#5a5040" }) },
-    axolotl: { tr: "Aksolotl", en: "Axolotl", d: sea("axolotl") },
+    crocodile: CatI18n.p({ tr: "Timsah", en: "Crocodile", d: rept({ len: 18, col: "#4f7a3a", ridge: "#3a5a2a", snout: 6, teeth: true, tail: 10 }) }),
+    komodo: CatI18n.p({ tr: "Komodo ejderi", en: "Komodo dragon", d: rept({ len: 16, col: "#7a7262", snout: 4, tail: 9 }) }),
+    iguana: CatI18n.p({ tr: "İguana", en: "Iguana", d: rept({ len: 11, col: "#5fae54", crestc: "#3f8a3a", snout: 2, tail: 9 }) }),
+    turtle: CatI18n.p({ tr: "Deniz kaplumbağası", en: "Sea turtle", d: rept({ len: 12, col: "#8ab070", shell: 3, shellc: "#6a8a3a" }) }),
+    tortoise: CatI18n.p({ tr: "Dev kaplumbağa", en: "Giant tortoise", d: rept({ len: 16, col: "#8a8070", shell: 6, shellc: "#5a5040" }) }),
+    axolotl: CatI18n.p({ tr: "Aksolotl", en: "Axolotl", d: sea("axolotl") }),
     // ---- birds on the ground
-    rooster: { tr: "Horoz", en: "Rooster", d: gbird({ col: "#c8402a", wing: "#3a5a8a", tailc: "#1c3a2a", comb: "#ff3030", neck: 2, beak: [1, "#f0c030"] }) },
-    ostrich: { tr: "Devekuşu", en: "Ostrich", d: gbird({ col: "#2a2024", wing: "#f4f0ea", leg: 9, bw: 9, bh: 6, neck: 9, neckc: "#e8b0a0", headc: "#e8b0a0", legc: "#e8b0a0", beak: [2, "#e8c0a0"] }) },
-    rhea: { tr: "Nandu", en: "Rhea", d: gbird({ col: "#9a9086", leg: 8, bw: 8, bh: 6, neck: 7, beak: [2, "#c8b0a0"], legc: "#b0a090" }) },
-    emu: { tr: "Emu", en: "Emu", d: gbird({ col: "#6a5a4a", leg: 8, bw: 8, bh: 6, neck: 7, headc: "#5a7a9a", beak: [2, "#3a3a3a"], legc: "#5a5a5a" }) },
-    flamingo: { tr: "Flamingo", en: "Flamingo", d: gbird({ col: "#ff9ab0", wing: "#ff6f8f", leg: 10, bw: 6, bh: 4, neck: 8, beak: [2, "#2a2024"], beakDown2: true, legc: "#ff8aa0" }) },
-    stork: { tr: "Leylek", en: "Stork", d: gbird({ col: "#f6f6fa", wing: "#1c1c22", leg: 9, bw: 7, bh: 4, neck: 4, beak: [4, "#e2414e"], legc: "#e2414e" }) },
-    craneb: { tr: "Taçlı turna", en: "Crowned crane", d: gbird({ col: "#6a6a7a", wing: "#f4f0ea", leg: 9, bw: 7, bh: 4, neck: 5, crest: "#f0c040", cheek: "#ff4040", beak: [2, "#2a2024"], legc: "#2a2024" }) },
-    shoebill: { tr: "Pabuçgagalı", en: "Shoebill", d: gbird({ col: "#8a96a6", leg: 9, bw: 8, bh: 6, neck: 3, hs: 4, beak: [4, "#c8b080"], beakH: 2, legc: "#3a3a44" }) },
-    ibis: { tr: "Kırmızı ibis", en: "Scarlet ibis", d: gbird({ col: "#ff4a3a", leg: 7, bw: 6, bh: 4, neck: 3, beak: [4, "#c83a2a"], beakDown2: true, legc: "#ff4a3a" }) },
-    pelican: { tr: "Pelikan", en: "Pelican", d: gbird({ col: "#f4f4f0", wing: "#c8c8d0", leg: 4, bw: 9, bh: 6, neck: 3, hs: 3, beak: [5, "#f0b040"], beakH: 2, legc: "#e0a040" }) },
-    penguin: { tr: "Penguen", en: "Penguin", d: gbird({ col: "#1c1c22", belly: "#f8f8f4", wing: "#1c1c22", leg: 1, bw: 6, bh: 8, neck: 0, hs: 4, beak: [2, "#f0a030"], legc: "#f0a030" }) },
-    puffin: { tr: "Deniz papağanı", en: "Puffin", d: gbird({ col: "#1c1c22", belly: "#f8f8f4", leg: 2, bw: 5, bh: 5, neck: 0, hs: 4, headc: "#f4f4f0", beak: [2, "#ff7a30"], beakH: 2, legc: "#ff7a30" }) },
-    kiwi: { tr: "Kivi", en: "Kiwi", d: gbird({ col: "#8a6a4a", leg: 2, bw: 8, bh: 6, neck: 0, hs: 3, beak: [5, "#e8d8b0"], legc: "#c8a878" }) },
-    dodo: { tr: "Dodo", en: "Dodo", d: gbird({ col: "#9a9aa6", wing: "#7a7a86", leg: 3, bw: 9, bh: 7, neck: 1, hs: 5, beak: [3, "#e8d080"], beakH: 2, tailc: "#f4f0ea", legc: "#e8d080" }) },
-    peacock: { tr: "Tavus kuşu", en: "Peacock", d: gbird({ col: "#1a6aa8", wing: "#2a8a6a", leg: 4, bw: 6, bh: 4, neck: 4, crest: "#1a6aa8", fan: "#3faa6a", beak: [1, "#c8c0a0"] }) },
-    hoopoe: { tr: "İbibik", en: "Hoopoe", d: gbird({ col: "#d89a5a", wing: "#2a2024", leg: 2, bw: 5, bh: 3, neck: 1, crest: "#d89a5a", beak: [3, "#2a2024"], legc: "#5a5a5a" }) },
-    swan: { tr: "Kuğu", en: "Swan", d: gbird({ col: "#fbfbfd", leg: 1, bw: 9, bh: 4, neck: 6, beak: [2, "#ff8a30"], legc: "#2a2024" }) },
-    dove: { tr: "Güvercin", en: "Dove", d: gbird({ col: "#e8e8f0", wing: "#c8c8d8", leg: 2, bw: 5, bh: 3, neck: 1, beak: [1, "#e8a0a0"], legc: "#ff8a8a" }) },
+    rooster: CatI18n.p({ tr: "Horoz", en: "Rooster", d: gbird({ col: "#c8402a", wing: "#3a5a8a", tailc: "#1c3a2a", comb: "#ff3030", neck: 2, beak: [1, "#f0c030"] }) }),
+    ostrich: CatI18n.p({ tr: "Devekuşu", en: "Ostrich", d: gbird({ col: "#2a2024", wing: "#f4f0ea", leg: 9, bw: 9, bh: 6, neck: 9, neckc: "#e8b0a0", headc: "#e8b0a0", legc: "#e8b0a0", beak: [2, "#e8c0a0"] }) }),
+    rhea: CatI18n.p({ tr: "Nandu", en: "Rhea", d: gbird({ col: "#9a9086", leg: 8, bw: 8, bh: 6, neck: 7, beak: [2, "#c8b0a0"], legc: "#b0a090" }) }),
+    emu: CatI18n.p({ tr: "Emu", en: "Emu", d: gbird({ col: "#6a5a4a", leg: 8, bw: 8, bh: 6, neck: 7, headc: "#5a7a9a", beak: [2, "#3a3a3a"], legc: "#5a5a5a" }) }),
+    flamingo: CatI18n.p({ tr: "Flamingo", en: "Flamingo", d: gbird({ col: "#ff9ab0", wing: "#ff6f8f", leg: 10, bw: 6, bh: 4, neck: 8, beak: [2, "#2a2024"], beakDown2: true, legc: "#ff8aa0" }) }),
+    stork: CatI18n.p({ tr: "Leylek", en: "Stork", d: gbird({ col: "#f6f6fa", wing: "#1c1c22", leg: 9, bw: 7, bh: 4, neck: 4, beak: [4, "#e2414e"], legc: "#e2414e" }) }),
+    craneb: CatI18n.p({ tr: "Taçlı turna", en: "Crowned crane", d: gbird({ col: "#6a6a7a", wing: "#f4f0ea", leg: 9, bw: 7, bh: 4, neck: 5, crest: "#f0c040", cheek: "#ff4040", beak: [2, "#2a2024"], legc: "#2a2024" }) }),
+    shoebill: CatI18n.p({ tr: "Pabuçgagalı", en: "Shoebill", d: gbird({ col: "#8a96a6", leg: 9, bw: 8, bh: 6, neck: 3, hs: 4, beak: [4, "#c8b080"], beakH: 2, legc: "#3a3a44" }) }),
+    ibis: CatI18n.p({ tr: "Kırmızı ibis", en: "Scarlet ibis", d: gbird({ col: "#ff4a3a", leg: 7, bw: 6, bh: 4, neck: 3, beak: [4, "#c83a2a"], beakDown2: true, legc: "#ff4a3a" }) }),
+    pelican: CatI18n.p({ tr: "Pelikan", en: "Pelican", d: gbird({ col: "#f4f4f0", wing: "#c8c8d0", leg: 4, bw: 9, bh: 6, neck: 3, hs: 3, beak: [5, "#f0b040"], beakH: 2, legc: "#e0a040" }) }),
+    penguin: CatI18n.p({ tr: "Penguen", en: "Penguin", d: gbird({ col: "#1c1c22", belly: "#f8f8f4", wing: "#1c1c22", leg: 1, bw: 6, bh: 8, neck: 0, hs: 4, beak: [2, "#f0a030"], legc: "#f0a030" }) }),
+    puffin: CatI18n.p({ tr: "Deniz papağanı", en: "Puffin", d: gbird({ col: "#1c1c22", belly: "#f8f8f4", leg: 2, bw: 5, bh: 5, neck: 0, hs: 4, headc: "#f4f4f0", beak: [2, "#ff7a30"], beakH: 2, legc: "#ff7a30" }) }),
+    kiwi: CatI18n.p({ tr: "Kivi", en: "Kiwi", d: gbird({ col: "#8a6a4a", leg: 2, bw: 8, bh: 6, neck: 0, hs: 3, beak: [5, "#e8d8b0"], legc: "#c8a878" }) }),
+    dodo: CatI18n.p({ tr: "Dodo", en: "Dodo", d: gbird({ col: "#9a9aa6", wing: "#7a7a86", leg: 3, bw: 9, bh: 7, neck: 1, hs: 5, beak: [3, "#e8d080"], beakH: 2, tailc: "#f4f0ea", legc: "#e8d080" }) }),
+    peacock: CatI18n.p({ tr: "Tavus kuşu", en: "Peacock", d: gbird({ col: "#1a6aa8", wing: "#2a8a6a", leg: 4, bw: 6, bh: 4, neck: 4, crest: "#1a6aa8", fan: "#3faa6a", beak: [1, "#c8c0a0"] }) }),
+    hoopoe: CatI18n.p({ tr: "İbibik", en: "Hoopoe", d: gbird({ col: "#d89a5a", wing: "#2a2024", leg: 2, bw: 5, bh: 3, neck: 1, crest: "#d89a5a", beak: [3, "#2a2024"], legc: "#5a5a5a" }) }),
+    swan: CatI18n.p({ tr: "Kuğu", en: "Swan", d: gbird({ col: "#fbfbfd", leg: 1, bw: 9, bh: 4, neck: 6, beak: [2, "#ff8a30"], legc: "#2a2024" }) }),
+    dove: CatI18n.p({ tr: "Güvercin", en: "Dove", d: gbird({ col: "#e8e8f0", wing: "#c8c8d8", leg: 2, bw: 5, bh: 3, neck: 1, beak: [1, "#e8a0a0"], legc: "#ff8a8a" }) }),
     // ---- birds in the air
-    eagle: { tr: "Kartal", en: "Eagle", fly: true, d: fbird({ col: "#6a4a2a", headc: "#f4f4f0", beak: [2, "#f0c030"], s: 1.6, slow: true }) },
-    falcon: { tr: "Şahin", en: "Falcon", fly: true, d: fbird({ col: "#7a6a5a", belly: "#e8dcc8", beak: [1, "#f0c030"], s: 1.2 }) },
-    condor: { tr: "And kondoru", en: "Andean condor", fly: true, d: fbird({ col: "#1c1c22", wing: "#f4f0ea", headc: "#e8a090", beak: [2, "#c8b090"], s: 2, slow: true }) },
-    frigatebird: { tr: "Firkateyn kuşu", en: "Frigatebird", fly: true, d: fbird({ col: "#1c1c22", throat: "#ff3030", beak: [2, "#8a8a8a"], s: 1.6, slow: true }) },
-    parrot: { tr: "Papağan", en: "Parrot", fly: true, d: fbird({ col: "#3faa4a", wing: "#2a6ad8", headc: "#ffd34d", beak: [1, "#f4f0ea"] }) },
-    macaw: { tr: "Ara papağanı", en: "Macaw", fly: true, d: fbird({ col: "#e2414e", wing: "#2a6ad8", headc: "#e2414e", tailLong: true, tailc: "#e2414e", beak: [2, "#f4f0ea"], s: 1.2 }) },
-    toucan: { tr: "Tukan", en: "Toucan", fly: true, d: fbird({ col: "#1c1c22", throat: "#ffd34d", beak: [4, "#ff8a2e"], beakH: 2 }) },
-    quetzal: { tr: "Ketzal", en: "Quetzal", fly: true, d: fbird({ col: "#2aaa6a", belly: "#e2414e", tailLong: true, tailc: "#2aaa6a", beak: [1, "#f0c030"] }) },
-    hummingbird: { tr: "Sinek kuşu", en: "Hummingbird", fly: true, d: fbird({ col: "#2aaa8a", throat: "#ff3a8a", beak: [3, "#2a2024"], s: 0.7 }) },
-    motmot: { tr: "Motmot", en: "Motmot", fly: true, d: fbird({ col: "#3aaa8a", headc: "#2a6ad8", tailLong: true, beak: [1, "#2a2024"] }) },
-    trogon: { tr: "Trogon", en: "Trogon", fly: true, d: fbird({ col: "#2a6ad8", belly: "#e2414e", beak: [1, "#f0c030"] }) },
-    troupial: { tr: "Turpiyal", en: "Troupial", fly: true, d: fbird({ col: "#ff9a2a", headc: "#1c1c22", wing: "#1c1c22", beak: [1, "#c8c8c8"] }) },
-    palmchat: { tr: "Palmiye kuşu", en: "Palmchat", fly: true, d: fbird({ col: "#8a7a4a", belly: "#f0e0b0", beak: [1, "#f0c030"] }) },
-    sunbird: { tr: "Güneş kuşu", en: "Sunbird", fly: true, d: fbird({ col: "#2a8aa8", belly: "#ffcf40", beak: [2, "#2a2024"], s: 0.8 }) },
-    paradise: { tr: "Cennet kuşu", en: "Bird of paradise", fly: true, d: fbird({ col: "#ffcf40", headc: "#2aaa6a", tailLong: true, tailc: "#ff9a2a", beak: [1, "#c8c8c8"] }) },
-    gull: { tr: "Martı", en: "Seagull", fly: true, d: fbird({ col: "#f4f4f8", wing: "#9aa6b4", beak: [2, "#f0c030"], s: 1.3, slow: true }) },
+    eagle: CatI18n.p({ tr: "Kartal", en: "Eagle", fly: true, d: fbird({ col: "#6a4a2a", headc: "#f4f4f0", beak: [2, "#f0c030"], s: 1.6, slow: true }) }),
+    falcon: CatI18n.p({ tr: "Şahin", en: "Falcon", fly: true, d: fbird({ col: "#7a6a5a", belly: "#e8dcc8", beak: [1, "#f0c030"], s: 1.2 }) }),
+    condor: CatI18n.p({ tr: "And kondoru", en: "Andean condor", fly: true, d: fbird({ col: "#1c1c22", wing: "#f4f0ea", headc: "#e8a090", beak: [2, "#c8b090"], s: 2, slow: true }) }),
+    frigatebird: CatI18n.p({ tr: "Firkateyn kuşu", en: "Frigatebird", fly: true, d: fbird({ col: "#1c1c22", throat: "#ff3030", beak: [2, "#8a8a8a"], s: 1.6, slow: true }) }),
+    parrot: CatI18n.p({ tr: "Papağan", en: "Parrot", fly: true, d: fbird({ col: "#3faa4a", wing: "#2a6ad8", headc: "#ffd34d", beak: [1, "#f4f0ea"] }) }),
+    macaw: CatI18n.p({ tr: "Ara papağanı", en: "Macaw", fly: true, d: fbird({ col: "#e2414e", wing: "#2a6ad8", headc: "#e2414e", tailLong: true, tailc: "#e2414e", beak: [2, "#f4f0ea"], s: 1.2 }) }),
+    toucan: CatI18n.p({ tr: "Tukan", en: "Toucan", fly: true, d: fbird({ col: "#1c1c22", throat: "#ffd34d", beak: [4, "#ff8a2e"], beakH: 2 }) }),
+    quetzal: CatI18n.p({ tr: "Ketzal", en: "Quetzal", fly: true, d: fbird({ col: "#2aaa6a", belly: "#e2414e", tailLong: true, tailc: "#2aaa6a", beak: [1, "#f0c030"] }) }),
+    hummingbird: CatI18n.p({ tr: "Sinek kuşu", en: "Hummingbird", fly: true, d: fbird({ col: "#2aaa8a", throat: "#ff3a8a", beak: [3, "#2a2024"], s: 0.7 }) }),
+    motmot: CatI18n.p({ tr: "Motmot", en: "Motmot", fly: true, d: fbird({ col: "#3aaa8a", headc: "#2a6ad8", tailLong: true, beak: [1, "#2a2024"] }) }),
+    trogon: CatI18n.p({ tr: "Trogon", en: "Trogon", fly: true, d: fbird({ col: "#2a6ad8", belly: "#e2414e", beak: [1, "#f0c030"] }) }),
+    troupial: CatI18n.p({ tr: "Turpiyal", en: "Troupial", fly: true, d: fbird({ col: "#ff9a2a", headc: "#1c1c22", wing: "#1c1c22", beak: [1, "#c8c8c8"] }) }),
+    palmchat: CatI18n.p({ tr: "Palmiye kuşu", en: "Palmchat", fly: true, d: fbird({ col: "#8a7a4a", belly: "#f0e0b0", beak: [1, "#f0c030"] }) }),
+    sunbird: CatI18n.p({ tr: "Güneş kuşu", en: "Sunbird", fly: true, d: fbird({ col: "#2a8aa8", belly: "#ffcf40", beak: [2, "#2a2024"], s: 0.8 }) }),
+    paradise: CatI18n.p({ tr: "Cennet kuşu", en: "Bird of paradise", fly: true, d: fbird({ col: "#ffcf40", headc: "#2aaa6a", tailLong: true, tailc: "#ff9a2a", beak: [1, "#c8c8c8"] }) }),
+    gull: CatI18n.p({ tr: "Martı", en: "Seagull", fly: true, d: fbird({ col: "#f4f4f8", wing: "#9aa6b4", beak: [2, "#f0c030"], s: 1.3, slow: true }) }),
     // ---- sea
-    dolphin: { tr: "Yunus", en: "Dolphin", swim: "jump", d: sea("dolphin") },
-    whale: { tr: "Balina", en: "Whale", swim: "far", d: sea("whale") },
-    jellyfish: { tr: "Denizanası", en: "Jellyfish", swim: "drift", d: sea("jelly") },
-    seal: { tr: "Fok", en: "Seal", beach: true, d: sea("seal") },
-    crab: { tr: "Yengeç", en: "Crab", beach: true, d: sea("crab") },
-    fish: { tr: "Tropik balık", en: "Tropical fish", swim: "fish", d: sea("fish", { col: "#ff8a3d", stripe: "#fff" }) },
-    bluefish: { tr: "Mavi balık", en: "Blue tang", swim: "fish", d: sea("fish", { col: "#3a7ad8", fin: "#ffd34d" }) },
-    salmon: { tr: "Somon balığı", en: "Salmon", swim: "jump", d: sea("fish", { col: "#e88a7a", fin: "#c86a5a" }) },
-    koi: { tr: "Koi balığı", en: "Koi", swim: "fish", d: sea("fish", { col: "#fbfbfd", stripe: "#ff6a3a" }) },
+    dolphin: CatI18n.p({ tr: "Yunus", en: "Dolphin", swim: "jump", d: sea("dolphin") }),
+    whale: CatI18n.p({ tr: "Balina", en: "Whale", swim: "far", d: sea("whale") }),
+    jellyfish: CatI18n.p({ tr: "Denizanası", en: "Jellyfish", swim: "drift", d: sea("jelly") }),
+    seal: CatI18n.p({ tr: "Fok", en: "Seal", beach: true, d: sea("seal") }),
+    crab: CatI18n.p({ tr: "Yengeç", en: "Crab", beach: true, d: sea("crab") }),
+    fish: CatI18n.p({ tr: "Tropik balık", en: "Tropical fish", swim: "fish", d: sea("fish", { col: "#ff8a3d", stripe: "#fff" }) }),
+    bluefish: CatI18n.p({ tr: "Mavi balık", en: "Blue tang", swim: "fish", d: sea("fish", { col: "#3a7ad8", fin: "#ffd34d" }) }),
+    salmon: CatI18n.p({ tr: "Somon balığı", en: "Salmon", swim: "jump", d: sea("fish", { col: "#e88a7a", fin: "#c86a5a" }) }),
+    koi: CatI18n.p({ tr: "Koi balığı", en: "Koi", swim: "fish", d: sea("fish", { col: "#fbfbfd", stripe: "#ff6a3a" }) }),
   };
 
   // draw an animal at (x, y = its feet), facing dir, with pixels k big
@@ -342,9 +342,9 @@
   }
   const BIOMES = {
     // 🌳 a city park (the one we had: the default when a city has nothing more special)
-    city: { tr: "Şehir parkı", en: "City park", animals: ["dove", "fox", "swan"], bg: null },
+    city: CatI18n.p({ tr: "Şehir parkı", en: "City park", animals: ["dove", "fox", "swan"], bg: null }),
     // 🏝️ an island: beach on the left, the ocean on the right; cats swim, sunbathe and play with a beach ball
-    island: { tr: "Ada plajı", en: "Island beach", water: 0.5, props: ["parasol", "beachball", "towel", "towel2"], animals: ["crab", "turtle", "dolphin", "fish", "bluefish", "pelican", "parrot", "gull"],
+    island: CatI18n.p({ tr: "Ada plajı", en: "Island beach", water: 0.5, props: ["parasol", "beachball", "towel", "towel2"], animals: ["crab", "turtle", "dolphin", "fish", "bluefish", "pelican", "parrot", "gull"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(110,200,255,0)", "rgba(140,215,255,.75)"); cloudsOf(px, W, f, k, 5);
         const sx = W * (1 - this.water);
@@ -362,9 +362,9 @@
         const k = Math.max(2, Math.round(w.toyScale)), f = w.floor, sx = w.W * (1 - this.water); S.t = (S.t || 0) + dt;
         ctx.fillStyle = "rgba(255,255,255,.75)"; for (let i = 0; i < 9; i++) { const x = sx + ((i * 97 + S.t * 24) % (w.W - sx)), y = f - (1 + (i % 2)) * k; ctx.fillRect(Math.round(x), Math.round(y), 5 * k, k); }
         const foam = Math.sin(S.t * 1.3) * 4 * k; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(sx - 4 * k + foam, f - 3 * k, 14 * k, k);
-      } },
+      } }),
     // 🧊 the poles: snowy hills, igloos, an old hut, northern lights at night; it always snows a little
-    polar: { tr: "Kutup", en: "Polar", snow: true, props: ["igloo"], animals: ["polarbear", "wolf", "reindeer", "seal", "penguin", "fox"],
+    polar: CatI18n.p({ tr: "Kutup", en: "Polar", snow: true, props: ["igloo"], animals: ["polarbear", "wolf", "reindeer", "seal", "penguin", "fox"],
       bg(g, W, H, f, k, px, city) {
         sky(g, W, f, "rgba(30,50,100,0)", "rgba(80,120,190,.55)");
         for (let x = 0; x < W; x += k) { const y = f - 250 * k / 3 + Math.sin(x / 70) * 22 + Math.sin(x / 23) * 6; for (let i = 0; i < 8; i++) { g.fillStyle = `rgba(${90 + i * 10},${240 - i * 8},${170 + i * 6},${0.12 - i * 0.012})`; g.fillRect(x, y + i * 4, k, 5); } }
@@ -375,9 +375,9 @@
         else { const bx = W * 0.5; px(bx, f - 16 * k, 40 * k, 16 * k, "#e2414e"); px(bx + 4 * k, f - 12 * k, 6 * k, 5 * k, "#bfe6ff"); px(bx + 30 * k, f - 26 * k, k, 10 * k, "#5a5a5a"); px(bx + 31 * k, f - 26 * k, 8 * k, 5 * k, "#0f4c81"); }
         px(0, f - 3 * k, W, H - f + 3 * k, "#f4f8ff"); for (let x = 0; x < W; x += 9 * k) px(x + ((x / k) % 4) * k, f - 2 * k, 3 * k, k, "#dbe6f6");
         px(W * 0.3, f - 3 * k, 20 * k, 3 * k, "#c9d8ee"); px(W * 0.3 + 2 * k, f - 2 * k, 16 * k, 2 * k, "#2c5a8a");
-      } },
+      } }),
     // 🌴 rainforest: tall trunks, lianas, flowers, a river with a crocodile, a drizzle now and then
-    jungle: { tr: "Yağmur ormanı", en: "Rainforest", props: ["hammock"], animals: ["crocodile", "parrot", "macaw", "toucan", "monkey", "sloth", "tapir", "jaguar", "capybara"],
+    jungle: CatI18n.p({ tr: "Yağmur ormanı", en: "Rainforest", props: ["hammock"], animals: ["crocodile", "parrot", "macaw", "toucan", "monkey", "sloth", "tapir", "jaguar", "capybara"],
       bg(g, W, H, f, k, px) {
         fade(g, W, f, "rgba(40,100,50,.75)"); px(0, f - 240, W, 240, "rgba(40,100,50,.75)");
         for (let i = 0; i < W / (26 * k); i++) { const x = i * 26 * k + hash(i) * 10 * k; px(x, f - 240, 5 * k, 240, "#5a3a26"); px(x + k, f - 240, 2 * k, 240, "#6a4a32"); }
@@ -388,9 +388,9 @@
         grass(px, W, f, k, "#4f8a3a", "#3a6a2a", H); px(rx, f - 2 * k, W * 0.3, 2 * k + H - f, "#3a7a8a");
         for (let i = 0; i < W / (4 * k); i++) { const x = i * 4 * k; if (x > rx && x < rx + W * 0.3) continue; px(x, f - (5 + (i % 3)) * k, k, (5 + (i % 3)) * k, "#2f6a2a"); px(x - k, f - (6 + (i % 3)) * k, 3 * k, k, "#5fae54"); }
       },
-      front(ctx, w, dt, S) { const k = Math.max(2, Math.round(w.toyScale)); S.t = (S.t || 0) + dt; ctx.fillStyle = "rgba(200,230,255,.45)"; for (let i = 0; i < 40; i++) { const x = (i * 131 + S.t * 30) % w.W, y = (i * 53 + S.t * 260) % (w.floor - 40) + 40; ctx.fillRect(Math.round(x), Math.round(y), k, 3 * k); } } },
+      front(ctx, w, dt, S) { const k = Math.max(2, Math.round(w.toyScale)); S.t = (S.t || 0) + dt; ctx.fillStyle = "rgba(200,230,255,.45)"; for (let i = 0; i < 40; i++) { const x = (i * 131 + S.t * 30) % w.W, y = (i * 53 + S.t * 260) % (w.floor - 40) + 40; ctx.fillRect(Math.round(x), Math.round(y), k, 3 * k); } } }),
     // 🏜️ desert: dunes, an oasis with palms (pyramids in Cairo)
-    desert: { tr: "Çöl", en: "Desert", props: ["parasol"], animals: ["camel", "fennec", "oryx", "falcon", "gazelle", "iguana"],
+    desert: CatI18n.p({ tr: "Çöl", en: "Desert", props: ["parasol"], animals: ["camel", "fennec", "oryx", "falcon", "gazelle", "iguana"],
       bg(g, W, H, f, k, px, city) {
         sky(g, W, f, "rgba(255,210,140,0)", "rgba(255,220,160,.6)"); sun(px, W * 0.82, f - 260, k, "rgba(255,240,180,.9)");
         if (city && city.id === "cairo") { const pyr = (x, s) => { for (let i = 0; i < s; i++) { px(x - i * k, f - (s - i) * k, (i * 2 + 1) * k, k, i % 3 ? "#e0b866" : "#c99a4a"); px(x, f - (s - i) * k, (i + 1) * k, k, "#c9a058"); } }; pyr(W * 0.3, 60); pyr(W * 0.5, 44); pyr(W * 0.14, 34);
@@ -401,17 +401,17 @@
         px(0, f - 2 * k, W, H - f + 2 * k, "#f0d690"); for (let x = 0; x < W; x += 11 * k) px(x + ((x / k) % 5) * k, f - k, 4 * k, k, "#e0c070");
         for (let i = 0; i < 5; i++) { const x = W * (0.25 + i * 0.15); px(x, f - 8 * k, 2 * k, 8 * k, "#5f9a4a"); px(x - 2 * k, f - 6 * k, 2 * k, 3 * k, "#5f9a4a"); px(x + 2 * k, f - 7 * k, 2 * k, 3 * k, "#5f9a4a"); }
       },
-      front(ctx, w, dt, S) { S.tw = (S.tw ?? -60) + dt * 50; if (S.tw > w.W + 60) S.tw = -60 - Math.random() * 600; const k = Math.max(2, Math.round(w.toyScale)), x = S.tw, y = w.floor - 6 * k - Math.abs(Math.sin(S.tw / 30)) * 10 * k; ctx.strokeStyle = "#a88a5a"; ctx.lineWidth = k; ctx.beginPath(); ctx.arc(x, y, 5 * k, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(x + k, y - k, 3 * k, 0, 7); ctx.stroke(); } },
+      front(ctx, w, dt, S) { S.tw = (S.tw ?? -60) + dt * 50; if (S.tw > w.W + 60) S.tw = -60 - Math.random() * 600; const k = Math.max(2, Math.round(w.toyScale)), x = S.tw, y = w.floor - 6 * k - Math.abs(Math.sin(S.tw / 30)) * 10 * k; ctx.strokeStyle = "#a88a5a"; ctx.lineWidth = k; ctx.beginPath(); ctx.arc(x, y, 5 * k, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(x + k, y - k, 3 * k, 0, 7); ctx.stroke(); } }),
     // 🦒 savanna: golden grass, acacias, a far mountain
-    savanna: { tr: "Savan", en: "Savanna", animals: ["lion", "giraffe", "zebra", "elephant", "gazelle", "ostrich", "rhino"],
+    savanna: CatI18n.p({ tr: "Savan", en: "Savanna", animals: ["lion", "giraffe", "zebra", "elephant", "gazelle", "ostrich", "rhino"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(255,190,110,0)", "rgba(255,200,130,.55)"); sun(px, W * 0.2, f - 240, k, "rgba(255,220,140,.9)");
         hills(g, W, f, k, "rgba(150,140,170,.7)", 50, 26, 13, 2); hills(g, W, f, k, "#d8b860", 10, 4, 3);
         acacia(px, W * 0.15, f, k, 1.2); acacia(px, W * 0.62, f, k, 0.9); acacia(px, W * 0.9, f, k, 1.1);
         px(0, f - 2 * k, W, H - f + 2 * k, "#d8b860"); for (let x = 0; x < W; x += 3 * k) px(x, f - (3 + ((x / k) % 4)) * k, k, (3 + ((x / k) % 4)) * k, (x / k) % 2 ? "#c8a040" : "#e8c870");
-      } },
+      } }),
     // 🏔️ mountains: snowy peaks, rocks, a wooden chalet
-    mountain: { tr: "Dağ", en: "Mountains", snow: "light", animals: ["ibex", "goat", "eagle", "yak", "llama", "snowleo", "condor"],
+    mountain: CatI18n.p({ tr: "Dağ", en: "Mountains", snow: "light", animals: ["ibex", "goat", "eagle", "yak", "llama", "snowleo", "condor"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(140,190,240,0)", "rgba(170,210,250,.6)"); cloudsOf(px, W, f, k, 3);
         for (let x = 0; x < W; x += k) { const v = Math.abs(Math.sin(x / k / 31)) * 60 + Math.abs(Math.sin(x / k / 13)) * 18; px(x, f - v * k - 10 * k, k, v * k + 10 * k, "#8a96aa"); if (v > 46) px(x, f - v * k - 10 * k, k, (v - 46) * k, "#f4f8ff"); }
@@ -419,9 +419,9 @@
         const cx = W * 0.72; px(cx, f - 18 * k, 30 * k, 18 * k, "#8a5a3a"); px(cx - 4 * k, f - 26 * k, 38 * k, 8 * k, "#5a3a26"); px(cx - 2 * k, f - 27 * k, 34 * k, 2 * k, "#f4f8ff"); px(cx + 6 * k, f - 12 * k, 6 * k, 5 * k, "#ffe9a0"); px(cx + 18 * k, f - 10 * k, 6 * k, 10 * k, "#4a3020");
         for (let i = 0; i < 7; i++) { const x = hash(i + 5) * W; px(x, f - 5 * k, 9 * k, 5 * k, "#9aa2b0"); px(x + k, f - 6 * k, 6 * k, k, "#b8c0cc"); }
         grass(px, W, f, k, "#7cbf5a", "#5f9f45", H); for (let i = 0; i < 20; i++) { const x = hash(i + 33) * W; px(x, f - 4 * k, k, 3 * k, "#4f9a45"); px(x - k, f - 5 * k, 3 * k, k, ["#ffffff", "#c8a0ff", "#ffd34d"][i % 3]); }
-      } },
+      } }),
     // 🌲 taiga: deep pine forest, a log cabin, a lake
-    taiga: { tr: "Tayga ormanı", en: "Taiga forest", snow: "light", animals: ["moose", "bear", "wolf", "reindeer", "lynx", "beaver", "fox"],
+    taiga: CatI18n.p({ tr: "Tayga ormanı", en: "Taiga forest", snow: "light", animals: ["moose", "bear", "wolf", "reindeer", "lynx", "beaver", "fox"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(150,180,210,0)", "rgba(170,200,220,.55)");
         for (let i = 0; i < W / (9 * k); i++) pine(px, i * 9 * k + hash(i) * 6 * k, f - 10 * k, Math.max(2, k - 1), 30 + hash(i + 3) * 18, true);
@@ -429,9 +429,9 @@
         const cx = W * 0.4; for (let y = 0; y < 18; y += 3) px(cx, f - (y + 3) * k, 34 * k, 3 * k, y % 6 ? "#8a5a32" : "#7a4a28"); px(cx - 4 * k, f - 27 * k, 42 * k, 8 * k, "#4a2e1e"); px(cx - 3 * k, f - 28 * k, 40 * k, 2 * k, "#f4f8ff"); px(cx + 6 * k, f - 14 * k, 7 * k, 6 * k, "#ffd34d"); px(cx + 22 * k, f - 13 * k, 6 * k, 13 * k, "#3a2418");
         px(W * 0.68, f - 4 * k, W * 0.22, 4 * k, "#4a7aa8"); px(W * 0.7, f - 3 * k, 30 * k, k, "#8ab4dc");
         px(0, f - 2 * k, W, H - f + 2 * k, "#e8eef6"); for (let x = 0; x < W; x += 7 * k) px(x + ((x / k) % 3) * k, f - 2 * k, 2 * k, k, "#5f8a5a");
-      } },
+      } }),
     // 🛶 a fjord: steep cliffs, deep water, salmon leaping (Oslo, Wellington)
-    fjord: { tr: "Fiyort", en: "Fjord", water: 0.4, animals: ["moose", "puffin", "seal", "salmon", "gull", "whale"],
+    fjord: CatI18n.p({ tr: "Fiyort", en: "Fjord", water: 0.4, animals: ["moose", "puffin", "seal", "salmon", "gull", "whale"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(150,190,230,0)", "rgba(170,205,235,.6)"); cloudsOf(px, W, f, k, 4);
         for (let x = 0; x < W; x += k) { const edge = Math.abs(x / W - 0.6) * 2, v = 30 + edge * 70 + Math.sin(x / k / 9) * 6; px(x, f - v * k, k, v * k, "#6a7a8a"); if (v > 75) px(x, f - v * k, k, 6 * k, "#f4f8ff"); px(x, f - v * k + 6 * k, k, 2 * k, "#5a8a5a"); }
@@ -440,26 +440,26 @@
         const bx = W * 0.4; px(bx, f - 14 * k, 22 * k, 14 * k, "#b8342a"); px(bx - 2 * k, f - 19 * k, 26 * k, 5 * k, "#3a3a3a"); px(bx + 4 * k, f - 10 * k, 5 * k, 4 * k, "#fff"); px(bx + 13 * k, f - 9 * k, 5 * k, 9 * k, "#5a2a22");
         grass(px, sx, f, k, "#6aa85a", "#4f8a45", H); px(sx - 6 * k, f - 2 * k, 10 * k, 2 * k, "#9aa2b0");
       },
-      front(ctx, w, dt, S) { const k = Math.max(2, Math.round(w.toyScale)), sx = w.W * 0.6; S.t = (S.t || 0) + dt; ctx.fillStyle = "rgba(255,255,255,.4)"; for (let i = 0; i < 6; i++) ctx.fillRect(Math.round(sx + ((i * 151 + S.t * 14) % (w.W - sx))), Math.round(w.floor - k), 6 * k, k); } },
+      front(ctx, w, dt, S) { const k = Math.max(2, Math.round(w.toyScale)), sx = w.W * 0.6; S.t = (S.t || 0) + dt; ctx.fillStyle = "rgba(255,255,255,.4)"; for (let i = 0; i < 6; i++) ctx.fillRect(Math.round(sx + ((i * 151 + S.t * 14) % (w.W - sx))), Math.round(w.floor - k), 6 * k, k); } }),
     // 🐎 steppe: endless grass, a yurt, big sky
-    steppe: { tr: "Bozkır", en: "Steppe", animals: ["horse", "camel", "eagle", "sheep", "wolf", "yak"],
+    steppe: CatI18n.p({ tr: "Bozkır", en: "Steppe", animals: ["horse", "camel", "eagle", "sheep", "wolf", "yak"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(120,180,240,0)", "rgba(150,200,245,.6)"); cloudsOf(px, W, f, k, 6);
         hills(g, W, f, k, "#a8b878", 18, 10, 7, 2);
         const yurt = (x, s) => { for (let i = 0; i < s; i++) px(x - (s - i * 0.4) * k, f - (8 + i) * k, (s * 2 - i * 0.8) * k, k, i % 3 ? "#f4ece0" : "#e2414e"); px(x - s * k, f - 8 * k, s * 2 * k, 8 * k, "#f4ece0"); for (let y = 1; y < 8; y += 3) px(x - s * k, f - y * k, s * 2 * k, k, "#d8c8b0"); px(x - 3 * k, f - 7 * k, 6 * k, 7 * k, "#c8402a"); px(x - k, f - (8 + s) * k, 2 * k, 2 * k, "#5a3a26"); };
         yurt(W * 0.3, 14); yurt(W * 0.75, 11);
         grass(px, W, f, k, "#b8c870", "#98a850", H);
-      } },
+      } }),
     // 🌾 pampas: tall feathery grass, a ranch fence (Buenos Aires, Montevideo, Asunción)
-    pampas: { tr: "Pampa", en: "Pampas", animals: ["horse", "rhea", "capybara", "cow"],
+    pampas: CatI18n.p({ tr: "Pampa", en: "Pampas", animals: ["horse", "rhea", "capybara", "cow"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(120,180,240,0)", "rgba(160,210,250,.6)"); cloudsOf(px, W, f, k, 5);
         for (let x = 0; x < W; x += 16 * k) { px(x, f - 16 * k, 2 * k, 16 * k, "#8a6a4a"); } px(0, f - 14 * k, W, 2 * k, "#a8865a"); px(0, f - 8 * k, W, 2 * k, "#a8865a");
         grass(px, W, f, k, "#a8c060", "#88a040", H);
         for (let i = 0; i < W / (12 * k); i++) { const x = i * 12 * k + hash(i) * 6 * k; for (let j = 0; j < 4; j++) { px(x + j * 2 * k, f - (10 + j) * k, k, (10 + j) * k, "#b8a870"); px(x + j * 2 * k - k, f - (13 + j) * k, 3 * k, 3 * k, "#f0e8d0"); } }
-      } },
+      } }),
     // 🌸 sakura: cherry trees, a koi pond, a stone lantern, falling petals (Tokyo, Seoul, Taipei)
-    sakura: { tr: "Sakura bahçesi", en: "Cherry blossom garden", animals: ["macaque", "koi", "craneb", "dove"],
+    sakura: CatI18n.p({ tr: "Sakura bahçesi", en: "Cherry blossom garden", animals: ["macaque", "koi", "craneb", "dove"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(255,220,235,0)", "rgba(255,225,240,.6)");
         const tree = (x, s) => { for (let i = 0; i < 24 * s; i++) px(x + Math.round(Math.sin(i / 7) * 3) * k, f - i * k, 4 * k, k, "#5a3a3a"); for (let i = 0; i < 70 * s; i++) { const a = hash(i + x) * 6.28, r = hash(i * 3 + x) * 20 * s; px(x + Math.cos(a) * r * k * 1.3, f - 24 * s * k - 6 * k + Math.sin(a) * r * k * 0.7, 4 * k, 3 * k, ["#ffc8dc", "#ffb0cc", "#ffe0ec", "#ff9ec0"][i % 4]); } };
@@ -468,26 +468,26 @@
         const tx = W * 0.72; px(tx, f - 30 * k, 3 * k, 30 * k, "#d8323c"); px(tx + 24 * k, f - 30 * k, 3 * k, 30 * k, "#d8323c"); px(tx - 4 * k, f - 34 * k, 35 * k, 3 * k, "#d8323c"); px(tx - 2 * k, f - 27 * k, 31 * k, 2 * k, "#d8323c"); px(tx - 5 * k, f - 35 * k, 37 * k, k, "#2a2024");
         grass(px, W, f, k, "#8fcf6b", "#6fb855", H); px(W * 0.4, f - 3 * k, 70 * k, 3 * k, "#4fa6d8"); px(W * 0.42, f - 2 * k, 10 * k, k, "#8ad4f4");
       },
-      front(ctx, w, dt, S) { const k = Math.max(2, Math.round(w.toyScale)); S.t = (S.t || 0) + dt; for (let i = 0; i < 26; i++) { const x = (i * 173 + S.t * 40 + Math.sin(S.t + i) * 30) % w.W, y = (i * 61 + S.t * 34) % (w.floor - 60) + 60; ctx.fillStyle = i % 2 ? "#ffc8dc" : "#ffe0ec"; ctx.fillRect(Math.round(x), Math.round(y), 2 * k, k); } } },
+      front(ctx, w, dt, S) { const k = Math.max(2, Math.round(w.toyScale)); S.t = (S.t || 0) + dt; for (let i = 0; i < 26; i++) { const x = (i * 173 + S.t * 40 + Math.sin(S.t + i) * 30) % w.W, y = (i * 61 + S.t * 34) % (w.floor - 60) + 60; ctx.fillStyle = i % 2 ? "#ffc8dc" : "#ffe0ec"; ctx.fillRect(Math.round(x), Math.round(y), 2 * k, k); } } }),
     // 🎋 bamboo grove with pandas (Beijing)
-    bamboo: { tr: "Bambu ormanı", en: "Bamboo grove", animals: ["panda", "peacock", "macaque", "craneb"],
+    bamboo: CatI18n.p({ tr: "Bambu ormanı", en: "Bamboo grove", animals: ["panda", "peacock", "macaque", "craneb"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(170,220,170,0)", "rgba(190,230,190,.55)");
         for (let i = 0; i < W / (7 * k); i++) { const x = i * 7 * k + hash(i) * 4 * k, h = 60 + hash(i + 4) * 60, c = i % 3 ? "#6aa84a" : "#4f8a3a"; for (let y = 0; y < h; y += 1) px(x, f - y * k, 2 * k, k, y % 12 === 0 ? "#3f6a2a" : c); for (let j = 0; j < 4; j++) { const y = f - (20 + hash(i * 9 + j) * (h - 20)) * k; px(x + 2 * k, y, 6 * k, k, "#7cbf5a"); px(x - 5 * k, y + 3 * k, 5 * k, k, "#5fae54"); } }
         const px2 = W * 0.6; px(px2, f - 22 * k, 36 * k, 4 * k, "#c8323c"); px(px2 + 3 * k, f - 26 * k, 30 * k, 4 * k, "#2a6a5a"); px(px2 + 4 * k, f - 18 * k, 3 * k, 18 * k, "#c8323c"); px(px2 + 29 * k, f - 18 * k, 3 * k, 18 * k, "#c8323c");
         grass(px, W, f, k, "#7cbf5a", "#5f9f45", H);
-      } },
+      } }),
     // 🦘 the outback: red earth, a big rock, gum trees with a koala
-    outback: { tr: "Avustralya çölü", en: "Outback", animals: ["kangaroo", "emu", "koala", "platypus"],
+    outback: CatI18n.p({ tr: "Avustralya çölü", en: "Outback", animals: ["kangaroo", "emu", "koala", "platypus"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(255,170,110,0)", "rgba(255,180,120,.55)");
         const rx = W * 0.6; for (let x = 0; x < 120; x++) { const h = 30 + Math.sqrt(Math.max(0, 3600 - (x - 60) * (x - 60))) * 0.4; px(rx + x * k, f - h * k, k, h * k, x % 9 < 1 ? "#a8482a" : "#c8603a"); }
         const gum = (x) => { for (let i = 0; i < 34; i++) px(x + Math.round(Math.sin(i / 8) * 2) * k, f - i * k, 3 * k, k, "#e8e0d8"); for (let i = 0; i < 40; i++) px(x + (hash(i + x) * 30 - 15) * k, f - (32 + hash(i * 2 + x) * 12) * k, 5 * k, 3 * k, i % 2 ? "#7a9a6a" : "#9ab88a"); };
         gum(W * 0.15); gum(W * 0.4);
         px(0, f - 2 * k, W, H - f + 2 * k, "#d8784a"); for (let x = 0; x < W; x += 13 * k) { px(x + ((x / k) % 7) * k, f - 4 * k, 5 * k, 3 * k, "#a8b060"); px(x + ((x / k) % 7) * k + k, f - 6 * k, k, 2 * k, "#a8b060"); }
-      } },
+      } }),
     // ✈️ inside the plane, on the way to another city: windows with clouds rushing past, rows of seats, a screen with the flight's progress
-    plane: { tr: "Uçak", en: "On the plane", animals: [], noAnimals: true, props: [0.05, 0.16, 0.27, 0.38, 0.49, 0.6, 0.71, 0.82, 0.93].map((x) => ["planeseat", x]),
+    plane: CatI18n.p({ tr: "Uçak", en: "On the plane", animals: [], noAnimals: true, props: [0.05, 0.16, 0.27, 0.38, 0.49, 0.6, 0.71, 0.82, 0.93].map((x) => ["planeseat", x]),
       bg(g, W, H, f, k, px) {
         // a low cabin (a quarter of the old height): the ceiling with the flight screen, small windows at head height, the blue stripe, the carpet
         const top = f - 30 * k; this.top = top;
@@ -517,9 +517,9 @@
         // a small airliner (about half the toy size) so it doesn't fill the screen
         const ka = Math.max(1, Math.round(k * 0.5)), bob = Math.sin(S.t * 1.3) * 2 * ka, len = 64 * ka, px2 = -len + (w.W + len) * q, py = (this.top || w.floor - 30 * k) - 34 * ka + bob;
         drawPlane(ctx, px2, py, ka, S.t);
-      } },
+      } }),
     // 🫒 the Mediterranean: olive trees, white houses, a blue sea behind
-    med: { tr: "Akdeniz sahili", en: "Mediterranean coast", water: 0.35, props: ["parasol", "beachball", "towel"], animals: ["dolphin", "gull", "goat", "turtle", "fish"],
+    med: CatI18n.p({ tr: "Akdeniz sahili", en: "Mediterranean coast", water: 0.35, props: ["parasol", "beachball", "towel"], animals: ["dolphin", "gull", "goat", "turtle", "fish"],
       bg(g, W, H, f, k, px) {
         sky(g, W, f, "rgba(110,190,250,0)", "rgba(140,205,255,.6)");
         const sx = W * 0.65; px(sx, f - 3 * k, W - sx, 3 * k + H - f, "#2a7ad8"); px(sx, f - 3 * k, W - sx, k, "#8ac4f4"); px(sx, f - 2 * k, W - sx, k, "#5aa6ea");
@@ -530,7 +530,7 @@
         px(0, f - 3 * k, sx, H - f + 3 * k, "#f0dcaa"); for (let x = 0; x < sx; x += 6 * k) px(x + ((x / k) % 4) * k, f - 2 * k, 2 * k, k, "#e0c890");
         for (let x = sx - 4 * k; x < sx + 18 * k; x += 5 * k) px(x, f - 3 * k, 2 * k, k, "#fff");
       },
-      front(ctx, w, dt, S) { const k = Math.max(2, Math.round(w.toyScale)), sx = w.W * 0.65; S.t = (S.t || 0) + dt; ctx.fillStyle = "rgba(255,255,255,.6)"; for (let i = 0; i < 7; i++) ctx.fillRect(Math.round(sx + ((i * 131 + S.t * 18) % (w.W - sx))), Math.round(w.floor - (1 + (i % 2)) * k), 5 * k, k); } },
+      front(ctx, w, dt, S) { const k = Math.max(2, Math.round(w.toyScale)), sx = w.W * 0.65; S.t = (S.t || 0) + dt; ctx.fillStyle = "rgba(255,255,255,.6)"; for (let i = 0; i < 7; i++) ctx.fillRect(Math.round(sx + ((i * 131 + S.t * 18) % (w.W - sx))), Math.round(w.floor - (1 + (i % 2)) * k), 5 * k, k); } }),
   };
 
   window.CatWorldArt = { ANIMALS, BIOMES, drawAnimal, animalThumb, hash, drawPlane };

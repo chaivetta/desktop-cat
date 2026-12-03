@@ -25,7 +25,7 @@
   const CONTESTS = ["beauty", "tricks", "love"];
   const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       title: "Park & Etkinlik", evTitle: "Etkinlik", tabs: { garden: "Bahçe", park: "Park", feed: "Akış", contest: "Yarışma", event: "Etkinlik" },
       parkHint: "Kedilerini 30 dakikalığına parka götür. Eşyalar evde kalır, ekranın altı parka döner; başka kediler de gelir, koklaşıp oynarlar. Dönünce 🤝 Sosyal buff'ı alırlar: genleri iki kat hızlı iyileşir, sevgi kazanırlar. Saatte bir gidilebilir; beklemek istemezsen bilet alıp hemen girebilirsin.",
@@ -68,8 +68,9 @@
       evLeft: (d) => `${d} days to go`, evNext: (n, d) => `Next event: ${n}, in ${d} days`, evItems: "Things sold only during it (Market › Furniture):",
       gift: "🎁 Claim today's event gift", giftTaken: "✓ Today's gift claimed", giftGot: (w) => `🎁 Event gift: ${w}`,
     },
-  };
+  });
   const RIVALS = ["Prens Max", "Lady Mia", "Kaptan Tom", "Bay Bıyık", "Kraliçe Luna", "Sultan Şeker", "Kont Pati", "Düşes Fifi"];
+  const RIVAL_N = CatI18n.p({ tr: RIVALS, en: ["Prince Max", "Lady Mia", "Captain Tom", "Mr Whiskers", "Queen Luna", "Sultan Sugar", "Count Paws", "Duchess Fifi"] });
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   function create(o) {
@@ -130,7 +131,7 @@
       if (kind === "tricks") return Math.round(Object.values(p.tricks || {}).reduce((a, n) => a + n, 0) * 6 + p.love / 5 + luck);
       return Math.round(p.love + (p.wishes || 0) * 2 + luck);
     }
-    const rivals = (wk, kind) => RIVALS.map((n, i) => ({ n, sc: 55 + (hash(wk + kind + n) % 110) + i * 3 })).sort((a, b) => b.sc - a.sc).slice(0, 6);
+    const rivals = (wk, kind) => RIVALS.map((n, i) => ({ n: (RIVAL_N[window.CatLife.lang] || RIVAL_N.en)[i], sc: 55 + (hash(wk + kind + n) % 110) + i * 3 })).sort((a, b) => b.sc - a.sc).slice(0, 6);
     function standing(p, wk) { const kind = contestKind(wk), me = scoreOf(p, kind, wk); return 1 + rivals(wk, kind).filter((r) => r.sc > me).length; }
     function judge() {
       const C = X().contest, wk = weekKey(); if (!C || C.week === wk) return;
@@ -216,7 +217,7 @@
         const S = PK(), own = world.cats.filter((c) => c.profile && !c.profile.job && !c.npc);
         const wc = window.CatWorld && window.CatWorld.now ? window.CatWorld.now.parkWhere() : null, B = wc && window.CatWorldArt.BIOMES[wc.biome];
         const where = wc ? `<div class="ev-where"><i style="background:linear-gradient(180deg,${wc.city.flag.map((c, i, a) => `${c} ${(i / a.length) * 100}% ${((i + 1) / a.length) * 100}%`).join(",")})"></i><b>📍 ${esc(wc.city.name[L.lang])}</b><small>${esc(B ? B[L.lang] : "")}</small><button type="button" data-world="1">🌍</button></div>` : "";
-        if (world.park && world.park.biome === "plane") body = `<div class="ev-head">✈️<b>${esc(L.lang === "tr" ? "Kediler uçakta! İnince parka gidebiliriz." : "The cats are on the plane! We can go to the park after landing.")}</b></div>`;
+        if (world.park && world.park.biome === "plane") body = `<div class="ev-head">✈️<b>${esc(L.lang === "tr" ? "Kediler uçakta! İnince parka gidebiliriz." : CatI18n.t("The cats are on the plane! We can go to the park after landing."))}</b></div>`;
         else if (world.park) body = where + `<div class="ev-head">🌳<b>${esc(s.parkNow(Math.max(1, Math.ceil((S.until - now) / 60e3))))}</b><small>${esc(s.parkHint2)}</small></div><button type="button" class="mk-wide gold" data-leave="1">${esc(s.parkLeave)}</button>`;
         else if (now < S.next) body = where + `<div class="ev-head">🌳<b>${esc(s.parkRest(Math.ceil((S.next - now) / 60e3)))}</b></div>
           <button type="button" class="mk-wide gold" data-skippark="1"${L.wallet.coins < skipCost() ? " disabled" : ""}>${esc(s.parkSkip(skipCost()))}</button><p class="mk-note">${esc(s.parkHint)}</p>`;

@@ -3,7 +3,7 @@
   "use strict";
   const L = window.CatLife, DC = window.DesktopCat, W = DC.WARDROBE;
   const SEASON_E = { winter: "❄️", spring: "🌸", summer: "☀️", autumn: "🍂" };
-  const SEASON_N = () => (L.lang === "tr" ? { winter: "Kış", spring: "İlkbahar", summer: "Yaz", autumn: "Sonbahar" } : { winter: "Winter", spring: "Spring", summer: "Summer", autumn: "Autumn" });
+  const SEASON_N = () => (CatI18n.p({ tr: { winter: "Kış", spring: "İlkbahar", summer: "Yaz", autumn: "Sonbahar" }, en: { winter: "Winter", spring: "Spring", summer: "Summer", autumn: "Autumn" } })[L.lang]);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const tint = (hex, t) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).map((v) => Math.round(v + (255 - v) * t)).join(",")})`;
@@ -103,7 +103,7 @@
         <div class="cc-foot">
           <span class="cc-born"></span>
           <span class="cc-tools"><button class="cc-pin" type="button" data-title="pin" hidden>📍</button><button class="cc-snd" type="button" data-title="sound" hidden>🔊</button><button class="cc-mic" type="button" data-title="voices" hidden>🎙️</button><label class="cc-sizer" title=""><b>🔍</b><input type="range" min="0.5" max="1.1" step="0.02"></label>
-          <span class="cc-lang"><button type="button" data-lang="tr">TR</button>·<button type="button" data-lang="en">EN</button></span></span>
+          <span class="cc-lang"><select aria-label="Language">${CatI18n.LANGS.map((l) => `<option value="${l.id}">${l.id.toUpperCase()}</option>`).join("")}</select></span></span>
         </div>
         <div class="cc-flash"></div>
       </div></div>`;
@@ -148,7 +148,7 @@
       box.appendChild(add);
       const tools = document.createElement("span"); tools.className = "cc-top";
       if (opts.onMenu) {
-        const b = document.createElement("button"); b.type = "button"; b.className = "cc-tab tool menu"; b.innerHTML = `<span>☰</span><small>${L.lang === "tr" ? "Menü" : "Menu"}</small>`; b.title = L.lang === "tr" ? "Menü" : "Menu";
+        const b = document.createElement("button"); b.type = "button"; b.className = "cc-tab tool menu"; b.innerHTML = `<span>☰</span><small>${L.lang === "tr" ? "Menü" : CatI18n.t("Menu")}</small>`; b.title = L.lang === "tr" ? "Menü" : CatI18n.t("Menu");
         b.onclick = () => opts.onMenu(); tools.appendChild(b);
       }
       box.appendChild(tools);
@@ -185,7 +185,7 @@
       if (cost) {
         q(".cc-lockname").textContent = `🔒 ${W[kind][design][lang]}`;
         const buy = q('[data-u="buy"]'), ok = L.inSeason(kind, design), se = L.seasonOf(kind, design); buy.textContent = t.unlock(cost); buy.disabled = L.wallet.stars < cost || !ok;
-        q(".cc-need").textContent = !ok ? (L.lang === "tr" ? `${SEASON_E[se]} Sadece ${SEASON_N()[se].toLocaleLowerCase("tr")} mevsiminde satılır` : `${SEASON_E[se]} Only sold in ${SEASON_N()[se].toLowerCase()}`) : se ? (L.lang === "tr" ? `${SEASON_E[se]} Mevsimlik kostüm: bu mevsim bitmeden al!` : `${SEASON_E[se]} Seasonal costume: get it before the season ends!`) + (L.wallet.stars >= cost ? "" : " " + t.need(cost - L.wallet.stars)) : L.wallet.stars >= cost ? "" : L.tasksOn ? t.need(cost - L.wallet.stars) : t.needTasks;
+        q(".cc-need").textContent = !ok ? (L.lang === "tr" ? `${SEASON_E[se]} Sadece ${SEASON_N()[se].toLocaleLowerCase("tr")} mevsiminde satılır` : CatI18n.tx`${SEASON_E[se]} Only sold in ${SEASON_N()[se].toLowerCase()}`) : se ? (L.lang === "tr" ? `${SEASON_E[se]} Mevsimlik kostüm: bu mevsim bitmeden al!` : CatI18n.tx`${SEASON_E[se]} Seasonal costume: get it before the season ends!`) + (L.wallet.stars >= cost ? "" : " " + t.need(cost - L.wallet.stars)) : L.wallet.stars >= cost ? "" : L.tasksOn ? t.need(cost - L.wallet.stars) : t.needTasks;
       }
       q(".cc-swatches").innerHTML = Object.entries(W.schemes).map(([k, sc]) =>
         `<button type="button" class="cc-swatch${design === curD && k === curS ? " on" : ""}" data-s="${k}" title="${esc(sc[lang])}" style="--a:${sc.c[0]};--b:${sc.c[1]};--c:${sc.c[2]}"></button>`).join("");
@@ -304,7 +304,7 @@
       lone.hidden = !warn.length; lone.textContent = warn.join(" · "); lone.classList.toggle("sick", !!p.sick);
       // care: cleanliness, buffs from special meals, brush / bath / medicine
       q(".cc-careT").textContent = `🧼 ${t.care}`; q(".cc-cleanL").textContent = t.cleanL(Math.round(L.clean(p)));
-      const bh = L.activeBuffs(p).map((b) => `<span class="cc-chip buff" title="${esc(t.buffN[b.k])}">${b.e} ${esc(t.buffN[b.k])} · ${b.left >= 1 ? Math.floor(b.left) + (L.lang === "tr" ? "sa" : "h") : Math.ceil(b.left * 60) + (L.lang === "tr" ? "dk" : "m")}</span>`).join("");
+      const bh = L.activeBuffs(p).map((b) => `<span class="cc-chip buff" title="${esc(t.buffN[b.k])}">${b.e} ${esc(t.buffN[b.k])} · ${b.left >= 1 ? Math.floor(b.left) + (L.lang === "tr" ? "sa" : CatI18n.t("h")) : Math.ceil(b.left * 60) + (L.lang === "tr" ? "dk" : CatI18n.t("m"))}</span>`).join("");
       if (q(".cc-buffs").dataset.v !== bh) { q(".cc-buffs").innerHTML = bh; q(".cc-buffs").dataset.v = bh; }
       if (window.CatJobs && window.CatJobs.now) window.CatJobs.now.fill(q(".cc-job"), cat);
       // 🧬 genes: a grade and four little bars
@@ -354,11 +354,11 @@
       }
       q('[data-r="ask"]').textContent = `🧳 ${t.remove}`;
       q(".cc-confirm span").textContent = t.removeQ(p.name); q('[data-r="yes"]').textContent = t.yes; q('[data-r="no"]').textContent = t.no;
-      const bday = new Date(p.born), loc = lang === "tr" ? "tr-TR" : "en-GB";
+      const bday = new Date(p.born), loc = CatI18n.locale(lang);
       q(".cc-born").textContent = `🎂 ${bday.toLocaleDateString(loc, { day: "numeric", month: "short" })}`;
       q(".cc-born").title = t.born(bday.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric" }));
       q(".cc-sizer").title = t.size;
-      root.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+      { const ls = root.querySelector(".cc-lang select"); if (ls && ls.value !== lang) ls.value = lang; }
       renderTabs();
     }
     // Either right above the cat (until you move it), or wherever you dragged it. Put it in the lower half of
@@ -546,7 +546,7 @@
       g.strokeStyle = "#5b3a29"; g.lineWidth = 4; g.strokeRect(30, 30, 540, 540);
       g.fillStyle = "#5b3a29"; g.textAlign = "center";
       g.font = '700 46px "Pixelify Sans", monospace'; g.fillText(p.name, 300, 640);
-      const date = new Date().toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+      const date = new Date().toLocaleDateString(CatI18n.locale(lang), { day: "numeric", month: "long", year: "numeric" });
       g.font = '800 22px "Nunito", sans-serif'; g.globalAlpha = 0.75; g.fillText(`${date} · ${L.stage(p)[lang]}`, 300, 684); g.globalAlpha = 1;
       g.fillStyle = "#ff6f91"; GLYPH.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === "1") { g.fillRect(520 + x * 4, 690 + y * 4, 4, 4); g.fillRect(48 + x * 4, 690 + y * 4, 4, 4); } }));
       const flash = q(".cc-flash"); flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
@@ -623,7 +623,7 @@
     q(".cc-sizer input").addEventListener("change", (e) => { setSize(e.target.value); if (opts.onSize) opts.onSize(size); requestAnimationFrame(place); });
     q(".cc-sizer input").addEventListener("pointerdown", (e) => e.stopPropagation());
     addEventListener("resize", () => { if (!root.hidden) place(); });
-    root.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => { L.lang = b.dataset.lang; logKey = ""; tabKey = ""; wardKey = ""; update(); if (opts.onLang) opts.onLang(L.lang); });
+    root.querySelector(".cc-lang select").onchange = (e) => { L.lang = e.target.value; logKey = ""; tabKey = ""; wardKey = ""; update(); if (opts.onLang) opts.onLang(L.lang); };
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !root.hidden) api.close(); });
 
     const api = {

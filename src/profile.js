@@ -4,56 +4,56 @@
 (() => {
   "use strict";
 
-  const NAMES = {
+  const NAMES = CatI18n.p({
     tr: ["Pamuk", "Boncuk", "Tarçın", "Fındık", "Zeytin", "Lokum", "Duman", "Minnoş", "Sütlaç", "Karamel", "Mırmır", "Paşa",
          "Badem", "Kestane", "Bal", "Şeker", "Limon", "Köpük", "Pofuduk", "Cimcime", "Fıstık", "Kurabiye", "Ponçik", "Leblebi",
          "Muhallebi", "Tombik", "Bıdık", "Gece", "Kahve", "Mantı"],
     en: ["Biscuit", "Mochi", "Pumpkin", "Pickle", "Noodle", "Toffee", "Waffles", "Pepper", "Olive", "Muffin", "Peanut", "Clover",
          "Ziggy", "Luna", "Miso", "Nugget", "Sprout", "Tofu", "Bean", "Pixel", "Crumpet", "Marble", "Pudding", "Sushi"],
-  };
+  });
 
   // personality traits nudge what a cat likes to do (multipliers on its choices)
   const TRAITS = {
-    playful: { e: "🧶", tr: "Oyuncu", en: "Playful", mods: { yarn: 1.5, dangle: 1.5, mouse: 1.4, butterfly: 1.4, zoom: 2, fight: 1.4, tailChase: 2, pronk: 1.6 } },
-    sleepy:  { e: "💤", tr: "Uykucu", en: "Sleepy", mods: { sleep: 2.2, zoom: 0.6, loaf: 1.8, tailChase: 0.5 } },
-    cuddly:  { e: "💗", tr: "Sevgi pıtırcığı", en: "Cuddly", mods: { sleep: 1.2, blink: 2.2, loaf: 1.3 }, love: 1.5 },
-    curious: { e: "🔍", tr: "Meraklı", en: "Curious", mods: { walk: 1.6, box: 2, meerkat: 2.4 } },
-    foodie:  { e: "🍗", tr: "Obur", en: "Foodie", mods: { bowl: 1.5, _eat: 1.6 } },
-    tidy:    { e: "🫧", tr: "Titiz", en: "Tidy", mods: { groom: 2.2 } },
-    rascal:  { e: "😼", tr: "Haylaz", en: "Rascal", mods: { fight: 2.5, zoom: 1.4, post: 1.6 } },
-    hunter:  { e: "🐾", tr: "Avcı", en: "Hunter", mods: { mouse: 2, butterfly: 2, yarn: 1.3 } },
-    lazy:    { e: "🛋️", tr: "Tembel", en: "Lazy", mods: { walk: 0.5, sit: 1.6, roll: 1.4, zoom: 0.5, loaf: 2, sploot: 2.2, meerkat: 0.4, tailChase: 0.3 } },
+    playful: CatI18n.p({ e: "🧶", tr: "Oyuncu", en: "Playful", mods: { yarn: 1.5, dangle: 1.5, mouse: 1.4, butterfly: 1.4, zoom: 2, fight: 1.4, tailChase: 2, pronk: 1.6 } }),
+    sleepy:  CatI18n.p({ e: "💤", tr: "Uykucu", en: "Sleepy", mods: { sleep: 2.2, zoom: 0.6, loaf: 1.8, tailChase: 0.5 } }),
+    cuddly:  CatI18n.p({ e: "💗", tr: "Sevgi pıtırcığı", en: "Cuddly", mods: { sleep: 1.2, blink: 2.2, loaf: 1.3 }, love: 1.5 }),
+    curious: CatI18n.p({ e: "🔍", tr: "Meraklı", en: "Curious", mods: { walk: 1.6, box: 2, meerkat: 2.4 } }),
+    foodie:  CatI18n.p({ e: "🍗", tr: "Obur", en: "Foodie", mods: { bowl: 1.5, _eat: 1.6 } }),
+    tidy:    CatI18n.p({ e: "🫧", tr: "Titiz", en: "Tidy", mods: { groom: 2.2 } }),
+    rascal:  CatI18n.p({ e: "😼", tr: "Haylaz", en: "Rascal", mods: { fight: 2.5, zoom: 1.4, post: 1.6 } }),
+    hunter:  CatI18n.p({ e: "🐾", tr: "Avcı", en: "Hunter", mods: { mouse: 2, butterfly: 2, yarn: 1.3 } }),
+    lazy:    CatI18n.p({ e: "🛋️", tr: "Tembel", en: "Lazy", mods: { walk: 0.5, sit: 1.6, roll: 1.4, zoom: 0.5, loaf: 2, sploot: 2.2, meerkat: 0.4, tailChase: 0.3 } }),
   };
   const CLASH = [["sleepy", "playful"], ["lazy", "playful"], ["lazy", "curious"], ["lazy", "rascal"], ["sleepy", "rascal"]];
 
   const TOYS = {
-    yarn: { e: "🧶", tr: "Yumak", en: "Yarn", goals: ["yarn", "dangle"] },
-    mouse: { e: "🐭", tr: "Kurmalı fare", en: "Wind-up mouse", goals: ["mouse"] },
-    feather: { e: "🪶", tr: "Tüylü olta", en: "Feather wand", goals: [] },
-    butterfly: { e: "🦋", tr: "Kelebek", en: "Butterfly", goals: ["butterfly"] },
-    laser: { e: "🔴", tr: "Lazer", en: "Laser", goals: [] },
-    box: { e: "📦", tr: "Karton kutu", en: "Box", goals: ["box"] },
-    catnip: { e: "🌿", tr: "Kedi otu", en: "Catnip", goals: ["catnip"] },
-    post: { e: "🪵", tr: "Tırmalama direği", en: "Scratching post", goals: ["post"] },
+    yarn: CatI18n.p({ e: "🧶", tr: "Yumak", en: "Yarn", goals: ["yarn", "dangle"] }),
+    mouse: CatI18n.p({ e: "🐭", tr: "Kurmalı fare", en: "Wind-up mouse", goals: ["mouse"] }),
+    feather: CatI18n.p({ e: "🪶", tr: "Tüylü olta", en: "Feather wand", goals: [] }),
+    butterfly: CatI18n.p({ e: "🦋", tr: "Kelebek", en: "Butterfly", goals: ["butterfly"] }),
+    laser: CatI18n.p({ e: "🔴", tr: "Lazer", en: "Laser", goals: [] }),
+    box: CatI18n.p({ e: "📦", tr: "Karton kutu", en: "Box", goals: ["box"] }),
+    catnip: CatI18n.p({ e: "🌿", tr: "Kedi otu", en: "Catnip", goals: ["catnip"] }),
+    post: CatI18n.p({ e: "🪵", tr: "Tırmalama direği", en: "Scratching post", goals: ["post"] }),
   };
 
   // Growing up is earned: a cat only grows while the app is running, it isn't hungry and it feels loved (love 30+).
   // Much later a cat becomes a wise old one: a grey muzzle and a slower pace, but it stays with you.
   const STAGES = [
-    { id: "kitten", min: 0, e: "🍼", tr: "Yavru", en: "Kitten" },
-    { id: "young", min: 0.4, e: "🐱", tr: "Genç", en: "Young cat" },
-    { id: "adult", min: 1, e: "👑", tr: "Yetişkin", en: "Grown-up" },
-    { id: "elder", min: 1, e: "🦉", tr: "Bilge", en: "Wise old cat" },
+    CatI18n.p({ id: "kitten", min: 0, e: "🍼", tr: "Yavru", en: "Kitten" }),
+    CatI18n.p({ id: "young", min: 0.4, e: "🐱", tr: "Genç", en: "Young cat" }),
+    CatI18n.p({ id: "adult", min: 1, e: "👑", tr: "Yetişkin", en: "Grown-up" }),
+    CatI18n.p({ id: "elder", min: 1, e: "🦉", tr: "Bilge", en: "Wise old cat" }),
   ];
   const ADULT = 360, GROW_PER_DAY = 0.9 / 90, ELDER_DAYS = 365;      // (old calendar growth, only used to convert older saves); wise and old after a year
 
   // tricks you can teach: a few good lessons and it knows it for good
   const TRICKS = {
-    paw:  { e: "🐾", state: "bat", dur: 1.4, tr: "Pati ver", en: "Give a paw", learnTr: "Pati vermeyi öğrendi!", learnEn: "Learned to give a paw!" },
-    spin: { e: "🌀", state: "tailChase", dur: 1.6, tr: "Dön", en: "Spin", learnTr: "Kendi etrafında dönmeyi öğrendi!", learnEn: "Learned to spin!" },
-    beg:  { e: "🙏", state: "meerkat", dur: 2, tr: "Kalk", en: "Stand up", learnTr: "Arka ayaklarının üstüne kalkmayı öğrendi!", learnEn: "Learned to stand up!" },
-    roll: { e: "🙃", state: "roll", dur: 2.2, tr: "Yuvarlan", en: "Roll over", learnTr: "Yuvarlanmayı öğrendi!", learnEn: "Learned to roll over!" },
-    jump: { e: "⬆️", state: "pronk", dur: 2, tr: "Zıpla", en: "Jump", learnTr: "Komutla zıplamayı öğrendi!", learnEn: "Learned to jump on cue!" },
+    paw:  CatI18n.p({ e: "🐾", state: "bat", dur: 1.4, tr: "Pati ver", en: "Give a paw", learnTr: "Pati vermeyi öğrendi!", learnEn: "Learned to give a paw!" }),
+    spin: CatI18n.p({ e: "🌀", state: "tailChase", dur: 1.6, tr: "Dön", en: "Spin", learnTr: "Kendi etrafında dönmeyi öğrendi!", learnEn: "Learned to spin!" }),
+    beg:  CatI18n.p({ e: "🙏", state: "meerkat", dur: 2, tr: "Kalk", en: "Stand up", learnTr: "Arka ayaklarının üstüne kalkmayı öğrendi!", learnEn: "Learned to stand up!" }),
+    roll: CatI18n.p({ e: "🙃", state: "roll", dur: 2.2, tr: "Yuvarlan", en: "Roll over", learnTr: "Yuvarlanmayı öğrendi!", learnEn: "Learned to roll over!" }),
+    jump: CatI18n.p({ e: "⬆️", state: "pronk", dur: 2, tr: "Zıpla", en: "Jump", learnTr: "Komutla zıplamayı öğrendi!", learnEn: "Learned to jump on cue!" }),
   };
   // Tricks take patience: twelve good lessons, at most six lessons a day per cat, a short rest between tries,
   // and a kitten is too little to learn anything yet.
@@ -62,35 +62,35 @@
   const TOGETHER = [7, 30, 50, 100, 200, 300];
 
   const COAT_NAMES = {
-    ginger: { tr: "Sarman", en: "Ginger tabby" }, black: { tr: "Kara kedi", en: "Black" }, white: { tr: "Bembeyaz", en: "White" },
-    grey: { tr: "Gri tekir", en: "Grey tabby" }, calico: { tr: "Üç renkli", en: "Calico" }, siamese: { tr: "Siyam", en: "Siamese" },
-    tuxedo: { tr: "Smokin", en: "Tuxedo" },
-    cream: { tr: "Krem tekir", en: "Cream tabby" }, chocolate: { tr: "Çikolata", en: "Chocolate" }, russian: { tr: "Rus mavisi", en: "Russian blue" },
-    tortie: { tr: "Kaplumbağa", en: "Tortoiseshell" }, bengal: { tr: "Bengal", en: "Bengal" }, sphynx: { tr: "Sfenks", en: "Sphynx" },
-    maine: { tr: "Maine coon", en: "Maine coon" }, bicolor: { tr: "Turuncu beyaz", en: "Orange & white" }, silver: { tr: "Gümüş tekir", en: "Silver tabby" },
-    ragdoll: { tr: "Ragdoll", en: "Ragdoll" },
-    cheetah: { tr: "Çita", en: "Cheetah" }, puma: { tr: "Puma", en: "Puma" }, leopard: { tr: "Leopar", en: "Leopard" }, snowleo: { tr: "Kar leoparı", en: "Snow leopard" },
-    panther: { tr: "Kara panter", en: "Black panther" }, tiger: { tr: "Kaplan", en: "Tiger" }, lion: { tr: "Aslan", en: "Lion" },
+    ginger: CatI18n.p({ tr: "Sarman", en: "Ginger tabby" }), black: CatI18n.p({ tr: "Kara kedi", en: "Black" }), white: CatI18n.p({ tr: "Bembeyaz", en: "White" }),
+    grey: CatI18n.p({ tr: "Gri tekir", en: "Grey tabby" }), calico: CatI18n.p({ tr: "Üç renkli", en: "Calico" }), siamese: CatI18n.p({ tr: "Siyam", en: "Siamese" }),
+    tuxedo: CatI18n.p({ tr: "Smokin", en: "Tuxedo" }),
+    cream: CatI18n.p({ tr: "Krem tekir", en: "Cream tabby" }), chocolate: CatI18n.p({ tr: "Çikolata", en: "Chocolate" }), russian: CatI18n.p({ tr: "Rus mavisi", en: "Russian blue" }),
+    tortie: CatI18n.p({ tr: "Kaplumbağa", en: "Tortoiseshell" }), bengal: CatI18n.p({ tr: "Bengal", en: "Bengal" }), sphynx: CatI18n.p({ tr: "Sfenks", en: "Sphynx" }),
+    maine: CatI18n.p({ tr: "Maine coon", en: "Maine coon" }), bicolor: CatI18n.p({ tr: "Turuncu beyaz", en: "Orange & white" }), silver: CatI18n.p({ tr: "Gümüş tekir", en: "Silver tabby" }),
+    ragdoll: CatI18n.p({ tr: "Ragdoll", en: "Ragdoll" }),
+    cheetah: CatI18n.p({ tr: "Çita", en: "Cheetah" }), puma: CatI18n.p({ tr: "Puma", en: "Puma" }), leopard: CatI18n.p({ tr: "Leopar", en: "Leopard" }), snowleo: CatI18n.p({ tr: "Kar leoparı", en: "Snow leopard" }),
+    panther: CatI18n.p({ tr: "Kara panter", en: "Black panther" }), tiger: CatI18n.p({ tr: "Kaplan", en: "Tiger" }), lion: CatI18n.p({ tr: "Aslan", en: "Lion" }),
   };
   const WILD = ["cheetah", "puma", "leopard", "snowleo", "panther", "tiger", "lion"];
 
   // little daily tasks: three a day per cat, picked from these; each one listens for a care() event
   const TASKS = {
-    pet:       { e: "💗", n: 5, on: "pet", tr: (n) => `${n} kez sev`, en: (n) => `Pet ${n} times` },
-    fed:       { e: "🍗", n: 1, on: "fed", tr: () => "Karnını doyur", en: () => "Give dinner" },
-    yarn:      { e: "🧶", n: 3, on: "play:yarn", tr: (n) => `Yumağa ${n} kez pati atsın`, en: (n) => `Bat the yarn ${n} times` },
-    mouse:     { e: "🐭", n: 2, on: "play:mouse", tr: (n) => `Kurmalı fareyi ${n} kez yakalasın`, en: (n) => `Catch the wind-up mouse ${n} times` },
-    feather:   { e: "🪶", n: 3, on: "play:feather", tr: (n) => `Tüylü oltaya ${n} kez saldırsın`, en: (n) => `Pounce on the feather ${n} times` },
-    butterfly: { e: "🦋", n: 2, on: "play:butterfly", tr: (n) => `Kelebeği ${n} kez kovalasın`, en: (n) => `Chase the butterfly ${n} times` },
-    laser:     { e: "🔴", n: 4, on: "play:laser", tr: () => "Lazerin peşinden koşsun", en: () => "Chase the laser dot" },
-    catnip:    { e: "🌿", n: 1, on: "catnip", tr: () => "Kedi otuyla şenlensin", en: () => "Have some catnip" },
-    bed:       { e: "🛏️", n: 1, on: "bed", tr: () => "Yatağında şekerleme yapsın", en: () => "Nap in the cat bed" },
-    scratch:   { e: "🪵", n: 1, on: "scratch", tr: () => "Tırnaklarını direkte bilesin", en: () => "Use the scratching post" },
-    box:       { e: "📦", n: 1, on: "box", tr: () => "Bir kutuya saklansın", en: () => "Hide in a box" },
-    shelf:     { e: "🪜", n: 1, on: "shelf", tr: () => "Rafa zıplasın", en: () => "Jump up onto a shelf" },
-    held:      { e: "🤲", n: 2, on: "held", tr: (n) => `${n} kez kucağına al`, en: (n) => `Pick it up ${n} times` },
-    photo:     { e: "📸", n: 1, on: "photo", tr: () => "Fotoğrafını çek", en: () => "Take its photo" },
-    dress:     { e: "👗", n: 1, on: "dress", tr: () => "Ona yeni bir şey giydir", en: () => "Dress it up" },
+    pet:       CatI18n.p({ e: "💗", n: 5, on: "pet", tr: (n) => `${n} kez sev`, en: (n) => `Pet ${n} times` }),
+    fed:       CatI18n.p({ e: "🍗", n: 1, on: "fed", tr: () => "Karnını doyur", en: () => "Give dinner" }),
+    yarn:      CatI18n.p({ e: "🧶", n: 3, on: "play:yarn", tr: (n) => `Yumağa ${n} kez pati atsın`, en: (n) => `Bat the yarn ${n} times` }),
+    mouse:     CatI18n.p({ e: "🐭", n: 2, on: "play:mouse", tr: (n) => `Kurmalı fareyi ${n} kez yakalasın`, en: (n) => `Catch the wind-up mouse ${n} times` }),
+    feather:   CatI18n.p({ e: "🪶", n: 3, on: "play:feather", tr: (n) => `Tüylü oltaya ${n} kez saldırsın`, en: (n) => `Pounce on the feather ${n} times` }),
+    butterfly: CatI18n.p({ e: "🦋", n: 2, on: "play:butterfly", tr: (n) => `Kelebeği ${n} kez kovalasın`, en: (n) => `Chase the butterfly ${n} times` }),
+    laser:     CatI18n.p({ e: "🔴", n: 4, on: "play:laser", tr: () => "Lazerin peşinden koşsun", en: () => "Chase the laser dot" }),
+    catnip:    CatI18n.p({ e: "🌿", n: 1, on: "catnip", tr: () => "Kedi otuyla şenlensin", en: () => "Have some catnip" }),
+    bed:       CatI18n.p({ e: "🛏️", n: 1, on: "bed", tr: () => "Yatağında şekerleme yapsın", en: () => "Nap in the cat bed" }),
+    scratch:   CatI18n.p({ e: "🪵", n: 1, on: "scratch", tr: () => "Tırnaklarını direkte bilesin", en: () => "Use the scratching post" }),
+    box:       CatI18n.p({ e: "📦", n: 1, on: "box", tr: () => "Bir kutuya saklansın", en: () => "Hide in a box" }),
+    shelf:     CatI18n.p({ e: "🪜", n: 1, on: "shelf", tr: () => "Rafa zıplasın", en: () => "Jump up onto a shelf" }),
+    held:      CatI18n.p({ e: "🤲", n: 2, on: "held", tr: (n) => `${n} kez kucağına al`, en: (n) => `Pick it up ${n} times` }),
+    photo:     CatI18n.p({ e: "📸", n: 1, on: "photo", tr: () => "Fotoğrafını çek", en: () => "Take its photo" }),
+    dress:     CatI18n.p({ e: "👗", n: 1, on: "dress", tr: () => "Ona yeni bir şey giydir", en: () => "Dress it up" }),
   };
   // Stars are hard-won: a cat's three tasks together are worth one star a day.
   const TASK_REWARD = { xp: 6, love: 6, stars: 0, coins: 1 }, ALL_REWARD = { xp: 15, love: 10, stars: 1, coins: 3 };
@@ -185,7 +185,8 @@
   // Turkish genitive: Pamuk'un, Toffee'nin, Duman'ın
   const nin = (n) => { const v = (String(n).toLocaleLowerCase("tr").match(/[aeıioöuü]/g) || ["e"]).pop();
     return `${n}'${/[aeıioöuüAEIİOÖUÜ]$/.test(n) ? "n" : ""}${{ a: "ın", ı: "ın", e: "in", i: "in", o: "un", u: "un", ö: "ün", ü: "ün" }[v]}`; };
-  const STR = window.CatLifeSTR = {
+  const FRIEND = CatI18n.p({ tr: ["tanışık", "arkadaş", "yakın arkadaş", "can dostu"], en: ["acquaintances", "friends", "close friends", "soulmates"] });
+  const STR = window.CatLifeSTR = CatI18n.p({
     tr: {
       love: "Sevgi", growth: "Büyüme", traits: "Karakteri", fav: "En sevdiği", diary: "Günlük", paneCat: "Durum", tasks: "Görevler", tasksToday: "Bugünün görevleri", newTasks: "Yeni görevler gece yarısı",
       allDone: "Hepsi bitti! Yarın yenileri gelecek 🌙", stars: (n) => `⭐ ${n} yıldız`, streak: (n) => `🔥 ${n} gün üst üste`, friend: "Yakın arkadaşı",
@@ -328,7 +329,7 @@
         bornOf: (a) => `Born to ${a.a} and ${a.b}`, kitten: (a) => `Had a kitten with ${a.o}: ${a.n}`,
       },
     },
-  };
+  });
   const LOG_ICON = { born: "🐣", named: "🏷️", fed: "🍗", pet: "💗", play: "🧶", bed: "🛏️", scratch: "🪵", catnip: "🌿", zoom: "💨",
     race: "🏁", fight: "🥊", boop: "👃", box: "📦", held: "🤲", grew: "🌟", lovemax: "💖", hello: "🏠", dress: "👗", photo: "📸", blink: "😌", shelf: "🪜", birthday: "🎂", task: "✅", tasksDone: "⭐", strayIn: "🏡", drink: "💧", sick: "🤒", cured: "💊", bath: "🛁", brush: "🪮", lonely: "💔", left: "🚪", trick: "🎓", elder: "🦉", together: "💞", greet: "👋", morning: "🌅", napNear: "😴", cuddle: "🫂", pal: "🤝", friendUp: "💖", memPhoto: "📸", bornOf: "🐣", kitten: "🍼" };
 
@@ -336,7 +337,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   const L = {
-    lang: (navigator.language || "en").toLowerCase().startsWith("tr") ? "tr" : "en",
+    lang: CatI18n.detect(navigator.languages || [navigator.language]),
     NAMES, TRAITS, TOYS, STAGES, ADULT, STR, LOG_ICON, COAT_NAMES, TASKS, TRICKS, LESSONS,
     // room for your own cats grows with your level (4 at first, 8 at level 13); guests don't take it up
     get MAX_CATS() { return L.catSlots ? L.catSlots() : 8; },
@@ -529,7 +530,9 @@
       const W = window.DesktopCat && window.DesktopCat.WARDROBE; if (!W || !id) return "";
       const [d, sc] = String(id).split(":"), des = W[kind] && W[kind][d], sch = W.schemes[sc];
       if (!des || !sch) return "";
-      return L.lang === "tr" ? `${sch.tr} ${des.tr}` : `${sch.en} ${des.en.charAt(0).toLowerCase() + des.en.slice(1)}`.replace(/^./, (c) => c.toUpperCase());
+      if (L.lang === "tr") return `${sch.tr} ${des.tr}`;
+      if (L.lang !== "en") return CatI18n.tx`${sch[L.lang]} ${des[L.lang]}`.replace(/^./, (c) => c.toLocaleUpperCase(L.lang));
+      return `${sch.en} ${des.en.charAt(0).toLowerCase() + des.en.slice(1)}`.replace(/^./, (c) => c.toUpperCase());
     },
     // birthdays: one week, then 1, 2, 3 and 6 months, then every year
     milestones(age) { const m = [7, 30, 60, 90, 180]; for (let y = 365; y <= age + 365; y += 365) m.push(y); return m.filter((d) => d <= age); },
@@ -666,7 +669,7 @@
     // friendship grows with every boop, game, groom and snuggle: acquaintance → friend → close friend → soulmate
     FRIEND_AT: [0, 5, 15, 30],
     friendLevel(b) { b = b || 0; return b >= 30 ? 3 : b >= 15 ? 2 : b >= 5 ? 1 : 0; },
-    friendName(l) { return (L.lang === "tr" ? ["tanışık", "arkadaş", "yakın arkadaş", "can dostu"] : ["acquaintances", "friends", "close friends", "soulmates"])[l]; },
+    friendName(l) { return FRIEND[L.lang][l]; },
     FRIEND_E: ["👋", "🤝", "💞", "💖"],
     friends(p, cats) { return cats.filter((c) => c.profile && c.profile !== p && !c.profile.guest && (p.bond || {})[c.profile.id] >= 1).map((c) => ({ c, b: p.bond[c.profile.id], l: L.friendLevel(p.bond[c.profile.id]) })).sort((a, b) => b.b - a.b); },
     bestFriend(p, cats) {

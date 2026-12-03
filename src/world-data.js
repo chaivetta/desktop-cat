@@ -231,16 +231,16 @@
   ];
   // the level each part of the world opens at, and the special places
   const REGION = {
-    bal: { lv: 1, tr: "Türkiye ve Balkanlar", en: "Türkiye & the Balkans" }, weu: { lv: 3, tr: "Batı ve Orta Avrupa", en: "Western & Central Europe" }, med: { lv: 3, tr: "Güney Avrupa", en: "Southern Europe" },
-    mde: { lv: 4, tr: "Orta Doğu", en: "Middle East" }, nor: { lv: 5, tr: "Kuzey Avrupa", en: "Northern Europe" }, eeu: { lv: 6, tr: "Doğu Avrupa", en: "Eastern Europe" }, naf: { lv: 6, tr: "Kuzey Afrika", en: "North Africa" },
-    cau: { lv: 7, tr: "Kafkasya", en: "The Caucasus" }, cas: { lv: 8, tr: "Orta Asya", en: "Central Asia" }, sas: { lv: 10, tr: "Güney Asya", en: "South Asia" }, eas: { lv: 11, tr: "Doğu Asya", en: "East Asia" },
-    sea: { lv: 12, tr: "Güneydoğu Asya", en: "South-East Asia" }, waf: { lv: 13, tr: "Batı Afrika", en: "West Africa" }, caf: { lv: 14, tr: "Orta Afrika", en: "Central Africa" }, eaf: { lv: 14, tr: "Doğu Afrika", en: "East Africa" },
-    saf: { lv: 15, tr: "Güney Afrika", en: "Southern Africa" }, nam: { lv: 16, tr: "Kuzey Amerika", en: "North America" }, cam: { lv: 17, tr: "Orta Amerika", en: "Central America" }, car: { lv: 17, tr: "Karayipler", en: "The Caribbean" },
-    sam: { lv: 18, tr: "Güney Amerika", en: "South America" }, oce: { lv: 19, tr: "Okyanusya", en: "Oceania" }, spe: { lv: 0, tr: "Özel yerler", en: "Special places" },
+    bal: CatI18n.p({ lv: 1, tr: "Türkiye ve Balkanlar", en: "Türkiye & the Balkans" }), weu: CatI18n.p({ lv: 3, tr: "Batı ve Orta Avrupa", en: "Western & Central Europe" }), med: CatI18n.p({ lv: 3, tr: "Güney Avrupa", en: "Southern Europe" }),
+    mde: CatI18n.p({ lv: 4, tr: "Orta Doğu", en: "Middle East" }), nor: CatI18n.p({ lv: 5, tr: "Kuzey Avrupa", en: "Northern Europe" }), eeu: CatI18n.p({ lv: 6, tr: "Doğu Avrupa", en: "Eastern Europe" }), naf: CatI18n.p({ lv: 6, tr: "Kuzey Afrika", en: "North Africa" }),
+    cau: CatI18n.p({ lv: 7, tr: "Kafkasya", en: "The Caucasus" }), cas: CatI18n.p({ lv: 8, tr: "Orta Asya", en: "Central Asia" }), sas: CatI18n.p({ lv: 10, tr: "Güney Asya", en: "South Asia" }), eas: CatI18n.p({ lv: 11, tr: "Doğu Asya", en: "East Asia" }),
+    sea: CatI18n.p({ lv: 12, tr: "Güneydoğu Asya", en: "South-East Asia" }), waf: CatI18n.p({ lv: 13, tr: "Batı Afrika", en: "West Africa" }), caf: CatI18n.p({ lv: 14, tr: "Orta Afrika", en: "Central Africa" }), eaf: CatI18n.p({ lv: 14, tr: "Doğu Afrika", en: "East Africa" }),
+    saf: CatI18n.p({ lv: 15, tr: "Güney Afrika", en: "Southern Africa" }), nam: CatI18n.p({ lv: 16, tr: "Kuzey Amerika", en: "North America" }), cam: CatI18n.p({ lv: 17, tr: "Orta Amerika", en: "Central America" }), car: CatI18n.p({ lv: 17, tr: "Karayipler", en: "The Caribbean" }),
+    sam: CatI18n.p({ lv: 18, tr: "Güney Amerika", en: "South America" }), oce: CatI18n.p({ lv: 19, tr: "Okyanusya", en: "Oceania" }), spe: CatI18n.p({ lv: 0, tr: "Özel yerler", en: "Special places" }),
   };
   const SPECIAL_LV = { nuuk: 9, honolulu: 8, sahara: 6, amazon: 12, galapagos: 15, serengeti: 13, antarctica: 20 };
   const BIOME_OF = { bal: "city", weu: "city", med: "med", nor: "taiga", eeu: "city", mde: "desert", naf: "desert", cau: "mountain", cas: "steppe", sas: "jungle", eas: "sakura", sea: "jungle", waf: "savanna", caf: "jungle", eaf: "savanna", saf: "savanna", nam: "city", cam: "jungle", car: "island", sam: "jungle", oce: "island", spe: "city" };
-  const split = (s) => { const [a, b] = String(s).split("|"); return { tr: a, en: b || a }; };
+  const split = (s) => { const [a, b] = String(s).split("|"); return CatI18n.p({ tr: a, en: b || a }); };
   const CITIES = R.map(([id, name, country, lat, lon, region, flag, dish, dishE, animal, biome]) => ({
     id, name: split(name), country: split(country), lat, lon, region, flag: flag.split(" "), dish: split(dish), dishE, animal, biome: biome || BIOME_OF[region],
     lv: SPECIAL_LV[id] || REGION[region].lv,

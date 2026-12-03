@@ -1,6 +1,6 @@
 // The ⚙️ settings panel: everything that used to live in the tray menu, on screen next to the cats.
 (() => {
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       title: "Ayarlar", market: "Market: mama ve eşya", cats: "Kediler", adopt: "Kedi sahiplen", surprise: "Sürpriz kedi", count: (n, m) => `${n}/${m} kedi`, cards: "Kedi kartları",
       removeAll: "Tüm kedileri kaldır", sure: "Emin misin? Tekrar dokun",
@@ -33,7 +33,7 @@
       lang: "Language", app: "App", login: "Start with my computer", hide: "Hide the cats", quit: "Quit",
       stars: (n) => `⭐ ${n}`,
     },
-  };
+  });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   function create(o) {
@@ -72,7 +72,7 @@
           </section>
           ${o.weather ? `<section><h3>🌦️ ${esc(s.weather)}</h3>${sw("weather", s.weatherOn)}<p class="st-wx"></p>
             <form class="st-city"><input type="text" placeholder="${esc(s.city)}" maxlength="60"><button type="submit" class="st-b">${esc(s.find)}</button><button type="button" class="st-b ghost" data-a="wxAuto">${esc(s.auto)}</button></form></section>` : ""}
-          <section><h3>🌐 ${esc(s.lang)}</h3><div class="st-seg" data-seg="lang"><button type="button" data-v="tr">Türkçe</button><button type="button" data-v="en">English</button></div></section>
+          <section><h3>🌐 ${esc(s.lang)}</h3><select class="st-lang" aria-label="${esc(s.lang)}">${CatI18n.LANGS.map((l) => `<option value="${l.id}"${l.id === L.lang ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></section>
           ${o.tutorial ? `<section><h3>🎓 ${esc(s.tut)}</h3><div class="st-grid">${btn("tutorial", "▶ " + s.tutGo, "ghost")}</div></section>` : ""}
           ${bridge ? `<section><h3>💻 ${esc(s.app)}</h3>${sw("login", s.login)}<div class="st-grid">${btn("hide", "🙈 " + s.hide, "ghost")}${btn("quit", "⏻ " + s.quit, "ghost")}</div></section>` : ""}
         </div>`;
@@ -98,7 +98,7 @@
       root.querySelectorAll("[data-r]").forEach((i) => { if (document.activeElement !== i) i.value = rv[i.dataset.r]; });
       root.querySelectorAll("[data-rv]").forEach((b) => { const v = rv[b.dataset.rv]; b.textContent = b.dataset.rv === "card" ? `${Math.round(v * 100)}%` : `×${(+v).toFixed(2).replace(/\.?0+$/, "")}`; });
       root.querySelectorAll("[data-seg=night] button").forEach((b) => b.classList.toggle("on", b.dataset.v === world.nightMode));
-      root.querySelectorAll("[data-seg=lang] button").forEach((b) => b.classList.toggle("on", b.dataset.v === L.lang));
+      const ls = root.querySelector(".st-lang"); if (ls && ls.value !== L.lang) ls.value = L.lang;
 
       const ra = q('[data-a="removeAll"]'); ra.textContent = `🧳 ${sure ? s.sure : s.removeAll}`; ra.classList.toggle("red", !!sure);
     }
@@ -118,7 +118,7 @@
 
     root.addEventListener("click", (e) => {
       const sg = e.target.closest("[data-seg] button");
-      if (sg) { const k = sg.parentElement.dataset.seg; if (k === "night") act.night(sg.dataset.v); else act.lang(sg.dataset.v); return sync(); }
+      if (sg) { const k = sg.parentElement.dataset.seg; if (k === "night") act.night(sg.dataset.v); return sync(); }
       const sk = e.target.closest("[data-sky]"); if (sk && o.sky) { o.sky(sk.dataset.sky); return; }
       const wx = e.target.closest("[data-wx]"); if (wx && o.weather.preview) { o.weather.preview(wx.dataset.wx); root.querySelectorAll("[data-wx]").forEach((x) => x.classList.toggle("on", x === wx)); return; }
       const b = e.target.closest("[data-a]"); if (!b) return;
@@ -134,6 +134,7 @@
       sync();
     });
     root.addEventListener("change", (e) => {
+      if (e.target.classList.contains("st-lang")) { act.lang(e.target.value); return sync(); }
       const i = e.target.closest("[data-sw]"); if (!i) return;
       const k = i.dataset.sw;
       if (k === "weather") { o.weather.toggle(i.checked); return; }

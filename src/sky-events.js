@@ -7,12 +7,12 @@
   const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14), SYN = 29.530588853 * 864e5;
   const moonAge = (t = Date.now()) => (((t - NEW_MOON) % SYN) + SYN) % SYN / 864e5;            // days since the new moon
   const isFullMoon = (t) => Math.abs(moonAge(t) - 14.77) < 1.1;
-  const STR = {
+  const STR = CatI18n.p({
     tr: { fullmoon: "🌕 Dolunay gecesi! Kediler biraz çılgın bu gece…", ufo: "🛸 Gökyüzünde bir UFO! Tıkla, yakala!", ufoGot: "👽 UFO'yu yakaladın! Bir hediye bıraktı: ", ufoGone: "🛸 UFO, kediyi nazikçe geri bırakıp uzaklaştı",
       meteor: "☄️ Meteor yağmuru! Bir dilek tut…", rainbow: "🌈 Gökkuşağı çıktı! Tıklarsan şans getirir", rainbowGot: "🌈 Gökkuşağının ucunda: ", aurora: "🌌 Kuzey ışıkları! Gökyüzü dans ediyor" },
     en: { fullmoon: "🌕 Full moon tonight! The cats are a little wild…", ufo: "🛸 A UFO in the sky! Click it, catch it!", ufoGot: "👽 You caught the UFO! It left a gift: ", ufoGone: "🛸 The UFO gently put the cat back down and flew off",
       meteor: "☄️ A meteor shower! Make a wish…", rainbow: "🌈 A rainbow! Click it for luck", rainbowGot: "🌈 At the end of the rainbow: ", aurora: "🌌 The northern lights! The sky is dancing" },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
 
   function create(o) {

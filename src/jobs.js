@@ -15,7 +15,7 @@
     { id: "therapy", e: "🏥", h: 3, coins: [12, 20], xp: 40 }, { id: "fisher", e: "🎣", h: 5, coins: [20, 32], xp: 35, fish: true },
     { id: "night", e: "🌙", h: 10, coins: [50, 80], xp: 70, star: 0.05 },
   ];
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       title: "💼 İş", jobs: { hunt: "Fare avı", visit: "Komşu ziyareti", explore: "Çöplük keşfi" }, hrs: (h) => `${h} sa`,
       away: (j, m) => `💼 ${j}: ${m >= 60 ? `${Math.floor(m / 60)} sa ${m % 60} dk` : `${m} dk`} sonra döner`,
@@ -36,7 +36,7 @@
       offers: { mice: "clear the mice out of the grocer's storeroom", scout: "go on a quick scouting trip", birds: "scare the birds off the allotment", cafe: "greet customers at the cat café", library: "guard the library", model: "pose for a cat food advert (better genes, better pay)", therapy: "cheer up children at the hospital", fisher: "help the fisherman", night: "be the factory's night watch" },
       offerT: (n, h, d, pay) => `💼 Job offer: ${n} could ${d} for ${h} hours. About ${pay}🪙`, yes: "Send", no: "No",
     },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

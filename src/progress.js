@@ -16,7 +16,7 @@
       { id: "k1", e: "🔧", max: 3 }, { id: "k2", e: "🧱", max: 3 }, { id: "k3", e: "💰", max: 2 }, { id: "k4", e: "🖥️", max: 2 },
     ],
   };
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       title: "Gelişim", lvl: (n) => `Seviye ${n}`, xp: (a, b) => `${a} / ${b} XP`, tabs: { level: "Seviye", skills: "Yetenek", album: "Albüm", ach: "Başarım" },
       pts: (n) => `🌟 ${n} yetenek puanı`, up: (n) => `🎉 Seviye ${n}! +1 yetenek puanı`,
@@ -63,7 +63,7 @@
         birds10: "See 10 kinds of bird", owl: "See the owl", cats5: "Have 5 cats", bigcat: "Adopt a big cat", furn20: "Own 20 things", rich: "Have 1000🪙 at once" },
       achClaim: (r) => `Claim: ${r}`, achDone: "✓", achNew: (n) => `🏆 Achievement done: ${n}`,
     },
-  };
+  });
   const PAGE_REWARD = { birds: [3, 150], critters: [1, 60], coats: [2, 100], furn: [5, 500], animals: [8, 400], cities: [12, 800] };
   // 🏆 achievements: [id, emoji, how far (from your state), goal, reward [coins, stars]]
   const own = (w) => w.cats.filter((c) => c.profile && !c.profile.guest);

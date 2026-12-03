@@ -3,7 +3,7 @@
 (() => {
   const L = window.CatLife;
   const STREAK = [[10, 0], [15, 0], [20, 0], [25, 0], [35, 0], [45, 0], [80, 1]];    // coins, stars for day 1..7 (then it starts over)
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       hi: "Hoş geldin! 💛", away: (m) => `${m >= 1440 ? Math.floor(m / 1440) + " gün " : ""}${Math.floor(m / 60) % 24 ? (Math.floor(m / 60) % 24) + " saat " : ""}${m % 60} dakikadır yoktun.`,
       streak: (n, c, st) => `🔥 Giriş serisi: ${n}. gün! +${c}🪙${st ? ` +${st}⭐ 🎁` : ""}`, ripe: (n) => `🌱 Bahçende ${n} bitki hasada hazır`,
@@ -14,7 +14,7 @@
       streak: (n, c, st) => `🔥 Login streak: day ${n}! +${c}🪙${st ? ` +${st}⭐ 🎁` : ""}`, ripe: (n) => `🌱 ${n} plants are ready to harvest`,
       quiet: "All was quiet while you were away; the cats waited for you 🐾", ok: "OK",
     },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
   const dayStr = (d) => d.toDateString();
 

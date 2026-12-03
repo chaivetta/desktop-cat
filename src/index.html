@@ -24,6 +24,16 @@
 </head>
 <body>
 <canvas id="stage"></canvas>
+<script src="i18n.js"></script>
+<script src="lang/zh.js"></script>
+<script src="lang/ja.js"></script>
+<script src="lang/ko.js"></script>
+<script src="lang/ru.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/pt.js"></script>
+<script src="px-emoji.js"></script>
 <script src="cat.js"></script>
 <script src="profile.js"></script>
 <script src="card.js"></script>
@@ -88,7 +98,8 @@
     const old = read(OLD_KEY) || { cats: ["ginger"], scale: 3 };
     saved = { cats: L.migrate(old.cats || []), scale: old.scale || 3, toyScale: old.toyScale || old.scale || 3 };
   }
-  if (saved.lang) L.lang = saved.lang;
+  if (saved.lang && CatI18n.IDS.includes(saved.lang)) L.lang = saved.lang;
+  else L.lang = CatI18n.detect([bridge && bridge.steamLang ? bridge.steamLang() : "", ...(navigator.languages || [navigator.language])]);
   L.tasksOn = true; L.breedOn = saved.breedOn ?? true;
   if (saved.pantry) Object.assign(L.pantry, saved.pantry);
   if (saved.econ) L.econ = { ...L.econ, ...saved.econ };
@@ -169,7 +180,7 @@
       if (k === "catnip") return act.catnip();
       if (k === "medicine" || k === "shampoo") {
         const c = card.isOpen && card.cat && card.cat.profile ? card.cat : null;
-        if (!c) return inventory.open("mine", L.lang === "tr" ? "Önce bir kedinin kartını aç 🐱" : "Open a cat's card first 🐱");
+        if (!c) return inventory.open("mine", L.lang === "tr" ? "Önce bir kedinin kartını aç 🐱" : CatI18n.t("Open a cat's card first 🐱"));
         if (k === "medicine") { if (!c.profile.sick) return; L.pantry.medicine--; L.cure(c); }
         else { L.pantry.shampoo--; c.profile.clean = 100; L.addLove(c, -6); L.write(c.profile, "bath"); c.set("arch", 1.4); }
         L.changed(); card.refresh(); return;
@@ -202,11 +213,11 @@
   }, 60e3);
   // filling the bowl from the cupboard; clicking the bowl itself never opens the market (it just says it's empty)
   world.onFeed = (fromBowl) => { const k = L.takeMeal(preferMeal); if (!k) { if (!fromBowl) market.open("food", market.t().empty); return null; } save(); return k; };
-  world.onNoBowl = () => { market.close(); games.close(); settings.close(); inventory.open("mine", L.lang === "tr" ? "Önce mama kabını envanterden çıkar 🥣" : "Take the food bowl out of your inventory first 🥣", "b:bowl"); };
+  world.onNoBowl = () => { market.close(); games.close(); settings.close(); inventory.open("mine", L.lang === "tr" ? "Önce mama kabını envanterden çıkar 🥣" : CatI18n.t("Take the food bowl out of your inventory first 🥣"), "b:bowl"); };
   // cleaning the litter box takes a scoop of litter from the cupboard
   function cleanLitter(f) {
     if (!f) return;
-    if ((L.pantry.litter || 0) <= 0) return market.open("food", L.lang === "tr" ? "Kedi kumu bitti! Buradan alabilirsin 🪣" : "Out of litter! You can buy some here 🪣");
+    if ((L.pantry.litter || 0) <= 0) return market.open("food", L.lang === "tr" ? "Kedi kumu bitti! Buradan alabilirsin 🪣" : CatI18n.t("Out of litter! You can buy some here 🪣"));
     L.pantry.litter--; f.item.dirty = 0; world.burst(f.x, world.floor - 14 * world.toyScale, "spark", "#bff0dd", 6); L.changed(); save();
   }
   world.onCleanLitter = cleanLitter;
@@ -260,7 +271,7 @@
     onSound: () => act.mute(),
     sound: () => world.purrOn || world.meowOn,
     voices: Voices,
-    onNeed: (k, msg) => k === "coins" ? toast(L.lang === "tr" ? "Yeterli altının yok 🪙" : "Not enough coins 🪙") : market.open(k === "brush" ? "toys" : "food", msg || (L.lang === "tr" ? "Bu marketten alınır 🛒" : "Get this in the market 🛒")),
+    onNeed: (k, msg) => k === "coins" ? toast(L.lang === "tr" ? "Yeterli altının yok 🪙" : CatI18n.t("Not enough coins 🪙")) : market.open(k === "brush" ? "toys" : "food", msg || (L.lang === "tr" ? "Bu marketten alınır 🛒" : CatI18n.t("Get this in the market 🛒"))),
     onMarket: () => only(market),
     onInventory: () => only(inventory),
     onProgress: () => only(progress),
@@ -304,9 +315,9 @@
     if (settings) settings.sync();
   }
   // one language for everything: the settings, the cards and the tray
-  function applyLang() { document.documentElement.lang = L.lang; syncToggles(); }
+  function applyLang() { document.documentElement.lang = L.lang === "zh" ? "zh-CN" : L.lang; CatI18n.font(L.lang); syncToggles(); }
   // toys are bought in the market (only the yarn comes free); a locked one opens the toy shelf instead
-  const need = (k, fn) => { if (L.hasToy(k)) return fn(); market.open("toys", L.lang === "tr" ? "Bu oyuncak önce marketten alınmalı 🧸" : "Buy this toy in the market first 🧸"); };
+  const need = (k, fn) => { if (L.hasToy(k)) return fn(); market.open("toys", L.lang === "tr" ? "Bu oyuncak önce marketten alınmalı 🧸" : CatI18n.t("Buy this toy in the market first 🧸")); };
   const act = {
     // a new cat always arrives as a kitten, and asks for a name
     add: (coat) => {
@@ -338,7 +349,7 @@
     playGame: () => { gameBox.hidden = true; card.close(); world.startGame(); const c = world.cats[0]; if (c) world.meow(c); },
     seasons: (on) => { world.seasonsOn = typeof on === "boolean" ? on : !world.seasonsOn; save(); syncToggles(); },
     breed: (on) => { L.breedOn = typeof on === "boolean" ? on : !L.breedOn; save(); syncToggles(); card.refresh(); },
-    lang: (l) => { L.lang = l === "tr" || l === "en" ? l : L.lang === "tr" ? "en" : "tr"; applyLang(); card.refresh(); save(); },
+    lang: (l) => { L.lang = CatI18n.IDS.includes(l) ? l : CatI18n.IDS[(CatI18n.IDS.indexOf(L.lang) + 1) % CatI18n.IDS.length]; applyLang(); card.refresh(); save(); },
     night: (mode) => { const order = ["auto", "night", "day"]; world.nightMode = order.includes(mode) ? mode : order[(order.indexOf(world.nightMode) + 1) % 3]; save(); syncToggles(); },
     cards: () => { const c = card.cat && world.cats.includes(card.cat) ? card.cat : world.cats.find((c) => c.profile); if (c) card.open(c); else act.add(); },
     yarn: () => need("yarn", () => world.throwYarn()),
@@ -399,7 +410,7 @@
   var jobs = window.CatJobs.create({ world, save: () => save(), toast: (m) => toast(m) }); window.CatJobs.now = jobs;
   // 🌱 garden, photo feed, weekly contest, festivals
   var extras = window.CatExtras.now = window.CatExtras.create({ world, save: () => save(), toast: (m) => toast(m), openShop: () => market.open("toys"),
-    needCan: () => { extras.close(); market.open("toys", L.lang === "tr" ? "Sulamak için önce bir suluk al 💧 (1🪙, su sınırsız)" : "Get a watering can first 💧 (1🪙, unlimited water)"); }, onClose: () => { overUI = false; syncIgnore(); } });
+    needCan: () => { extras.close(); market.open("toys", L.lang === "tr" ? "Sulamak için önce bir suluk al 💧 (1🪙, su sınırsız)" : CatI18n.t("Get a watering can first 💧 (1🪙, unlimited water)")); }, onClose: () => { overUI = false; syncIgnore(); } });
   // 🪴 the garden on the desktop: pots you put down, seeds you plant in them
   window.CatGarden.now = window.CatGarden.create({ world, save: () => save(), toast: (m) => toast(m), placeItem: (it) => market.opts.placeItem(it),
     openShop: () => window.CatHub.now ? (window.CatHub.now.open("market"), market.open("toys")) : market.open("toys"),
@@ -465,7 +476,7 @@
   L.onToyBroke = (k) => {
     act.storeToy(k);
     const nm = market.t().toys[k] ? market.t().toys[k][0] : k, e = market.t().toyE[k] || "🧸";
-    toast(L.lang === "tr" ? `${e} ${nm} eskiyip parçalandı! Marketten yenisini alabilirsin.` : `${e} The ${nm.toLowerCase()} wore out! You can buy a new one in the market.`);
+    toast(L.lang === "tr" ? `${e} ${nm} eskiyip parçalandı! Marketten yenisini alabilirsin.` : CatI18n.tx`${e} The ${nm.toLowerCase()} wore out! You can buy a new one in the market.`);
     world.burst(world.W / 2, world.floor - 40, "dust", "rgba(140,120,100,.6)", 6); inventory.render(); market.render();
   };
   // a little note above the floor for things that just happened

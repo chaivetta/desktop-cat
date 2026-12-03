@@ -19,7 +19,7 @@
     return n > 0.04 ? "#8fd36b" : "#82c860";
   }
   const VIEWS = { all: [-170, 180, 80, -60], europe: [-26, 46, 71, 33], asia: [24, 150, 58, -12], africa: [-26, 60, 38, -37], americas: [-128, -30, 64, -57], oceania: [100, 182, 12, -48] };
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       title: "Dünya", views: { all: "🌍 Tümü", europe: "Avrupa", asia: "Asya", africa: "Afrika", americas: "Amerika", oceania: "Okyanusya" },
       lv: (n) => `🐾 Seviye ${n}`, here: "📍 Buradasın", fly: (c) => `✈️ Uç · ${c}🪙`, flyHome: "🏠 Eve uç · ücretsiz", locked: (n) => `🔒 Seviye ${n} olunca açılır`, enter: "🏙️ Şehre gir",
@@ -38,7 +38,7 @@
       shopH: "This city's market", shopNote: "These are sold only in this city's market.", bought: (n) => `🛍️ Bought: ${n}`, have: (n) => `You have ${n}`, cityPark: (c, b) => `${c} park · ${b}`,
       search: "Find a city…", none: "Not found", parkFirst: "🌳 Let the cats come back from the park first, then we'll fly.", flying: (n) => `On our way to ${n}`, left: (t2) => `⏳ Landing in ${t2}`, cabin: "Your cats are on the plane, in the cabin at the bottom of the screen: curled up in the seats, watching the clouds go by.",
     },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const flagCss = (c) => `linear-gradient(180deg, ${c.flag.map((col, i, a) => `${col} ${(i / a.length) * 100}% ${((i + 1) / a.length) * 100}%`).join(",")})`;
@@ -141,7 +141,7 @@
         ${c.id !== HOME ? `<button type="button" class="wm-homebtn" data-b="home" title="${esc(s.b.home)}">🏠</button>` : ""}</div>
         <p class="mk-note">${esc(s.tapBld)}</p>
         <ul class="wm-facts"><li>${esc(s.park((A.BIOMES[c.biome] || A.BIOMES.city)[L.lang]))}</li><li>${esc(s.famous(`${c.dishE} ${c.dish[L.lang]}`))}</li></ul>
-        ${window.CatWorldFacts ? `<div class="wm-didyou"><b>💡 ${esc(L.lang === "tr" ? "Biliyor muydun?" : "Did you know?")}</b><p>${esc(window.CatWorldFacts.get(c.id, L.lang))}</p></div>` : ""}`;
+        ${window.CatWorldFacts ? `<div class="wm-didyou"><b>💡 ${esc(L.lang === "tr" ? "Biliyor muydun?" : CatI18n.t("Did you know?"))}</b><p>${esc(window.CatWorldFacts.get(c.id, L.lang))}</p></div>` : ""}`;
     }
     function shopHtml(c, s) {
       const items = WI.itemsOf(c.id).map((id) => {

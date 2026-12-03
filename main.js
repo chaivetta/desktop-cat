@@ -10,13 +10,22 @@ if (process.platform === "linux") app.commandLine.appendSwitch("enable-transpare
 if (!app.requestSingleInstanceLock()) app.quit();
 
 let win = null, tray = null, paused = false;
-let lang = app.getLocale().toLowerCase().startsWith("tr") ? "tr" : "en";
+let lang = "en";
 
 // Everything else lives in the ⚙️ settings panel on screen; the tray only opens it, hides the cats, or quits.
 const T = {
   en: { settings: "Settings…", show: "Show cats", hide: "Hide cats", quit: "Quit" },
   tr: { settings: "Ayarlar…", show: "Kedileri göster", hide: "Kedileri gizle", quit: "Çıkış" },
+  zh: { settings: "设置…", show: "显示猫咪", hide: "隐藏猫咪", quit: "退出" },
+  ja: { settings: "設定…", show: "ねこを表示", hide: "ねこを隠す", quit: "終了" },
+  ko: { settings: "설정…", show: "고양이 보이기", hide: "고양이 숨기기", quit: "종료" },
+  ru: { settings: "Настройки…", show: "Показать котиков", hide: "Спрятать котиков", quit: "Выход" },
+  de: { settings: "Einstellungen…", show: "Katzen zeigen", hide: "Katzen verstecken", quit: "Beenden" },
+  fr: { settings: "Paramètres…", show: "Montrer les chats", hide: "Cacher les chats", quit: "Quitter" },
+  es: { settings: "Ajustes…", show: "Mostrar gatos", hide: "Ocultar gatos", quit: "Salir" },
+  pt: { settings: "Configurações…", show: "Mostrar gatos", hide: "Esconder gatos", quit: "Sair" },
 };
+{ const b = (app.getLocale() || "en").toLowerCase().split(/[-_]/)[0]; if (T[b]) lang = b; }
 const t = (k) => T[lang][k];
 const refreshMenu = () => { if (tray) tray.setContextMenu(buildMenu()); };
 function setPaused(p) { paused = p; if (win) paused ? win.hide() : win.showInactive(); refreshMenu(); }
@@ -103,6 +112,8 @@ ipcMain.on("steam:ach", (_e, id) => {
   try { const api = "ACH_" + id.toUpperCase(); if (!steam.achievement.isActivated(api)) steam.achievement.activate(api); steamDone.add(id); } catch {}
 });
 ipcMain.on("steam:on", (e) => { e.returnValue = !!steam; });
+// the language the player picked for the game in Steam ("german", "schinese" …), or "" outside Steam
+ipcMain.on("steam:lang", (e) => { let l = ""; try { l = steam ? steam.apps.currentGameLanguage() || "" : ""; } catch {} e.returnValue = l; });
 
 ipcMain.on("ignore", (_e, ignore) => { if (win) win.setIgnoreMouseEvents(!!ignore, { forward: true }); });
 ipcMain.on("settings", (_e, o) => { if (o && T[o.lang]) lang = o.lang; refreshMenu(); });

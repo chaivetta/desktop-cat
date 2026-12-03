@@ -207,5 +207,5 @@
     sahara: ["Sahra neredeyse ABD kadar büyüktür; orada yaşayan kum kedisi neredeyse hiç su içmeden yaşar.", "The Sahara is almost as big as the USA, and the sand cat that lives there hardly ever needs to drink."],
     serengeti: ["Serengeti'deki büyük göçte her yıl bir milyondan fazla gnu yol alır.", "Every year the Serengeti's great migration moves over a million wildebeest."],
   };
-  window.CatWorldFacts = { get: (id, lang) => (F[id] ? F[id][lang === "tr" ? 0 : 1] : ""), all: F };
+  window.CatWorldFacts = { get: (id, lang) => (!F[id] ? "" : lang === "tr" ? F[id][0] : lang === "en" ? F[id][1] : CatI18n.conv(F[id][1], lang)), all: F };
 })();

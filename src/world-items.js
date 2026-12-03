@@ -87,10 +87,10 @@
   ];
 
   // ---- build everything into the furniture, food and the name lists
-  const STR_F = { tr: window.CatLifeSTR.tr.furn, en: window.CatLifeSTR.en.furn }, STR_FOOD = { tr: window.CatMarketSTR.tr.foods, en: window.CatMarketSTR.en.foods };
+  const STR_F = CatI18n.p({ tr: window.CatLifeSTR.tr.furn, en: window.CatLifeSTR.en.furn }), STR_FOOD = CatI18n.p({ tr: window.CatMarketSTR.tr.foods, en: window.CatMarketSTR.en.foods });
   const BUFFS = ["full", "smart", "glow", "energy", "healthy", "calm", "grow", "lucky", "shiny"];
-  const BUFF_N = { tr: { full: "tok tutar", smart: "zeki yapar", glow: "parlatır", energy: "enerji verir", healthy: "sağlıklı", calm: "sakinleştirir", grow: "büyütür", lucky: "şans getirir", shiny: "tüyleri parlatır" },
-    en: { full: "keeps them full", smart: "makes them clever", glow: "makes them glow", energy: "gives energy", healthy: "healthy", calm: "calms them", grow: "helps them grow", lucky: "brings luck", shiny: "makes the fur shine" } };
+  const BUFF_N = CatI18n.p({ tr: { full: "tok tutar", smart: "zeki yapar", glow: "parlatır", energy: "enerji verir", healthy: "sağlıklı", calm: "sakinleştirir", grow: "büyütür", lucky: "şans getirir", shiny: "tüyleri parlatır" },
+    en: { full: "keeps them full", smart: "makes them clever", glow: "makes them glow", energy: "gives energy", healthy: "healthy", calm: "calms them", grow: "helps them grow", lucky: "brings luck", shiny: "makes the fur shine" } });
   const byCity = {};                                       // city id -> [item ids]
   const add = (city, id) => { (byCity[city] = byCity[city] || []).push(id); };
   const hashS = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
@@ -103,15 +103,17 @@
     // a rug in the flag's colours
     const fid = "flag_" + c.id, cols = c.flag;
     DC.FURN[fid] = { w: 48, h: 5, price: 60 + c.lv * 6, city: c.id, draw: memo(() => pix(48, 5, (p) => { const bw = 44 / cols.length; cols.forEach((col, i) => p(2 + i * bw, 0, Math.ceil(bw), 5, col)); for (let x = 0; x < 48; x += 2) { p(x, 0, 1, 1, "#f4ece0"); p(x + 1, 4, 1, 1, "#f4ece0"); } p(0, 1, 2, 3, "#f4ece0"); p(46, 1, 2, 3, "#f4ece0"); })) };
-    STR_F.tr[fid] = [`${c.country.tr} bayrak halısı`, `${c.name.tr} çarşısından, bayrak renklerinde`]; STR_F.en[fid] = [`${c.country.en} flag rug`, `From the market in ${c.name.en}, in the flag's colours`]; add(c.id, fid);
+    STR_F.tr[fid] = [`${c.country.tr} bayrak halısı`, `${c.name.tr} çarşısından, bayrak renklerinde`]; STR_F.en[fid] = [`${c.country.en} flag rug`, `From the market in ${c.name.en}, in the flag's colours`];
+    CatI18n.derive(STR_F.en[fid][0], "{0} flag rug", [c.country]); CatI18n.derive(STR_F.en[fid][1], "From the market in {0}, in the flag's colours", [c.name]); add(c.id, fid);
     // the famous dish
     const did = "dish_" + c.id, b = BUFFS[hashS(c.id) % BUFFS.length];
     L.FOOD[did] = { e: c.dishE, price: 12 + Math.round(c.lv * 0.8), n: 1, meal: true, buff: [b, 6 + (hashS(c.id) % 4) * 3], city: c.id, love: 6 };
-    STR_FOOD.tr[did] = [c.dish.tr, `${c.country.tr} mutfağından · ${BUFF_N.tr[b]}`]; STR_FOOD.en[did] = [c.dish.en, `From ${c.country.en}'s kitchen · ${BUFF_N.en[b]}`]; add(c.id, did);
+    STR_FOOD.tr[did] = [c.dish.tr, `${c.country.tr} mutfağından · ${BUFF_N.tr[b]}`]; STR_FOOD.en[did] = [c.dish.en, `From ${c.country.en}'s kitchen · ${BUFF_N.en[b]}`];
+    CatI18n.derive(STR_FOOD.en[did][1], "From {0}'s kitchen · {1}", [c.country, BUFF_N.en[b]]); add(c.id, did);
     // a plush of the city's animal (one plush per animal, sold wherever that animal is the city's own)
     const an = A.ANIMALS[c.animal]; if (an) { const pid = "plush_" + c.animal;
       if (!DC.FURN[pid]) { DC.FURN[pid] = { w: 24, h: 20, price: 70 + c.lv * 4, city: c.id, role: "play", act: "bat", draw: memo(() => { const t = A.animalThumb(c.animal); const cv = document.createElement("canvas"); cv.width = 24; cv.height = 20; const g = cv.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(t, 0, 0, 48, 40, 0, 0, 24, 20); return cv; }) };
-        STR_F.tr[pid] = [`${an.tr} peluşu`, "Yumuşacık; kediler sarılıp tekmeler"]; STR_F.en[pid] = [`${an.en} plush`, "Soft; the cats hug it and kick it"]; }
+        STR_F.tr[pid] = [`${an.tr} peluşu`, "Yumuşacık; kediler sarılıp tekmeler"]; STR_F.en[pid] = [`${an.en} plush`, "Soft; the cats hug it and kick it"]; CatI18n.derive(STR_F.en[pid][0], "{0} plush", [an]); }
       add(c.id, pid); }
   }
   // the world's own items for a city, in shop order: souvenirs first, then the rug, the dish and the plush

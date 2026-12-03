@@ -18,9 +18,10 @@ A checklist of what is already in the code and what is still left to do.
 2. **Steamworks library:** run `npm i steamworks.js` and put your App ID into `steam_appid.txt` in the project root. It is copied next to the exe. Only keep it in test builds; Steam supplies the ID itself in the real release.
 3. **Achievements in Steamworks:** create `ACH_<ID>` for every entry of `ACH` in `src/progress.js`, each with an icon and a name.
 4. **Weather:** nothing to do. The game works out the weather itself from the area's climate. It doesn't use the internet or any outside service, so there are no licences or costs.
-5. **Store page:** a capsule image, 5 or more screenshots (`docs/*.png` are a good start), a short trailer, a description, tags (Casual, Simulation, Cute, Pixel Graphics, Cats, Idle) and the age rating questionnaire.
-6. **Desktop overlay notes:** say on the store page that the cats live on top of the desktop, in a click-through window, and that the tray icon opens Settings.
-7. **Steam Inventory / trading (later):** making market items tradable on Steam needs items checked on a server, because anything stored locally can be edited. Random card packs bought with real money count as loot boxes in some countries, so keep paid packs out of those regions or show the drop rates.
-8. **Test on all three platforms** with the Steam client running: check the save loads on a second computer through Steam Cloud, and check achievements pop.
+5. **Languages:** in Steamworks → Edit Store Page → Supported Languages, tick Interface for English, Turkish, Simplified Chinese, Japanese, Korean, Russian, German, French, Spanish (Spain) and Portuguese (Brazil). The game reads the player's Steam language at start (`steam:lang` in `main.js`). Write the store text in each of them too.
+6. **Store page:** a capsule image, 5 or more screenshots (`docs/*.png` are a good start), a short trailer, a description, tags (Casual, Simulation, Cute, Pixel Graphics, Cats, Idle) and the age rating questionnaire.
+7. **Desktop overlay notes:** say on the store page that the cats live on top of the desktop, in a click-through window, and that the tray icon opens Settings.
+8. **Steam Inventory / trading (later):** making market items tradable on Steam needs items checked on a server, because anything stored locally can be edited. Random card packs bought with real money count as loot boxes in some countries, so keep paid packs out of those regions or show the drop rates.
+9. **Test on all three platforms** with the Steam client running: check the save loads on a second computer through Steam Cloud, and check achievements pop.
 
 *This is not legal advice. Read Valve's Steamworks documentation and their rules for your region.*

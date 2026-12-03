@@ -13,10 +13,10 @@
   }
   // colours: [main, dark, light]
   const COL = {
-    pink: { c: ["#ff9fb5", "#e0708e", "#ffd6e0"], tr: "pembe", en: "pink" }, blue: { c: ["#7cc6e8", "#4a94c8", "#d4f0fc"], tr: "mavi", en: "blue" },
-    green: { c: ["#8fd36b", "#5fa848", "#d8f4c8"], tr: "yeşil", en: "green" }, yellow: { c: ["#ffd34d", "#d8a830", "#fff2b8"], tr: "sarı", en: "yellow" },
-    purple: { c: ["#b996e6", "#8668c8", "#ebe0ff"], tr: "mor", en: "purple" }, grey: { c: ["#b8bcc8", "#868a98", "#eceef4"], tr: "gri", en: "grey" },
-    orange: { c: ["#ffa860", "#d87a36", "#ffe2c8"], tr: "turuncu", en: "orange" }, red: { c: ["#e2414e", "#b02a36", "#ffc8ce"], tr: "kırmızı", en: "red" },
+    pink: CatI18n.p({ c: ["#ff9fb5", "#e0708e", "#ffd6e0"], tr: "pembe", en: "pink" }), blue: CatI18n.p({ c: ["#7cc6e8", "#4a94c8", "#d4f0fc"], tr: "mavi", en: "blue" }),
+    green: CatI18n.p({ c: ["#8fd36b", "#5fa848", "#d8f4c8"], tr: "yeşil", en: "green" }), yellow: CatI18n.p({ c: ["#ffd34d", "#d8a830", "#fff2b8"], tr: "sarı", en: "yellow" }),
+    purple: CatI18n.p({ c: ["#b996e6", "#8668c8", "#ebe0ff"], tr: "mor", en: "purple" }), grey: CatI18n.p({ c: ["#b8bcc8", "#868a98", "#eceef4"], tr: "gri", en: "grey" }),
+    orange: CatI18n.p({ c: ["#ffa860", "#d87a36", "#ffe2c8"], tr: "turuncu", en: "orange" }), red: CatI18n.p({ c: ["#e2414e", "#b02a36", "#ffc8ce"], tr: "kırmızı", en: "red" }),
   };
   const W8 = ["pink", "blue", "green", "yellow", "purple", "grey", "orange", "red"], W6 = ["pink", "blue", "green", "yellow", "purple", "red"], W5 = ["pink", "blue", "green", "yellow", "purple"];
   const WOOD = "#a8743a", WOODD = "#7a5028", SISAL = "#d8c090", SISALD = "#b8a070", WHITE = "#fbf8f2";
@@ -65,7 +65,7 @@
     ["starlamp", "decor", W5, 14, 20, 55, { role: "watch", fx: "spark", durable: true }, "Yıldız gece lambası", "Star night light", "Geceleri yumuşacık parlar", "Glows softly at night", (p, [m, d, l]) => { p(3, 16, 8, 4, d); p(6, 10, 2, 6, "#c8ced8"); p(5, 0, 4, 10, l); p(1, 3, 12, 4, l); p(3, 7, 3, 3, l); p(8, 7, 3, 3, l); p(6, 4, 2, 2, m); }],
     ["frame", "decor", W5, 22, 18, 50, { role: "watch", durable: true }, "Kedi tablosu", "Cat painting", "Duvarda zarif bir kedi portresi", "An elegant cat portrait for the wall", (p, [m, d]) => { p(0, 0, 22, 18, m); p(2, 2, 18, 14, "#fff7ec"); p(7, 7, 8, 7, "#5b3a29"); p(8, 5, 2, 3, "#5b3a29"); p(12, 5, 2, 3, "#5b3a29"); p(9, 9, 1, 1, "#ffd34d"); p(12, 9, 1, 1, "#ffd34d"); p(2, 13, 18, 3, d); }],
   ];
-  const CAT_N = { tr: { bed: "🛏️ Yataklar", house: "🏠 Evler", climb: "🧗 Tırmanma", toy: "🧸 Oyuncaklar", decor: "✨ Süs ve ışık" }, en: { bed: "🛏️ Beds", house: "🏠 Houses", climb: "🧗 Climbing", toy: "🧸 Toys", decor: "✨ Lights & decor" } };
+  const CAT_N = CatI18n.p({ tr: { bed: "🛏️ Yataklar", house: "🏠 Evler", climb: "🧗 Tırmanma", toy: "🧸 Oyuncaklar", decor: "✨ Süs ve ışık" }, en: { bed: "🛏️ Beds", house: "🏠 Houses", climb: "🧗 Climbing", toy: "🧸 Toys", decor: "✨ Lights & decor" } });
   const SF = window.CatLifeSTR, FAMN = {};
   // the furniture we already had goes into the same groups: hide → house, climb → climbing, sleep → bed, play → toy, the rest → decor
   for (const [k, d] of Object.entries(DC.FURN)) if (!d.cat && !d.city && d.event !== "_park") d.cat = d.hide ? "house" : d.perch ? "climb" : d.nap != null ? "bed" : d.role === "play" ? "toy" : "decor";
@@ -73,8 +73,8 @@
     cols.forEach((ck, i) => {
       const id = `x_${key}_${ck}`, C = COL[ck]; let img = null;
       DC.FURN[id] = { w, h, price: price + i * 2, cat, fam: key, col: ck, colHex: C.c[0], ...extra, draw: () => img || (img = pix(w, h, (p) => draw(p, C.c))) };
-      SF.tr.furn[id] = [`${trN} (${C.tr})`, trD]; SF.en.furn[id] = [`${enN} (${C.en})`, enD];
-      FAMN[key] = { tr: [trN, trD], en: [enN, enD] };
+      SF.tr.furn[id] = [`${trN} (${C.tr})`, trD]; SF.en.furn[id] = [`${enN} (${C.en})`, enD]; CatI18n.derive(SF.en.furn[id][0], "{0} ({1})", [enN, C]);
+      FAMN[key] = CatI18n.p({ tr: [trN, trD], en: [enN, enD] });
     });
   }
   // the seats in the plane's cabin (only on a flight, never sold): the cats curl up in them

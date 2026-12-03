@@ -4,7 +4,7 @@
   const L = window.CatLife;
   const LIFE = 45 * 60e3, GAP = [20, 45];                // one wish at a time across all your cats: it lasts 45 minutes, the next comes 20–45 minutes later
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       pet: (n) => `biraz sevilmek istiyor (${n} kez)`, fed: { fish: "balık istiyor", wet: "yaş mama istiyor", any: "karnı acıktı, mama istiyor" },
       play: { yarn: "yumakla oynamak istiyor", mouse: "kurmalı fareyle oynamak istiyor", butterfly: "kelebek kovalamak istiyor", feather: "olta ile oynamak istiyor", laser: "lazer kovalamak istiyor" },
@@ -17,7 +17,7 @@
       bed: "wants to nap in a bed", brush: "wants to be brushed", box: "wants to sit in a box",
       combo: (n) => `${n}x combo`, line: (n, w, m) => `💭 ${n} ${w} · ${m} min`, done: (n, c) => `💖 ${n}'s wish came true!${c ? ` +${c}🪙` : ""}`, miss: (n) => `😿 ${n}'s wish wasn't met; a little sulk`,
     },
-  };
+  });
   const t = () => STR[L.lang] || STR.en;
   const TOYKEY = { yarn: "yarn", mouse: "mouse", butterfly: "butterfly", feather: "wand", laser: "laser" };
 

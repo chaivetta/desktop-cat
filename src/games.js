@@ -1,6 +1,6 @@
 // 🎮 Mini games: scratch cards, a memory game and whack-a-mouse. Small coin prizes, capped every day.
 (() => {
-  const STR = {
+  const STR = CatI18n.p({
     tr: {
       title: "Oyunlar", scratch: "Kazı kazan", memory: "Hafıza", whack: "Fare yakala", laser: "Lazer avı",
       ticket: (n) => `Bilet al 🪙 ${n}`, free: "🎁 Günün bedava bileti", scratchHint: "Bilet 25🪙. Gümüş kısmı farenle kazı, üç aynı sembol = ödül! Çoğu bilet boş çıkar.",
@@ -23,7 +23,7 @@
       laserHint: "30 seconds: lead the cats onto the twinkling stars with the laser. Needs the laser, entry 10🪙.", play: "Play", needLaser: "Buy the laser in the market first 🔴",
       today: () => "Each game needs a 15-minute break before the next go; no daily limits.", wait: (m) => `⏳ in ${m} min`,
     },
-  };
+  });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const TICKET = 25, FEE = { mem: 8, whack: 6, laser: 10 };     // nothing is free: every game costs coins to play
   // no daily limits: instead each game needs a 15-minute break before you can play it again
@@ -57,7 +57,7 @@
       if (!ticket || ticket.paid) return; ticket.paid = true; ticket.done = true;
       const k = ticket.k, s = t();
       if (k.startsWith("c")) { const n = +k.slice(1); L.earn(n); msg = s.win.coins(n); }
-      else if (k === "dry") { L.pantry.dry = (L.pantry.dry || 0) + 2; msg = s.win.food("🥣", L.lang === "tr" ? "kuru mama" : "dry food"); }
+      else if (k === "dry") { L.pantry.dry = (L.pantry.dry || 0) + 2; msg = s.win.food("🥣", L.lang === "tr" ? "kuru mama" : CatI18n.t("dry food")); }
       else if (k === "special") { const sp = Object.keys(L.FOOD).filter((f) => L.FOOD[f].buff); const f = sp[Math.floor(Math.random() * sp.length)]; L.pantry[f] = (L.pantry[f] || 0) + 1; msg = s.win.food(L.FOOD[f].e, f); }
       else if (k === "star") { L.wallet.stars++; msg = s.win.star; }
       else msg = s.lose;
