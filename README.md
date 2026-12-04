@@ -331,7 +331,7 @@ Your save is kept in the browser storage and also in a `save.json` file in the a
 
 No sprite sheets. Every frame, each cat is rasterised from simple shapes into a 48×42 material buffer, then lit (top edges catch the light, undersides and far legs fall into shadow) and outlined. Scaled up with nearest-neighbour, that gives the chunky "pixel 3D" look and lets every coat pattern work in every pose. Toys, furniture, birds and clouds are drawn the same way.
 
-Every emoji in the game is a 16×16 pixel sprite, so it looks the same on Windows, macOS and Linux and fits the cats. They are shrunk from [Twemoji](https://github.com/jdecked/twemoji) (© Twitter and contributors, CC-BY 4.0) by `tools/pixel-emoji.py`.
+`tools/pixel-emoji.py` can turn every emoji into a pixel sprite (from [Twemoji](https://github.com/jdecked/twemoji), CC-BY 4.0); it is switched off for now and the game uses the system emojis.
 
 The meows and the purr are real recordings by Kerzoven ([Cat Purr & Meow](https://opengameart.org/content/cat-purr-meow), CC0 public domain), cleaned up and packed into `src/cat-sounds.js`.
 

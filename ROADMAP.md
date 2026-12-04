@@ -15,7 +15,6 @@ What's done, what's next. Read this first when picking the work up again.
 - Name: **Pawsport**; licence: all rights reserved
 - 10 languages (EN, TR, ZH, JA, KO, RU, DE, FR, ES, PT-BR), picked from Steam or the computer; a pixel CJK font
 - Real cat meows and purr (CC0 recordings) instead of synthesised ones
-- Pixel emojis everywhere (page and canvas), the same on every system
 
 ## Next
 - [ ] Make the GitHub repository private before the Steam page goes up

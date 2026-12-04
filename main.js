@@ -50,6 +50,18 @@ function createWindow() {
   win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
   win.setIgnoreMouseEvents(true, { forward: true });
   win.loadFile(path.join(__dirname, "src", "index.html"));
+  // while developing (npm start), write the game's errors to pawsport-log.txt in the project folder,
+  // so a problem that only shows up after a while on someone's computer can be read afterwards
+  if (!app.isPackaged) {
+    const fs = require("fs"), logFile = path.join(__dirname, "pawsport-log.txt");
+    const log = (...a) => { try { fs.appendFileSync(logFile, `${new Date().toISOString()} ${a.join(" ")}\n`); } catch {} };
+    log("start", app.getVersion(), process.platform, process.versions.electron);
+    win.webContents.on("console-message", (e, level, message, line, source) => { if (level >= 2) log(level === 3 ? "ERROR" : "WARN", message, `${path.basename(source || "")}:${line}`); });
+    win.webContents.on("render-process-gone", (e, d) => log("CRASH", d.reason, d.exitCode));
+    win.on("unresponsive", () => log("HANG", "the game stopped responding"));
+    win.on("responsive", () => log("HANG", "responding again"));
+    setInterval(() => { win.webContents.executeJavaScript("JSON.stringify({heap:(performance.memory||{}).usedJSHeapSize|0,nodes:document.getElementsByTagName('*').length})").then((r) => log("health", r)).catch(() => {}); }, 5 * 60e3);
+  }
   win.once("ready-to-show", () => win.showInactive());
   screen.on("display-metrics-changed", fitToScreen);
   screen.on("display-added", fitToScreen);
