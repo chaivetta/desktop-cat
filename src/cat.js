@@ -1948,6 +1948,7 @@
       const cx = clamp(this.x + (this.facing > 0 ? 1 : -1) * (SW * s * 0.22 + r), r + 4, w.W - r - 4), cy = this.y - GROUND * s + dy + top * s - (named ? fs * 1.5 + 14 : 6) - r + bob;
       ctx.save(); ctx.fillStyle = "rgba(255,255,255,.96)"; ctx.strokeStyle = "#5b3a29"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.stroke();
+      this.wishBox = { cx, cy, r, t: performance.now() };                 // so the bubble can be clicked
       const tx = this.x + (this.facing > 0 ? 1 : -1) * SW * s * 0.12, ty = cy + r + 6;
       for (const [k, rr] of [[0.35, 3.2], [0.75, 2.2]]) { ctx.beginPath(); ctx.arc(cx + (tx - cx) * k, ty + (k - 0.35) * 10, rr, 0, 7); ctx.fill(); ctx.stroke(); }
       ctx.font = `${Math.round(r * 1.1)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -3465,6 +3466,13 @@
       } catch {}
     }
     hitTest(x, y) {
+      // a cat's thought bubble: click it to see what the cat wishes for
+      const now = performance.now();
+      for (const c of this.cats) {
+        const b = c.wishBox;
+        if (b && c.profile && c.profile.wish && !c.hidden && now - b.t < 600 && Math.hypot(x - b.cx, y - b.cy) <= b.r + 4)
+          return { toy: { click: () => this.onWishClick && this.onWishClick(c), grab() {}, release() {} } };
+      }
       if (this.skyFx) { const h = this.skyFx.hit(x, y); if (h) return { toy: h }; }
       for (const d of this.dreams) if (d.hit(x, y)) return { toy: d };
       for (const c of this.critters) if (c.hit && c.hit(x, y)) return { toy: c };

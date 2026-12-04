@@ -407,6 +407,8 @@
   // one panel beside the card at a time: tapping its button again closes it
   // 💭 cats' wishes
   var wishes = window.CatWishes.create({ world, save: () => save(), toast: (m) => toast(m) }); window.CatWishes.now = wishes;
+  // clicking a thought bubble says what the cat wants and opens its card, where you can give it
+  world.onWishClick = (c) => { const m = wishes.text(c.profile); if (m) toast(m); world.meow(c); card.open(c); };
   // 💼 jobs
   var jobs = window.CatJobs.create({ world, save: () => save(), toast: (m) => toast(m) }); window.CatJobs.now = jobs;
   // 🌱 garden, photo feed, weekly contest, festivals
