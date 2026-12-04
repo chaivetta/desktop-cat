@@ -2339,21 +2339,28 @@
   }
 
   // A round cushion bed. Sleepy cats walk over, knead it and curl up inside.
+  // carry a floor thing (bed, scratching post) anywhere with the pointer; let go and it drops back down to the floor
+  function lift(o, dt, hw, h) {
+    const w = o.world, s = w.toyScale;
+    if (o.held) { const k = Math.min(1, dt * 14); o.x += (clamp(w.pointer.x, hw * s, w.W - hw * s) - o.x) * k; o.y = o.y + (clamp(w.pointer.y + h * s / 2, h * s + 4, w.floor) - o.y) * k; o.vy = 0; return; }
+    if (o.y < w.floor || o.vy < 0) { o.vy = (o.vy || 0) + G * dt; o.y = o.y + o.vy * dt; if (o.y >= w.floor) { if (o.vy > 60) w.burst(o.x, w.floor, "dust", "rgba(140,120,100,.6)", 2); o.vy = 0; o.ly = null; } }   // back on the floor: follow the floor again (window resizes)
+  }
   class Bed {
     constructor(world, x) {
       this.world = world; this.x = x; this.held = false; this.occupant = null; this.claimed = null;
       this.back = new Sprite(36, 13); this.front = new Sprite(36, 13);
       this.pal = { 1: { c: [176, 78, 72], lit: true }, 2: { c: [238, 218, 196], lit: true }, 3: { c: [146, 58, 54] } };
     }
-    hit(px, py) { const s = this.world.toyScale; return Math.abs(px - this.x) < 17 * s && py > this.world.floor - 12 * s && py < this.world.floor + 2; }
-    grab() { this.held = true; }
-    release() { this.held = false; }
+    hit(px, py) { const s = this.world.toyScale; return Math.abs(px - this.x) < 17 * s && py > this.y - 12 * s && py < this.y + 2; }
+    get y() { return this.ly ?? this.world.floor; } set y(v) { this.ly = v; }
+    grab() { this.held = true; const o = this.occupant; if (o && this.world.cats.includes(o)) { this.occupant = null; if (o.bed === this) o.bed = null; o.set("fall", 5); } }
+    release(v) { this.held = false; this.vy = clamp(((v && v.y) || 0) * 0.2, -800, 800); }
     click() {
       if (this.occupant) { this.occupant.pet(); return; }
       const c = this.world.cats.find((c) => ["sit", "walk", "groom", "lickFlank", "washFace", "legUp", "roll"].includes(c.state));
       if (c && !this.claimed) { this.claimed = c; c.set("chase", 14, { goal: "bed", bedRef: this }); }
     }
-    update(dt) { const w = this.world; if (this.held) this.x += (clamp(w.pointer.x, 18 * w.toyScale, w.W - 18 * w.toyScale) - this.x) * Math.min(1, dt * 14); }
+    update(dt) { lift(this, dt, 18, 13); }
     paint(spr, front) {
       const R = spr.R; R.clear();
       R.ellipse(18, 7.5, 17, 5.2, 1);                                            // cushion rim
@@ -2365,11 +2372,11 @@
     renderBack(ctx) {
       const w = this.world, s = w.toyScale;
       ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(this.x, w.floor + s, 18 * s, 2 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(this.paint(this.back, false), Math.round(this.x - 18 * s), Math.round(w.floor - 13 * s), 36 * s, 13 * s); ctx.restore();
+      ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(this.paint(this.back, false), Math.round(this.x - 18 * s), Math.round(this.y - 13 * s), 36 * s, 13 * s); ctx.restore();
     }
     renderFront(ctx) {
       const w = this.world, s = w.toyScale;
-      ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(this.paint(this.front, true), Math.round(this.x - 18 * s), Math.round(w.floor - 13 * s), 36 * s, 13 * s); ctx.restore();
+      ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(this.paint(this.front, true), Math.round(this.x - 18 * s), Math.round(this.y - 13 * s), 36 * s, 13 * s); ctx.restore();
     }
   }
 
@@ -2380,14 +2387,15 @@
       this.sp = new Sprite(17, 46);
       this.pal = { 1: { c: [214, 190, 140], lit: true }, 2: { c: [178, 150, 100] }, 3: { c: [120, 96, 146], lit: true }, 4: { c: [238, 124, 146], lit: true }, 5: { c: [96, 74, 54] } };
     }
-    hit(px, py) { const s = this.world.toyScale; return Math.abs(px - this.x) < 8 * s && py > this.world.floor - 46 * s && py < this.world.floor + 2; }
-    grab() { this.held = true; }
-    release() { this.held = false; }
+    hit(px, py) { const s = this.world.toyScale; return Math.abs(px - this.x) < 8 * s && py > this.y - 46 * s && py < this.y + 2; }
+    get y() { return this.ly ?? this.world.floor; } set y(v) { this.ly = v; }
+    grab() { this.held = true; const u = this.user; if (u && this.world.cats.includes(u)) { this.user = null; u.set("fall", 5); } }
+    release(v) { this.held = false; this.vy = clamp(((v && v.y) || 0) * 0.2, -800, 800); }
     click() {
       const c = this.world.cats.find((c) => ["sit", "walk", "groom"].includes(c.state));
       if (c && !this.user) { this.user = c; c.set("chase", 12, { goal: "post" }); }
     }
-    update(dt) { const w = this.world; this.t += dt; if (this.held) this.x += (clamp(w.pointer.x, 8 * w.toyScale, w.W - 8 * w.toyScale) - this.x) * Math.min(1, dt * 14); }
+    update(dt) { const w = this.world; this.t += dt; lift(this, dt, 8, 46); }
     render(ctx) {
       const w = this.world, s = w.toyScale, R = this.sp.R; R.clear();
       const busy = this.user && this.user.state === "scratch", sway = Math.sin(this.t * (busy ? 9 : 2.5)) * (busy ? 1.6 : 0.6);
@@ -2398,7 +2406,7 @@
       R.limb(14, 6, 14 + sway, 11, 0.6, 5); R.circle(14 + sway, 12.5, 1.7, 4);   // string + pom-pom
       const img = this.sp.paint(this.pal, [70, 52, 40]);
       ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(this.x, w.floor + s, 10 * s, 1.8 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, Math.round(this.x - 8.5 * s), Math.round(w.floor - 46 * s), 17 * s, 46 * s); ctx.restore();
+      ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, Math.round(this.x - 8.5 * s), Math.round(this.y - 46 * s), 17 * s, 46 * s); ctx.restore();
     }
   }
 
@@ -2866,17 +2874,39 @@
     get cond() { return this.item.cond; }
     get usable() { return this.item.cond > 0; }
     use() { if (!this.f.durable) this.item.cond = Math.max(0, this.item.cond - 1.5 * wearK()); }
-    grab() { this.held = true; } release() { this.held = false; }
+    // pick it up and carry it anywhere (not just along the floor); whoever was napping in it or perched on it hops off first.
+    // Let go and it drops back to the floor; small round toys keep the throw, bounce and roll
+    grab() {
+      this.held = true; this.vx = this.vy = 0;
+      const o = this.occupant; if (o && this.world.cats.includes(o)) { this.occupant = null; if (o.cushion === this) o.cushion = null; o.set("fall", 5); }
+      if (this.platforms) this.world.cats.forEach((c) => { if (c.perch && this.platforms.includes(c.perch)) c.set("fall", 5); });
+    }
+    release(v = { x: 0, y: 0 }) {
+      this.held = false; const rolls = this.f.act === "roll" || this.f.w * this.f.h <= 160;
+      this.vx = rolls ? clamp(v.x * 0.6, -1400, 1400) : 0; this.vy = clamp(v.y * (rolls ? 0.6 : 0.2), -1400, 1400); this.rolls = rolls;
+    }
     click() {
       if (this.kind === "litter" && this.item.dirty) { if (this.world.onCleanLitter) this.world.onCleanLitter(this); return; }
       const o = this.occupant; if (o && this.world.cats.includes(o)) { o.set("stretch", 1.4); return; }      // knock knock: whoever's napping wakes up
       this.world.burst(this.x, this.y - this.f.h * this.world.toyScale, "note", "#b08d57", 1);
     }
     update(dt) {
-      const w = this.world, s = w.toyScale; this.t += dt; this.dt = dt; this.y = w.floor;
+      const w = this.world, s = w.toyScale; this.t += dt; this.dt = dt;
+      const hw = this.f.w * s / 2;
+      if (this.held) {
+        const nx = clamp(w.pointer.x, hw, w.W - hw), ny = clamp(w.pointer.y + this.f.h * s / 2, this.f.h * s + 4, w.floor), k = Math.min(1, dt * 14);
+        this.x += (nx - this.x) * k; this.y += (ny - this.y) * k;
+      } else if (this.y < w.floor || this.vx) {
+        this.vy = (this.vy || 0) + G * dt; this.x += (this.vx || 0) * dt; this.y += this.vy * dt;
+        if (this.x < hw) { this.x = hw; this.vx = Math.abs(this.vx || 0) * 0.6; } if (this.x > w.W - hw) { this.x = w.W - hw; this.vx = -Math.abs(this.vx || 0) * 0.6; }
+        if (this.y >= w.floor) {
+          this.y = w.floor;
+          if (this.rolls && this.vy > 220) { this.vy = -this.vy * 0.45; w.burst(this.x, w.floor, "dust", "rgba(140,120,100,.6)", 1); }
+          else { if (this.vy > 60) w.burst(this.x, w.floor, "dust", "rgba(140,120,100,.6)", 2); this.vy = 0; this.vx = this.rolls ? (this.vx || 0) * Math.max(0, 1 - dt * 2.2) : 0; if (Math.abs(this.vx) < 12) this.vx = 0; }
+        }
+      } else this.y = w.floor;
       if (!this.f.durable) this.item.cond = Math.max(0, this.item.cond - dt * 2 / 86400 * wearK());   // two points a day
       if (!this.usable && this.occupant) { const o = this.occupant; this.occupant = null; if (o.cushion === this) { o.cushion = null; o.set("stretch", 1.4); } }
-      if (this.held) this.x += (clamp(w.pointer.x, this.f.w * s / 2, w.W - this.f.w * s / 2) - this.x) * Math.min(1, dt * 14);
       if (this.occupant && (!w.cats.includes(this.occupant) || this.occupant.cushion !== this)) this.occupant = null;
       if (this.f.hide && this.occupant && Math.random() < dt * 0.5) w.burst(this.x + 3 * s, this.y - 16 * s, "z", "#8a6b55", 1, { rise: true });
       // the little shows: bubbles, music notes, twinkles
@@ -2890,7 +2920,7 @@
       const w = this.world, s = w.toyScale, f = this.f;
       if (this.dirty) { if (f.draw) this.img = f.draw(); else if (f.emoji) this.img = emojiFurniture(f); else { paintFurniture(this.kind, this.sp.R); this.img = this.sp.paint(FURN_PAL[this.kind], FURN_OUTLINE[this.kind]); } this.dirty = false; }
       const x0 = Math.round(this.x - f.w * s / 2), y0 = Math.round(this.y - f.h * s + (this.kind === "rug" ? 2 * s : 0));
-      if (this.kind !== "rug") { ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(this.x, w.floor + s, f.w * s * 0.45, 1.8 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+      if (this.kind !== "rug") { ctx.save(); ctx.globalAlpha = 0.18 * Math.max(0.25, 1 - (w.floor - this.y) / 300); ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(this.x, w.floor + s, f.w * s * 0.45, 1.8 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
       ctx.save(); ctx.imageSmoothingEnabled = false;
       const c = this.cond; if (c < 40) ctx.filter = c <= 0 ? "grayscale(.9) brightness(.8)" : `saturate(${0.5 + c / 80}) brightness(${0.85 + c / 270})`;   // faded, then broken
       ctx.drawImage(this.img, x0, y0, f.w * s, f.h * s); ctx.filter = "none";
