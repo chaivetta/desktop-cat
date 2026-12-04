@@ -40,24 +40,33 @@ def svg_for(seg):
         p = os.path.join(SVG, name + ".svg")
         if os.path.exists(p): return p
 
-def sprite(path):
+OUTLINE = (91, 58, 41)                                  # the game's dark brown line colour (#5b3a29)
+
+def sprite(path, colours=10):
+    """Crisp pixel art: render big, cut the picture into a few flat colours, then let each 16x16 cell
+    take the colour most of it has (no blurry in-between pixels), and draw the game's brown outline."""
     png = subprocess.run(["rsvg-convert", "-w", str(S * OVER), "-h", str(S * OVER), path], capture_output=True, check=True).stdout
-    im = np.asarray(Image.open(io.BytesIO(png)).convert("RGBA")).astype(float)
-    a = im[..., 3:4] / 255; pre = im[..., :3] * a
-    pre = pre.reshape(S, OVER, S, OVER, 3).mean((1, 3)); a = a.reshape(S, OVER, S, OVER, 1).mean((1, 3))
-    rgb = np.where(a > 0, pre / np.maximum(a, 1e-6), 0)
-    rgb = np.round(rgb / 12) * 12                      # fewer, flatter colours
-    on = a[..., 0] > 0.45
-    out = np.zeros((S, S, 4), np.uint8); out[..., :3] = np.clip(rgb, 0, 255); out[..., 3] = on * 255
-    # outline: each empty pixel next to the shape takes a dark shade of its neighbour
-    pad = np.pad(out, ((1, 1), (1, 1), (0, 0)))
+    big = Image.open(io.BytesIO(png)).convert("RGBA")
+    a = np.asarray(big)[..., 3] > 127
+    rgb = Image.new("RGB", big.size, (0, 0, 0)); rgb.paste(big.convert("RGB"), mask=Image.fromarray((a * 255).astype(np.uint8)))
+    # a touch brighter and more saturated, like the rest of the game
+    from PIL import ImageEnhance
+    rgb = ImageEnhance.Color(rgb).enhance(1.15)
+    pal = rgb.quantize(colors=colours + 1, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    idx = np.asarray(pal); cols = np.array(pal.getpalette()[: (colours + 1) * 3]).reshape(-1, 3)
+    out = np.zeros((S, S, 4), np.uint8); on = np.zeros((S, S), bool)
     for y in range(S):
         for x in range(S):
-            if on[y, x]: continue
-            nb = [pad[y + 1 + dy, x + 1 + dx] for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)) if pad[y + 1 + dy, x + 1 + dx, 3]]
-            if nb:
-                c = np.mean([n[:3] for n in nb], 0) * 0.42
-                out[y, x] = [*np.clip(c, 0, 255).astype(np.uint8), 255]
+            m = a[y * OVER:(y + 1) * OVER, x * OVER:(x + 1) * OVER]
+            if m.mean() < 0.5: continue
+            cell = idx[y * OVER:(y + 1) * OVER, x * OVER:(x + 1) * OVER][m]
+            k = np.bincount(cell).argmax()
+            out[y, x] = [*cols[k], 255]; on[y, x] = True
+    pad = np.pad(on, 1)
+    for y in range(S):
+        for x in range(S):
+            if not on[y, x] and (pad[y, x + 1] or pad[y + 2, x + 1] or pad[y + 1, x] or pad[y + 1, x + 2]):
+                out[y, x] = [*OUTLINE, 255]
     return out
 
 def main():
