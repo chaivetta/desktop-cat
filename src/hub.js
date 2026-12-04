@@ -47,8 +47,16 @@
       if (nav.hidden) return;
       const el = [...document.querySelectorAll(".mk:not([hidden]):not(.mk-pop), .st:not([hidden])")].find((x) => !x.classList.contains("hub"));
       if (!el) return;
+      if (el.dataset.hubMax) { el.style.maxHeight = ""; el.style.marginTop = ""; delete el.dataset.hubMax; }   // measure it as the panel itself placed it
       let r = el.getBoundingClientRect(); const z = parseFloat(getComputedStyle(document.querySelector(".cc") || document.body).getPropertyValue("--z")) || 1;
-      if (r.top < NAV_H * z + 4) { el.style.top = `${NAV_H * z + 8}px`; el.style.bottom = "auto"; el.style.maxHeight = `${innerHeight - NAV_H * z - 16}px`; r = el.getBoundingClientRect(); }      // no room on top: move the panel down a little
+      // no room on top for the strip: a panel pinned to the bottom gets a little shorter, one pinned to the top
+      // is nudged down with a margin. Its own top/bottom are left alone, so the two never fight (no jumping).
+      if (r.top < NAV_H * z + 4) {
+        el.dataset.hubMax = "1";
+        if (el.style.bottom && el.style.bottom !== "auto") el.style.maxHeight = `${Math.max(200, r.bottom - NAV_H * z - 8)}px`;
+        else { const dy = NAV_H * z + 8 - r.top; el.style.marginTop = `${dy}px`; el.style.maxHeight = `${Math.max(200, innerHeight - (r.top + dy) - 8)}px`; }
+        r = el.getBoundingClientRect();
+      }
       nav.style.transformOrigin = "0 0"; nav.style.transform = `scale(${z})`; nav.style.width = `${r.width / z}px`;
       nav.style.left = `${r.left}px`; nav.style.top = `${r.top - NAV_H * z}px`;
     }
