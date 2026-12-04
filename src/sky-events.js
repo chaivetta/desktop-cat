@@ -57,7 +57,7 @@
     // ---- every frame
     function update(dt) {
       checkT -= dt; if (checkT <= 0) { checkT = 60; check(); }
-      if (Date.now() < fx.meteorUntil && Math.random() < dt * 2.2) { const d = Math.random() < 0.5 ? -1 : 1; world.stars = world.stars || []; world.stars.push({ x: rnd(world.W * 0.1, world.W * 0.9), y: rnd(10, 120), vx: d * rnd(380, 560), vy: rnd(120, 200), life: 1.1, trail: [] }); }
+      if (Date.now() < fx.meteorUntil && Math.random() < dt * 2.2) world.shootStar();
       const u = fx.ufo;
       if (u) {
         u.t += dt; const c = u.target && world.cats.includes(u.target) ? u.target : null;

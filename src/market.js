@@ -220,8 +220,8 @@
       root.querySelectorAll("canvas[data-f]").forEach((c) => DC.furnitureThumb(c.dataset.f, c.getContext("2d")));
       const wc = root.querySelector(".mk-wheel canvas"); if (wc) drawWheel(wc, s);
       if (tab === "cats") drawCats();
-      // a price you can't pay yet says how much is missing (on hover and under the button)
-      root.querySelectorAll(".mk-buy:disabled").forEach((bt) => { const m = /🪙\s*(\d+)/.exec(bt.textContent); if (!m) return; const need = +m[1] - L.wallet.coins; if (need > 0) { bt.title = L.lang === "tr" ? `${need}🪙 daha lazım` : CatI18n.tx`${need}🪙 more needed`; bt.dataset.need = `-${need}🪙`; } });
+      // a price you can't pay yet says how much is missing when you hover it (the faded button already says "not yet")
+      root.querySelectorAll(".mk-buy:disabled").forEach((bt) => { const m = /🪙\s*(\d+)/.exec(bt.textContent); if (!m) return; const need = +m[1] - L.wallet.coins; if (need > 0) { bt.title = L.lang === "tr" ? `${need}🪙 daha lazım` : CatI18n.tx`${need}🪙 more needed`; } });
     }
     // 🐱 the cats, like a little photo profile each: a round picture, a bio, and a grid of "posts"
     // nine different poses for the profile grid, each with its own little extra (a hat, a toy) so no two look alike

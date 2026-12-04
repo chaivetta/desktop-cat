@@ -1945,7 +1945,13 @@
       let top = 0; find: for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) if (R.m[y * SW + x]) { top = y; break find; }
       const named = this.profile.showName && w.showNames !== false, fs = Math.round(clamp(8 + w.scale * 2.4, 11, 20));
       const r = Math.round(clamp(9 + w.scale * 2.6, 13, 24)), bob = Math.sin(performance.now() / 500) * 2;
-      const cx = clamp(this.x + (this.facing > 0 ? 1 : -1) * (SW * s * 0.22 + r), r + 4, w.W - r - 4), cy = this.y - GROUND * s + dy + top * s - (named ? fs * 1.5 + 14 : 6) - r + bob;
+      let cx = clamp(this.x + (this.facing > 0 ? 1 : -1) * (SW * s * 0.22 + r), r + 4, w.W - r - 4), cy = this.y - GROUND * s + dy + top * s - (named ? fs * 1.5 + 14 : 6) - r + bob;
+      // with a name tag showing, float above the tag's end instead of on top of it
+      const tb = this.tagBox;
+      if (named && tb && performance.now() - tb.t < 200) {
+        cx = clamp(this.facing > 0 ? tb.x0 + tb.bw - r * 0.4 : tb.x0 + r * 0.4, r + 4, w.W - r - 4);
+        cy = tb.y0 - r - 10 + bob;
+      }
       ctx.save(); ctx.fillStyle = "rgba(255,255,255,.96)"; ctx.strokeStyle = "#5b3a29"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.stroke();
       this.wishBox = { cx, cy, r, t: performance.now() };                 // so the bubble can be clicked
@@ -1973,6 +1979,7 @@
       const x0 = Math.round(clamp(this.x - bw / 2, 2, w.W - bw - 2)), y0 = Math.round(this.tagY - h - 6), cx = Math.round(clamp(this.x, x0 + 8, x0 + bw - 8));
       ctx.fillStyle = "rgba(255,247,236,.95)"; ctx.strokeStyle = "#5b3a29"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(x0 + 0.5, y0 + 0.5, bw, h, h / 2); ctx.fill(); ctx.stroke();
+      this.tagBox = { x0, y0, bw, h, t: performance.now() };            // the wish bubble sits clear of it
       ctx.beginPath(); ctx.moveTo(cx - 5, y0 + h - 1); ctx.lineTo(cx, y0 + h + 5); ctx.lineTo(cx + 5, y0 + h - 1); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.moveTo(cx - 5, y0 + h + 0.5); ctx.lineTo(cx, y0 + h + 5.5); ctx.lineTo(cx + 5, y0 + h + 0.5); ctx.stroke();
       if (love) {
@@ -3046,6 +3053,13 @@
       requestAnimationFrame((t) => this.frame(t));
     }
     stray() { return this.cats.find((c) => c.stray); }
+    // a shooting star that crosses the whole screen, from one edge to the other, dipping a little as it goes
+    shootStar() {
+      const d = Math.random() < 0.5 ? -1 : 1, speed = rnd(700, 950), dur = (this.W + 160) / speed;
+      const y = rnd(8, Math.max(20, this.H * 0.14)), drop = this.H * rnd(0.1, 0.22);
+      this.stars = this.stars || [];
+      this.stars.push({ x: d > 0 ? -80 : this.W + 80, y, vx: d * speed, vy: drop / dur, life: dur, trail: [] });
+    }
     // a lonely cat packs up: it walks slowly to the nearest edge and is gone (unless you win it back on the way)
     catLeaves(c) {
       if (c.leaving) return;
@@ -3693,7 +3707,7 @@
       // shooting stars: only at night and when the sky isn't overcast
       if (night && !["cloud", "rain", "storm", "drizzle", "fog", "snow"].includes(kind)) {
         this.starT -= dt;
-        if (this.starT <= 0) { this.starT = rnd(45, 160); const d = Math.random() < 0.5 ? -1 : 1; this.stars = this.stars || []; this.stars.push({ x: rnd(this.W * 0.15, this.W * 0.85), y: rnd(10, 90), vx: d * rnd(380, 520), vy: rnd(120, 190), life: 1.1, trail: [] }); }
+        if (this.starT <= 0) { this.starT = rnd(45, 160); const d = Math.random() < 0.5 ? -1 : 1; this.shootStar(); }
       }
       if (this.stars && this.stars.length) {
         ctx.save();

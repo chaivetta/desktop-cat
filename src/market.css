@@ -348,7 +348,6 @@
 .cer-me { margin: 10px 0 8px; }
 .cer button { border: 0; border-radius: 14px; padding: 9px 22px; background: #ffd34d; color: #5b3a29; font: 700 14px "Nunito", sans-serif; cursor: pointer; box-shadow: 0 0 0 3px #5b3a29, 0 4px 0 3px #5b3a29; }
 .mk-buy { position: relative; }
-.mk-buy[data-need]::after { content: attr(data-need); position: absolute; left: 50%; top: 100%; transform: translate(-50%, 5px); font: 800 10px "Nunito", sans-serif; color: #d9485f; white-space: nowrap; opacity: 1; }
 .hub-swap .mk, .hub-swap .st, .hub-swap .hub { animation: none !important; transition: none !important; }
 
 /* 🐾 the Paw Path */
