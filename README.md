@@ -22,7 +22,7 @@ Twenty-four coats: seventeen house cats and seven 👑 big cats (cheetah, puma, 
 - **Groom** (paw, ears, flank, leg in the air), **knead**, **nap**, **stretch** and **yawn**
 - **Zoomies** across the screen, sometimes as a race; **play-fights** that end in a chase
 - **Eat** from the bowl, **sit in boxes** and peek out, **play** with every toy
-- **Meow** and **purr** (synthesised, or your own recordings)
+- **Meow** and **purr**: real cat recordings (kittens a little higher, old cats a little lower), or your own
 - **Day and night:** after 22:00 the moon comes out and the cats get sleepy
 
 ![Stretch, yawn, stand and swat, eat, boop, zoomies, hunting crouch](docs/moves.png)
@@ -332,6 +332,8 @@ Your save is kept in the browser storage and also in a `save.json` file in the a
 No sprite sheets. Every frame, each cat is rasterised from simple shapes into a 48×42 material buffer, then lit (top edges catch the light, undersides and far legs fall into shadow) and outlined. Scaled up with nearest-neighbour, that gives the chunky "pixel 3D" look and lets every coat pattern work in every pose. Toys, furniture, birds and clouds are drawn the same way.
 
 Every emoji in the game is a 16×16 pixel sprite, so it looks the same on Windows, macOS and Linux and fits the cats. They are shrunk from [Twemoji](https://github.com/jdecked/twemoji) (© Twitter and contributors, CC-BY 4.0) by `tools/pixel-emoji.py`.
+
+The meows and the purr are real recordings by Kerzoven ([Cat Purr & Meow](https://opengameart.org/content/cat-purr-meow), CC0 public domain), cleaned up and packed into `src/cat-sounds.js`.
 
 The world map is made from [Natural Earth](https://www.naturalearthdata.com) land data (public domain).
 

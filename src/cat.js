@@ -3035,6 +3035,7 @@
       this.scale = opts.scale || 3; this.toyScale = opts.toyScale || this.scale; this.cats = []; this.yarn = null; this.mouse = null; this.boxes = []; this.bowl = null; this.laser = false; this.parts = [];
       this.wand = null; this.butterfly = null; this.catnip = null; this.catnipId = 0; this.bed = null; this.post = null;
       this.shelves = []; this.cakes = []; this.purrOn = opts.purrOn ?? true; this.meowOn = opts.meowOn ?? true; this.nightMode = opts.nightMode || "auto"; this.seasonsOn = opts.seasonsOn ?? true;
+      setTimeout(() => { try { this.builtIn(); } catch {} }, 400);   // decode the real cat sounds early
       this.dreams = []; this.birds = []; this.birdT = rnd(60, 240); this.critters = []; this.critterT = rnd(120, 400); this.shouts = []; this.sky = []; this.cloudT = rnd(25, 70); this.starT = rnd(20, 60); this.cloudImgs = new Map(); this.birdsOn = opts.birdsOn ?? true; this.furniture = [];
       this.strayOn = opts.strayOn ?? true; this.strayT = rnd(600, 1500); this.game = null;
       this.pointer = { x: -1e4, y: -1e4, seen: false }; this.drag = null; this.onHover = opts.onHover || (() => {});
@@ -3371,6 +3372,28 @@
       if (L && p) { const st = L.stage(p).id; return st === "kitten" ? "kitten" : st === "elder" ? "elder" : "adult"; }
       return cat && cat.size < 0.6 ? "kitten" : "adult";
     }
+    // the built-in real cat sounds (src/cat-sounds.js), decoded once
+    builtIn() {
+      if (this._bi) return this._bi;
+      this._bi = { meow: [], purr: [] };
+      const S = window.CatSounds; if (!S) return this._bi;
+      this.audio = this.audio || new (window.AudioContext || window.webkitAudioContext)();
+      for (const k of ["meow", "purr"]) for (const b64 of S[k] || []) {
+        try {
+          const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+          this.audio.decodeAudioData(u.buffer).then((buf) => this._bi[k].push(buf)).catch(() => {});
+        } catch {}
+      }
+      return this._bi;
+    }
+    playBuiltIn(kind, rate, gain) {
+      const list = this.builtIn()[kind]; if (!list.length) return false;
+      const ac = this.audio; if (ac.state === "suspended") ac.resume();
+      const src = ac.createBufferSource(), g = ac.createGain();
+      src.buffer = list[Math.floor(Math.random() * list.length)]; src.playbackRate.value = rate;
+      g.gain.value = gain * (this.volume ?? 1); src.connect(g); g.connect(ac.destination); src.start();
+      return true;
+    }
     playVoice(cat) {
       const V = this.voices || {}, g = this.voiceGroup(cat);
       // missing a set? borrow a neighbour's and shift the pitch: kittens higher, old cats a little lower
@@ -3385,6 +3408,11 @@
     meow(cat) {
       if (!this.meowOn) return;
       try { if (this.playVoice(cat)) return; } catch {}
+      // a real meow: kittens higher, wise old cats lower, every one a little different
+      try {
+        const g = this.voiceGroup(cat), rate = ({ kitten: 1.32, adult: 1, elder: 0.86 })[g] * rnd(0.94, 1.07);
+        if (this.playBuiltIn("meow", rate, g === "kitten" ? 0.32 : 0.4)) { if (cat) this.burst(cat.x + cat.facing * 12 * cat.s, cat.y - 30 * cat.s, "note", "#b08d57", 1); return; }
+      } catch {}
       try {
         this.audio = this.audio || new (window.AudioContext || window.webkitAudioContext)();
         const ac = this.audio, t0 = ac.currentTime + 0.02, kit = cat && cat.size < 0.8;
@@ -3425,6 +3453,7 @@
       // your own purr recordings, if there are any
       const V = (this.voices || {}).purr;
       if (V && V.length) { try { const ac = this.audio, src = ac.createBufferSource(), g = ac.createGain(); src.buffer = V[Math.floor(Math.random() * V.length)]; src.playbackRate.value = rnd(0.96, 1.04); g.gain.value = 0.6; src.connect(g); g.connect(ac.destination); src.start(); return; } catch {} }
+      try { if (this.playBuiltIn("purr", rnd(0.95, 1.05), 0.55)) return; } catch {}
       try {
         this.audio = this.audio || new (window.AudioContext || window.webkitAudioContext)();
         const ac = this.audio, t0 = ac.currentTime, len = 1.4;
