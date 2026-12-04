@@ -1485,7 +1485,7 @@
         case "inbox": {
           const b = this.box;
           if (!b || !w.boxes.includes(b)) { this.box = null; this.set("sit", 2); break; }
-          this.x = b.x; this.y = b.held ? b.y : floor;
+          this.x = b.x; this.y = b.y;
           this.peekT -= dt;
           if (this.peekT <= 0) { this.peekTo = pick({ 0: 4, 0.55: 2, 1: 1.5 }) * 1; this.peekT = rnd(1.2, 3.5); }
           this.peek += (this.peekTo - this.peek) * Math.min(1, dt * 7);
@@ -1645,8 +1645,10 @@
       }
       if (this.cuddler && (this.cuddler.cuddleLead !== this && !(this.cuddler.state === "chase" && this.cuddler.goal === "cuddle"))) this.cuddler = null;
       if (this.cuddleLead) { /* placed above */ }
-      else if (this.bed) { this.x = this.bed.x; this.y = floor - 4 * w.toyScale; }
-      else if (this.cushion) { this.x = this.cushion.x; this.y = floor - (this.cushion.f.nap || 0) * w.toyScale; }
+      else if (this.bed) { this.x = this.bed.x; this.y = this.bed.y - 4 * w.toyScale; }
+      else if (this.cushion) { this.x = this.cushion.x; this.y = this.cushion.y - (this.cushion.f.nap || 0) * w.toyScale; }
+      // woke up while still being carried around in a box or bed: hop out and drop to the floor rather than teleport down
+      else if (!this.perch && this.y < floor - 8 * w.toyScale && !["held", "fall", "leap", "inbox", "pronk", "spar"].includes(this.state)) { this.set("fall", 5); this.vy = 0; this.vx = 0; }
       else if (this.perch && !["held", "fall", "leap"].includes(this.state)) { this.x = this.perch.x + this.perchDx; this.y = this.perch.top; }
       else if (!["held", "fall", "leap", "inbox", "pronk"].includes(this.state) && !(this.state === "spar" && this.vy)) this.y = floor;
       this.watchPointer(dt);
@@ -2353,7 +2355,7 @@
     }
     hit(px, py) { const s = this.world.toyScale; return Math.abs(px - this.x) < 17 * s && py > this.y - 12 * s && py < this.y + 2; }
     get y() { return this.ly ?? this.world.floor; } set y(v) { this.ly = v; }
-    grab() { this.held = true; const o = this.occupant; if (o && this.world.cats.includes(o)) { this.occupant = null; if (o.bed === this) o.bed = null; o.set("fall", 5); } }
+    grab() { this.held = true; const o = this.occupant; if (o && this.world.cats.includes(o)) this.world.burst(this.x, this.y - 14 * this.world.toyScale, "heart", "#f28aa5", 1, { rise: true }); }   // the sleeper comes along for the ride
     release(v) { this.held = false; this.vy = clamp(((v && v.y) || 0) * 0.2, -800, 800); }
     click() {
       if (this.occupant) { this.occupant.pet(); return; }
@@ -2878,7 +2880,10 @@
     // Let go and it drops back to the floor; small round toys keep the throw, bounce and roll
     grab() {
       this.held = true; this.vx = this.vy = 0;
-      const o = this.occupant; if (o && this.world.cats.includes(o)) { this.occupant = null; if (o.cushion === this) o.cushion = null; o.set("fall", 5); }
+      const o = this.occupant; if (o && this.world.cats.includes(o)) {
+        if ((this.f.nap != null || this.f.hide) && o.cushion === this) this.world.burst(this.x, this.y - this.f.h * this.world.toyScale, "heart", "#f28aa5", 1, { rise: true });   // a ride in the box!
+        else { this.occupant = null; if (o.cushion === this) o.cushion = null; o.set("fall", 5); }
+      }
       if (this.platforms) this.world.cats.forEach((c) => { if (c.perch && this.platforms.includes(c.perch)) c.set("fall", 5); });
     }
     release(v = { x: 0, y: 0 }) {
@@ -3524,6 +3529,13 @@
       if (this.mouse && this.mouse.hit(x, y)) return { toy: this.mouse };
       if (this.butterfly && this.butterfly.hit(x, y)) return { toy: this.butterfly };
       if (this.bowl && this.bowl.hit(x, y)) return { toy: this.bowl };              // before the cats crowding round it
+      // a cat napping in a box, bag, house or bed: grab the bottom of it and the whole thing comes up, cat and all (grab higher to lift just the cat)
+      for (const c of this.cats) {
+        const v = c.cushion && (c.cushion.f.nap != null || c.cushion.f.hide) ? c.cushion : c.bed || (c.state === "inbox" && c.box);
+        if (!v || !v.hit(x, y)) continue;
+        const h = (v.f ? v.f.h : v === c.bed ? 13 : 22) * this.toyScale;
+        if (y > v.y - h * 0.5) return { toy: v };
+      }
       for (let i = this.cats.length - 1; i >= 0; i--) if (this.cats[i].hit(x, y)) return { cat: this.cats[i] };
       for (let i = this.boxes.length - 1; i >= 0; i--) if (this.boxes[i].hit(x, y)) return { toy: this.boxes[i] };
       if (this.bowl && this.bowl.hit(x, y)) return { toy: this.bowl };
