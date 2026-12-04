@@ -446,7 +446,7 @@
   window.CatTutorial.now = window.CatTutorial.create({ world, save: () => save(), toast: (m) => toast(m) });
   // 🌍 the world map, the cities and their markets
   var worldP = window.CatWorld.now = window.CatWorld.create({ world, save: () => save(), toast: (m) => toast(m), placeItem: (it) => market.opts.placeItem(it), onOpen: () => { overUI = true; syncIgnore(); }, onClose: () => { overUI = false; syncIgnore(); } });
-  window.CatHub.now = window.CatHub.create({ panels: () => ({ market, inventory, world: worldP, pass, cards, games, park: extras, events: extras, progress, settings }), badge: () => ({ pass: pass.readyCount(), cards: cards.packs() }) });
+  window.CatHub.now = window.CatHub.create({ panels: () => ({ market, inventory, world: worldP, pass, cards, games, luck: market, park: extras, events: extras, progress, settings, help: market }), badge: () => ({ pass: pass.readyCount(), cards: cards.packs() }) });
   // 💞 friendships level up
   L.onFriendUp = (cat, arg, lv) => { const o = world.cats.find((c) => c.profile && c.profile.id === arg.oid); toast(`${L.FRIEND_E[lv]} ${cat.profile.name} & ${arg.o}: ${L.friendName(lv)}!`); if (o) world.burst((cat.x + o.x) / 2, world.floor - 60, "heart", "#e2557a", 6); };
   // the weather outside: rain, snow, storms, fog, clouds, worked out from your area's climate (no internet)

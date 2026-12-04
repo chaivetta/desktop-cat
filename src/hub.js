@@ -6,12 +6,13 @@
   // five groups on top, the pages of the open group underneath
   const GROUPS = [
     ["shop", "🛒", "Alışveriş", "Shopping", ["market", "inventory"]], ["world", "🌍", "Dünya", "World", ["world", "park"]],
-    ["rewards", "🏆", "Ödüller", "Rewards", ["pass", "cards", "progress"]], ["fun", "🎉", "Eğlence", "Fun", ["games", "events"]], ["settings", "⚙️", "Ayarlar", "Settings", ["settings"]],
+    ["rewards", "🏆", "Ödüller", "Rewards", ["pass", "cards", "progress"]], ["fun", "🎉", "Eğlence", "Fun", ["games", "luck", "events"]], ["settings", "⚙️", "Ayarlar", "Settings", ["settings", "help"]],
   ];
   const groupOf = (n) => GROUPS.find((g) => g[4].includes(n));
   const TABS = [
     ["market", "🛒", "Market", "Market"], ["inventory", "🎒", "Envanter", "Inventory"], ["world", "🌍", "Dünya", "World"], ["pass", "🐾", "Pati Yolu", "Paw Path"], ["cards", "🃏", "Kartlar", "Cards"], ["games", "🎮", "Oyunlar", "Games"],
     ["park", "🌳", "Park", "Park"], ["events", "🎪", "Etkinlik", "Events"], ["progress", "🏅", "Gelişim", "Progress"], ["settings", "⚙️", "Ayarlar", "Settings"],
+    ["luck", "🎁", "Şans", "Luck"], ["help", "💡", "Rehber", "Guide"],
   ];
   const X = () => (L.extra.hub = L.extra.hub || {});
   function create(o) {
@@ -19,7 +20,8 @@
     const ready = () => { if (!Object.keys(P).length) { const x = typeof PP === "function" ? PP() : PP; if (Object.values(x).every(Boolean)) P = x; } return Object.keys(P).length > 0; };
     const nav = document.createElement("div"); nav.className = "ui hub"; nav.hidden = true; document.body.appendChild(nav);
     let cur = null, last = "market", key = "", swapT = 0;
-    const isOpen = (n) => { const p = P[n]; if (!p) return false; if (n === "park") return p.isOpen && p.tab === "park"; if (n === "events") return p.isOpen && p.tab !== "park"; return p.isOpen; };
+    const SIDE = { luck: "luck", help: "earn" };               // pages that are really the market showing one tab
+    const isOpen = (n) => { const p = P[n]; if (!p) return false; if (SIDE[n]) return p.isOpen && p.tab === SIDE[n]; if (n === "market") return p.isOpen && !Object.values(SIDE).includes(p.tab); if (n === "park") return p.isOpen && p.tab === "park"; if (n === "events") return p.isOpen && p.tab !== "park"; return p.isOpen; };
     const all = () => [...new Set(Object.values(P))];
     function render() {
       const k = [L.lang, cur, o.badge ? JSON.stringify(o.badge()) : ""].join("|"); if (k === key) return; key = k;
@@ -37,10 +39,12 @@
       if (swap) document.body.classList.add("hub-swap"); else swapT = setTimeout(() => { if (!nav.hidden) document.body.classList.add("hub-swap"); }, 300);
       all().forEach((p) => p.isOpen && p.close());
       cur = n; last = n; const gr = groupOf(n); if (gr) (X().gl = X().gl || {})[gr[0]] = n;
-      if (n === "park") P.park.open("park"); else if (n === "events") P.events.open(P.events.tab && P.events.tab !== "park" ? P.events.tab : "contest"); else P[n].open();
-      key = ""; render(); nav.hidden = false; place();
+      if (SIDE[n]) P[n].open(SIDE[n]);
+      else if (n === "market") P.market.open(Object.values(SIDE).includes(P.market.tab) ? "cats" : undefined);
+      else if (n === "park") P.park.open("park"); else if (n === "events") P.events.open(P.events.tab && P.events.tab !== "park" ? P.events.tab : "contest"); else P[n].open();
+      key = ""; render(); nav.hidden = false; document.body.classList.add("hub-on"); place();
     }
-    function close() { if (!ready()) return; all().forEach((p) => p.isOpen && p.close()); cur = null; nav.hidden = true; document.body.classList.remove("hub-swap"); }
+    function close() { if (!ready()) return; all().forEach((p) => p.isOpen && p.close()); cur = null; nav.hidden = true; document.body.classList.remove("hub-swap", "hub-on"); }
     const toggle = (n) => (cur && (!n || cur === n) && !nav.hidden ? close() : open(n));
     // sit on top of the open panel, with the same width and zoom
     function place() {
@@ -65,9 +69,9 @@
     setInterval(() => {
       if (!ready()) return;
       const open = TABS.map(([n]) => n).find(isOpen);
-      if (!open) { if (!nav.hidden) { nav.hidden = true; cur = null; document.body.classList.remove("hub-swap"); } return; }
+      if (!open) { if (!nav.hidden) { nav.hidden = true; cur = null; document.body.classList.remove("hub-swap", "hub-on"); } return; }
       if (open !== cur) { cur = open; last = open; key = ""; }
-      nav.hidden = false; render(); place();
+      nav.hidden = false; document.body.classList.add("hub-on"); render(); place();
     }, 250);
     addEventListener("resize", place);
     return { open, close, toggle, get cur() { return cur; }, NAV_H, get shown() { return !nav.hidden; } };

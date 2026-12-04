@@ -1,5 +1,6 @@
 // ja: Pawsport in this language. Keys are the English texts (ƒ… = a text with numbers or names in it).
 CatI18n.pack("ja", {
+"Guide": "ガイド",
 "bird": "小鳥",
 "toy": "おもちゃ",
 "Menu": "メニュー",

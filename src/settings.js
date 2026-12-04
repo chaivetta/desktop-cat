@@ -60,9 +60,8 @@
         <div class="st-head"><b>⚙️ ${esc(s.title)}</b><span class="st-wallet"></span><button type="button" class="st-x" data-a="close">×</button></div>
         <div class="st-body">
           <section><h3>🐱 ${esc(s.cats)} <small class="st-count"></small></h3>
-            <div class="st-grid">${btn("adopt", "🐱 " + s.adopt, "gold")}${btn("market", "🛒 " + s.market, "pink")}${btn("cards", "📇 " + s.cards, "pink")}${btn("removeAll", "🧳 " + s.removeAll, "ghost")}</div>
+            <div class="st-grid">${btn("adopt", "🐱 " + s.adopt, "gold")}${btn("removeAll", "🧳 " + s.removeAll, "ghost")}</div>
           </section>
-          <section><h3>🎮 ${esc(s.play)} <small class="st-best"></small></h3><div class="st-grid">${btn("games", s.games, "gold")}</div></section>
           <section><h3>📏 ${esc(s.sizes)}</h3>${range("scale", s.catSize, DC.SCALE_MIN, DC.SCALE_MAX, 0.25)}${range("toyScale", s.toySize, DC.SCALE_MIN, DC.SCALE_MAX, 0.25)}${range("card", s.cardSize, 0.5, 1.1, 0.02)}</section>
           <section><h3>🔊 ${esc(s.sound)}</h3>${sw("purr", s.purr)}${sw("meow", s.meow)}</section>
           <section><h3>🌍 ${esc(s.world)}</h3>
@@ -87,7 +86,7 @@
       const n = world.cats.filter((c) => c.profile).length;
       q(".st-count").textContent = s.count(n, L.MAX_CATS || 8);
       q(".st-wallet").textContent = s.stars(L.wallet.stars);
-      q(".st-best").textContent = L.game && L.game.best ? s.best(L.game.best) : "";
+      { const b = q(".st-best"); if (b) b.textContent = L.game && L.game.best ? s.best(L.game.best) : ""; }
       if (o.weather) {
         const W = o.weather, now = W.now(), p = q(".st-wx");
         p.textContent = !W.isOn() ? s.wxOff : now ? `📍 ${now.place} · ${W.icon(now.kind)} ${s.wxKind[now.kind]} · ${Math.round(now.temp)}°C` : (wxMsg || s.wxNone);

@@ -1,5 +1,6 @@
 // ko: Pawsport in this language. Keys are the English texts (ƒ… = a text with numbers or names in it).
 CatI18n.pack("ko", {
+"Guide": "가이드",
 "bird": "새",
 "toy": "장난감",
 "Menu": "메뉴",

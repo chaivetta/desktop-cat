@@ -153,7 +153,8 @@
       const k = [L.lang, tab, furnCat, JSON.stringify(famSel), sel, L.prog ? L.prog.lvl : 1, JSON.stringify(L.toyCond), coatSel, (L.wallet.coats || []).join(), o.catCount ? o.catCount() : 0, o.toyOn ? Object.keys(L.TOY_PRICES).map(o.toyOn).join() : "", o.bowl ? o.bowl().out() : "", L.toys.join(), note, result, L.luck.chestDay, spinning, L.wallet.coins, L.wallet.stars, JSON.stringify(L.pantry), H.items.map((i) => `${i.id}${Math.round(i.cond)}${i.x != null}`).join()].join("|");
       if (k === key) return; key = k;
       // the inventory has its own panel (🎒 on the card); the market keeps the shop tabs
-      const tabs = o.only ? [] : [["cats", "🐱", s.catsT], ["food", "🍗", s.food], ["toys", "🧸", s.toysT], ["furniture", "🛋️", s.furniture], ["luck", "🎁", s.luck], ["earn", "🪙", s.earn]];
+      // the shop's own four tabs; "luck" and the earning guide open as pages of their own from the menu (no tab row there)
+      const tabs = o.only || tab === "luck" || tab === "earn" ? [] : [["cats", "🐱", s.catsT], ["food", "🍗", s.food], ["toys", "🧸", s.toysT], ["furniture", "🛋️", s.furniture]];
       let body = "";
       if (tab === "food") {
         const foodCard = ([f, d]) => card(`<div class="mk-emo">${d.e}</div>`, s.foods[f][0], s.foods[f][1], s.inStock(L.pantry[f] || 0), `<button type="button" class="mk-buy" data-food="${f}"${L.wallet.coins < d.price ? " disabled" : ""}>${s.buy(d.price)}</button>`, d.n > 1 ? `×${d.n}` : d.buff ? L.BUFFS[d.buff[0]] : "");
@@ -393,7 +394,7 @@
     addEventListener("resize", place);
     place();
     setInterval(() => { place(); if (!root.hidden) render(); }, 1000);
-    return { opts: o, open, close, render: () => { key = ""; if (!root.hidden) render(); }, get isOpen() { return !root.hidden; }, t };
+    return { opts: o, open, close, render: () => { key = ""; if (!root.hidden) render(); }, get isOpen() { return !root.hidden; }, get tab() { return tab; }, t };
   }
   window.CatMarket = { create };
 })();

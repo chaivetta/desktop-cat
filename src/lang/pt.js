@@ -1,5 +1,6 @@
 // pt: Pawsport in this language. Keys are the English texts (ƒ… = a text with numbers or names in it).
 CatI18n.pack("pt", {
+"Guide": "Guia",
 "bird": "passarinho",
 "toy": "brinquedo",
 "Menu": "Menu",
