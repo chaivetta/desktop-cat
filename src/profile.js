@@ -520,9 +520,13 @@
       const a = { ...entry.a };
       if (a.task && TASKS[a.task]) a.txt = L.taskText(a.task);
       if (a.toyKey && TOYS[a.toyKey]) a.toy = TOYS[a.toyKey][L.lang];
+      else if (a.toyKey) {                                    // furniture, a tunnel, a bird…: its own name, or just "toy"
+        const fn = (STR[L.lang].furn || {})[a.toyKey], bird = { tr: "Kuş", en: "bird" };
+        a.toy = fn ? fn[0] : a.toyKey === "bird" ? (L.lang === "tr" ? bird.tr : CatI18n.t(bird.en)) : (L.lang === "tr" ? "Oyuncak" : CatI18n.t("toy"));
+      }
       if (a.stageKey) { const st = STAGES.find((s) => s.id === a.stageKey); if (st) a.stage = st[L.lang]; }
       if (a.item) a.itemName = L.itemName(a.kind, a.item);
-      return f(a);
+      try { return f(a) || ""; } catch { return ""; }        // an old or odd entry must never break the card
     },
     icon(entry) { return entry.k === "play" && TOYS[entry.a?.toyKey] ? TOYS[entry.a.toyKey].e : LOG_ICON[entry.k] || "🐾"; },
     // "Cherry top hat" / "Kiraz silindir şapka"

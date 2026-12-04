@@ -122,6 +122,10 @@
 
     // ------------------------------------------------ drawing
     function drawPortrait(now) {
+      raf = requestAnimationFrame(drawPortrait);                       // booked first, so an error can't stop the portrait
+      try { drawPortraitOnce(now); } catch (e) { if (!drawPortrait.err) { drawPortrait.err = true; console.error("card:", e && e.stack || e); } }
+    }
+    function drawPortraitOnce(now) {
       const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; pt += dt;
       blinkT -= dt; if (blinkT <= 0) { blink = !blink; blinkT = blink ? 0.14 : 2 + Math.random() * 3; }
       if (cat) {
@@ -130,7 +134,6 @@
         DC.portrait(pg, cat.coat, { genes: cat.profile && cat.profile.genes, pose, t: pt, blink, eyes: cat.state === "happy" ? "happy" : null, scale: 2, dx: DX[pose] ?? 4, dy: 3, acc: cat.wearing(), grey: L.isElder(cat.profile) });
         tickT += dt; if (tickT > 1) { tickT = 0; update(); }
       }
-      raf = requestAnimationFrame(drawPortrait);
     }
     function renderTabs() {
       const key = world.cats.map((c) => c.profile && c.profile.id + JSON.stringify(c.profile.acc || {})).join() + (cat && cat.profile.id);

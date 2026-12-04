@@ -1,5 +1,7 @@
 // zh: Pawsport in this language. Keys are the English texts (ƒ… = a text with numbers or names in it).
 CatI18n.pack("zh", {
+"bird": "小鸟",
+"toy": "玩具",
 "Menu": "菜单",
 "{0} Only sold in {1}": "{0} 仅在{1}出售",
 "{0} Seasonal costume: get it before the season ends!": "{0} 季节服装：趁这个季节还没结束快买吧！",

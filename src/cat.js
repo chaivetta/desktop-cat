@@ -3536,7 +3536,12 @@
       addEventListener("pointerleave", () => { this.pointer.seen = false; });
       addEventListener("blur", () => { const d = this.drag; if (!d) return; if (d.cat) d.cat.set("fall", 5); if (d.toy && d.toy.release) d.toy.release(); this.drag = null; });
     }
+    // the next frame is booked first: if one frame ever hits an error, the cats carry on instead of vanishing
     frame(now) {
+      requestAnimationFrame((t) => this.frame(t));
+      try { this.step(now); } catch (e) { if (!this.errSeen) { this.errSeen = true; console.error("frame:", e && e.stack || e); } this.last = now; }
+    }
+    step(now) {
       const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
       const ctx = this.ctx; ctx.clearRect(0, 0, this.W, this.H);
       if (this.yarn) this.yarn.update(dt);
@@ -3595,7 +3600,6 @@
       if (this.laser && this.pointer.seen) this.renderLaser(ctx, now);
       this.renderGame(ctx, now);
       this.renderParticles(ctx, dt);
-      requestAnimationFrame((t) => this.frame(t));
     }
     // the time of year, outside the cats' window: snow in winter, blossom in spring, fireflies on summer nights, leaves in autumn
     season() { const m = new Date().getMonth(); return m === 11 || m <= 1 ? "winter" : m <= 4 ? "spring" : m <= 7 ? "summer" : "autumn"; }

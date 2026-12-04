@@ -1,5 +1,7 @@
 // es: Pawsport in this language. Keys are the English texts (ƒ… = a text with numbers or names in it).
 CatI18n.pack("es", {
+"bird": "pájaro",
+"toy": "juguete",
 "Menu": "Menú",
 "{0} Only sold in {1}": "{0} Solo se vende en {1}",
 "{0} Seasonal costume: get it before the season ends!": "{0} Disfraz de temporada: ¡cómpralo antes de que acabe la temporada!",
