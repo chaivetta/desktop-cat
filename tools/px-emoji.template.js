@@ -3,7 +3,7 @@
 // from px-emoji.png, so it looks the same on Windows, macOS and Linux and fits the pixel cats.
 // Sprites: Twemoji (CC-BY 4.0), shrunk to pixel art.
 (() => {
-  const MAP = /*MAP*/{}, COLS = /*COLS*/0, ROWS = /*ROWS*/0, S = 16;
+  const MAP = /*MAP*/{}, COLS = /*COLS*/0, ROWS = /*ROWS*/0, S = /*S*/0;
   const keys = Object.keys(MAP).sort((a, b) => b.length - a.length);
   if (!keys.length) return;
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -16,7 +16,7 @@
   // ---- the page: wrap each emoji in a sprite (the emoji stays inside, invisible, so text and copy still work)
   const SKIP = new Set(["SCRIPT", "STYLE", "TEXTAREA", "INPUT", "OPTION", "SELECT", "TITLE", "CANVAS", "svg"]);
   const st = document.createElement("style");
-  st.textContent = `.pxe{display:inline-block;--pxs:max(16px,round(nearest,1.15em,16px));width:var(--pxs);height:var(--pxs);vertical-align:calc((1em - var(--pxs)) / 2 - .12em);overflow:hidden;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;line-height:var(--pxs);white-space:nowrap;
+  st.textContent = `.pxe{display:inline-block;--pxs:max(12px,min(round(nearest,1.1em,12px),round(down,1.3em,12px)));width:var(--pxs);height:var(--pxs);vertical-align:calc((1em - var(--pxs)) / 2 - .12em);overflow:hidden;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;line-height:var(--pxs);white-space:nowrap;
     background:url(px-emoji.png) no-repeat;background-size:${COLS * 100}% ${ROWS * 100}%;image-rendering:pixelated;font-style:normal;text-decoration:none;user-select:text}`;
   document.head.appendChild(st);
   function swapText(t) {
@@ -52,7 +52,7 @@
   const P = CanvasRenderingContext2D.prototype, fillT = P.fillText, strokeT = P.strokeText, measureT = P.measureText;
   const sizeOf = (g) => { const m = /(\d+(?:\.\d+)?)px/.exec(g.font); return m ? +m[1] : 10; };
   function parts(s) { const out = []; let last = 0, m; RE.lastIndex = 0; while ((m = RE.exec(s))) { if (m.index > last) out.push([0, s.slice(last, m.index)]); out.push([1, m[0]]); last = m.index + m[0].length; } if (last < s.length) out.push([0, s.slice(last)]); return out; }
-  function layout(g, s) { const fs = sizeOf(g), ew = Math.max(16, Math.round(fs * 1.1 / 16) * 16), ps = parts(s); let w = 0; for (const p of ps) p[2] = p[0] ? ew : measureT.call(g, p[1]).width, w += p[2]; return { ps, w, ew, fs }; }
+  function layout(g, s) { const fs = sizeOf(g), ew = Math.max(12, Math.min(Math.round(fs * 1.1 / 12), Math.floor(fs * 1.3 / 12)) * 12), ps = parts(s); let w = 0; for (const p of ps) p[2] = p[0] ? ew : measureT.call(g, p[1]).width, w += p[2]; return { ps, w, ew, fs }; }
   function draw(g, s, x, y, stroke) {
     const { ps, w, ew, fs } = layout(g, s), al = g.textAlign, bl = g.textBaseline;
     let cx = al === "center" ? x - w / 2 : al === "right" || al === "end" ? x - w : x;

@@ -2,7 +2,7 @@
 """Pixel emojis: every emoji the game uses, redrawn as a 16x16 pixel sprite.
 
 Source art: Twemoji (CC-BY 4.0, (c) Twitter/X and contributors), from the
-@twemoji/svg npm package. Each picture is rasterised big, box-shrunk to 16x16,
+@twemoji/svg npm package. Each picture is rasterised big, cut into 12x12 chunky pixels,
 given hard alpha edges and a darker outline, then packed into src/px-emoji.png.
 src/px-emoji.js gets the list. Run again whenever a new emoji shows up:
     python3 tools/pixel-emoji.py [path/to/@twemoji/svg]
@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SVG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "node_modules/@twemoji/svg")
-S, OVER, COLS = 16, 8, 32
+S, OVER, COLS = 12, 10, 32
 
 # BMP symbols that are emoji by default (the rest, like ✓ ★ ♥ → ☰, stay as text unless they carry U+FE0F)
 BMP_EMOJI = set("⌚⌛⏩⏪⏫⏬⏰⏳◽◾☔☕♈♉♊♋♌♍♎♏♐♑♒♓♿⚓⚡⚪⚫⚽⚾⛄⛅⛎⛔⛪⛲⛳⛵⛺⛽✅✊✋✨❌❎❓❔❕❗➕➖➗➰➿⬛⬜⭐⭕")
@@ -42,7 +42,7 @@ def svg_for(seg):
 
 OUTLINE = (91, 58, 41)                                  # the game's dark brown line colour (#5b3a29)
 
-def sprite(path, colours=10):
+def sprite(path, colours=5):
     """Crisp pixel art: render big, cut the picture into a few flat colours, then let each 16x16 cell
     take the colour most of it has (no blurry in-between pixels), and draw the game's brown outline."""
     png = subprocess.run(["rsvg-convert", "-w", str(S * OVER), "-h", str(S * OVER), path], capture_output=True, check=True).stdout
@@ -89,7 +89,7 @@ def main():
     sheet.save(os.path.join(ROOT, "src", "px-emoji.png"), optimize=True)
     m = {k: index[svg_for(k)] for k in keys}
     js = open(os.path.join(ROOT, "tools", "px-emoji.template.js"), encoding="utf8").read()
-    js = js.replace("/*MAP*/{}", json.dumps(m, ensure_ascii=False)).replace("/*COLS*/0", str(COLS)).replace("/*ROWS*/0", str(rows))
+    js = js.replace("/*MAP*/{}", json.dumps(m, ensure_ascii=False)).replace("/*COLS*/0", str(COLS)).replace("/*ROWS*/0", str(rows)).replace("/*S*/0", str(S))
     open(os.path.join(ROOT, "src", "px-emoji.js"), "w", encoding="utf8").write(js)
     print(f"{len(m)} emojis, {len(pics)} pictures, sheet {COLS * S}x{rows * S}")
 
