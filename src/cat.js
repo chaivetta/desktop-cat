@@ -1636,7 +1636,9 @@
         default:
           if (this.stateT > this.dur) this.think();
       }
-      const m = SW * s / 2; this.x = clamp(this.x, m, w.W - m);
+      // keep cats on screen, except one that is deliberately walking off it (off to work, going home, leaving)
+      const m = SW * s / 2, offTo = this.state === "walk" && (this.target < m || this.target > w.W - m);
+      if (!offTo) this.x = clamp(this.x, m, w.W - m);
       if (this.perch && !w.shelves.includes(this.perch)) { this.perch = null; this.set("fall", 5); this.vx = 0; this.vy = 0; }
       this.partyT = (this.partyT || 0) - dt;
       if (this.cushion && !w.furniture.includes(this.cushion)) this.cushion = null;
