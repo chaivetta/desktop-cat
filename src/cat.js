@@ -1298,7 +1298,7 @@
         case "mouse": return w.mouse && w.mouse.running() ? w.mouse.x : null;
         case "laser": return w.laser && w.pointer.seen ? w.pointer.x : null;
         case "bowl": {
-          if (!w.bowl || w.bowl.food <= 0.02 || w.bowl.held || w.bowl.y < w.floor - 2) return w.bowl && w.bowl.food > 0.02 ? this.x : null;
+          if (!w.bowl || w.bowl.food <= 0.02 || w.bowl.held || w.bowl.y < w.floor - 2) return null;
           const side = this.x < w.bowl.x ? -1 : 1; return w.bowl.x + side * 15 * s;
         }
         case "box": return this.boxRef && w.boxes.includes(this.boxRef) && !this.boxRef.occupant ? this.boxRef.x : null;
@@ -1412,7 +1412,8 @@
         }
         case "zoom": {
           const dx = this.target - this.x;
-          this.facing = Math.sign(dx) || this.facing; this.x += this.facing * 175 * s * dt * (this.coat === "cheetah" ? 2.4 : 1);       // nothing outruns a cheetah this.phase = (this.phase + dt * 4.5) % 1;
+          this.facing = Math.sign(dx) || this.facing; this.x += this.facing * 175 * s * dt * (this.coat === "cheetah" ? 2.4 : 1);       // nothing outruns a cheetah
+          this.phase = (this.phase + dt * 4.5) % 1;
           if (Math.random() < dt * 8) w.burst(this.x - this.facing * 14 * s, floor - 2 * s, "dust", "rgba(140,120,100,.55)", 1);
           if (Math.abs(dx) < 12 * s) { this.laps++; const m = SW * s; this.target = this.facing > 0 ? m : w.W - m; if (this.laps >= 2 || this.stateT > this.dur) this.set("skid", 0.8, { slide: 170 * s }); }
           break;
@@ -1475,7 +1476,8 @@
         case "eat": {
           const b = w.bowl;
           if (!b) { this.set("sit", 2); break; }
-          if (b.held || b.y < floor - 2 || Math.abs(b.x - this.x) > 26 * s) { this.set("chase", 10, { goal: "bowl" }); break; }   // the bowl moved: follow it
+          if (b.held || b.y < floor - 2) { this.set("sit", rnd(2, 3.5)); break; }                     // someone picked the bowl up: sit and wait for it
+          if (Math.abs(b.x - this.x) > 26 * s) { this.set("chase", 10, { goal: "bowl" }); break; }   // the bowl moved along the floor: follow it
           this.facing = Math.sign(b.x - this.x) || this.facing;
           b.food = Math.max(0, b.food - 0.045 * dt);
           if (Math.random() < dt * 1.2) w.burst(b.x, floor - 6 * s, "crumb", "#8a5a2b", 1);
