@@ -1656,12 +1656,18 @@
 
     updateChase(dt) {
       const w = this.world, s = this.s, floor = w.floor;
-      const tx = this.goalX();
-      if (tx == null) { if (this.boxRef && this.boxRef.claimed === this) this.boxRef.claimed = null; this.set("sit", 1.5); return; }
+      const tx0 = this.goalX();
+      if (tx0 == null) { if (this.boxRef && this.boxRef.claimed === this) this.boxRef.claimed = null; this.set("sit", 1.5); return; }
+      // a cat can't go past the screen edge, so a toy (or the laser dot) right at the edge is "reached" at the edge,
+      // otherwise it would keep running on the spot against the side of the screen
+      const em = SW * s / 2, tx = clamp(tx0, em, w.W - em);
       const dx = tx - this.x, g = this.goal;
       const reach = { yarn: 16, dangle: 9, mouse: 46, laser: 22, bowl: 3, box: 4, feather: 9, butterfly: 10, catnip: 6, bed: 4, post: 3, shelf: 4,
         you: 6, rug: 5, plant: 4, cushion: 3, fish: 4, bird: 44, tunnel: 5, drink: 4, litter: 3, spot: 4 }[g] * s;
-      if (Math.abs(dx) > reach) {
+      if (Math.abs(dx) > (reach || 4 * s)) {
+        // safety net: if it hasn't actually got anywhere for a while, give up and pick something else to do
+        if (Math.abs(this.x - (this.chaseX ?? -1e9)) > 6 * s) { this.chaseX = this.x; this.chaseStuck = 0; }
+        else if ((this.chaseStuck = (this.chaseStuck || 0) + dt) > 1.5) { this.chaseStuck = 0; this.chaseX = null; this.think(); return; }
         this.facing = Math.sign(dx);
         const sp = ["pal", "cuddle", "bowl", "box", "bed", "post", "shelf", "you", "rug", "plant", "cushion", "fish"].includes(g) ? 60 : g === "bird" ? 70 : g === "laser" ? 135 : g === "feather" ? 125 : g === "catnip" ? 80 : 105;
         this.x += this.facing * Math.min(sp * s * dt, Math.abs(dx)); this.phase = (this.phase + dt * (sp > 120 ? 3.4 : sp > 70 ? 2.6 : 1.8)) % 1;
